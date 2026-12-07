@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آلمانی تا آوسبیلدونگ | ÖSD A1–B1</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .ltr { direction: ltr; unicode-bidi: embed; text-align: left; }
+    .header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3);
+    }
+    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
+    .day-pills {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hero {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface); margin-bottom: 14px;
+    }
+    .hero img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .hero-body { padding: 12px 14px; }
+    .hero-title { font-size: 16px; font-weight: 700; margin: 0 0 4px 0; }
+    .hero-sub { font-size: 12px; color: var(--muted); margin: 0; }
+    .section-title {
+      font-size: 14px; font-weight: 700; margin: 18px 0 10px 0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .chunk-de { font-size: 15px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+    .chunk-fa { font-size: 13px; color: #cbd5e1; }
+    .chunk-note {
+      font-size: 11.5px; color: #93c5fd; margin-top: 6px;
+      background: rgba(59, 130, 246, 0.1); padding: 5px 8px; border-radius: 8px;
+    }
+    .btn-icon {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-icon:active { transform: scale(0.96); }
+    .trap-wrong { color: #fca5a5; font-size: 13px; margin: 4px 0; }
+    .trap-right { color: #6ee7b7; font-size: 13px; margin: 4px 0; }
+    .flash-box {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(99,102,241,0.35);
+      border-radius: 20px; padding: 24px 18px; text-align: center;
+      min-height: 250px; display: flex; flex-direction: column; justify-content: center;
+      margin: 12px 0; cursor: pointer;
+    }
+    .flash-front { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .flash-back { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 10px; }
+    .flash-meaning { font-size: 16px; font-weight: 600; color: #a5b4fc; margin-bottom: 8px; }
+    .flash-ex { font-size: 14px; color: #cbd5e1; font-style: italic; }
+    .srs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .srs-btn {
+      border: none; border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 700;
+      color: #fff; cursor: pointer;
+    }
+    .srs-again { background: #dc2626; }
+    .srs-hard { background: #d97706; }
+    .srs-good { background: #059669; }
+    .srs-easy { background: #2563eb; }
+    .quiz-opt {
+      width: 100%; text-align: right; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; margin-top: 8px;
+      font-size: 13.5px; cursor: pointer; display: block;
+    }
+    .quiz-opt.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
+    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: #fca5a5; }
+    .days-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 18px 0; }
+    .day-cell {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 700;
+      cursor: pointer; color: var(--muted);
+    }
+    .day-cell.done { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
+    .day-cell.off { border-style: dashed; border-color: var(--amber); }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 8px) 4px;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      font-size: 11px; font-weight: 600; padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-item.active { color: #818cf8; }
+    .nav-icon { font-size: 18px; }
+    .hidden { display: none !important; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-title">🇩🇪 آوسبیلدونگ IT <span class="badge">ÖSD A1→B1</span></div>
+    <div id="streak-badge" class="badge">🔥 روز ۱ / ۳۰</div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LESSON -->
+    <section id="tab-lesson">
+      <div id="lesson-pills" class="day-pills"></div>
+      <div class="hero">
+        <img id="hero-img" src="assets/scene_greeting.jpg" alt="German Scene" />
+        <div class="hero-body">
+          <h2 id="lesson-title" class="hero-title"></h2>
+          <p id="lesson-sub" class="hero-sub"></p>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>🧩 ۱. عبارت‌های آماده (Chunking)</span>
+        <span style="font-size:11px;color:var(--muted)">لمس = تلفظ</span>
+      </div>
+      <div id="chunks-list"></div>
+
+      <div class="section-title">
+        <span>🎧 ۲. دیالوگ ÖSD + تمرین Shadowing</span>
+        <button id="toggle-fa-btn" class="btn-icon" onclick="toggleDialogueFa()">👁️ پنهان/نمایش فارسی</button>
+      </div>
+      <div id="dialogue-box" class="card"></div>
+
+      <div class="section-title"><span>⚠️ ۳. تله‌های نمره‌سوز فارسی‌زبان‌ها</span></div>
+      <div id="traps-list"></div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="tab-cards" class="hidden">
+      <div id="card-day-pills" class="day-pills"></div>
+      <div class="row-between" style="margin-bottom:8px;">
+        <span id="card-counter" style="font-size:13px;color:var(--muted)">کارت ۱ از ۲۰</span>
+        <div style="display:flex;gap:6px;">
+          <button id="slow-btn" class="btn-icon" onclick="toggleSlow()">🐢 0.8x</button>
+          <button class="btn-icon" onclick="playCurrentAudio()">🔊 پخش صدا</button>
+        </div>
+      </div>
+      <div id="flash-box" class="flash-box" onclick="flipCard()">
+        <div id="flash-front" class="flash-front ltr"></div>
+        <div id="flash-hint" style="font-size:12px;color:var(--muted)">برای دیدن معنی و مثال لمس کن</div>
+        <div id="flash-back" class="flash-back hidden">
+          <div id="flash-meaning" class="flash-meaning"></div>
+          <div id="flash-ex" class="flash-ex ltr"></div>
+        </div>
+      </div>
+      <div id="srs-controls" class="srs-grid hidden">
+        <button class="srs-btn srs-again" onclick="rateCard(0)">دوباره</button>
+        <button class="srs-btn srs-hard" onclick="rateCard(1)">سخت</button>
+        <button class="srs-btn srs-good" onclick="rateCard(2)">خوب</button>
+        <button class="srs-btn srs-easy" onclick="rateCard(3)">آسان</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div id="quiz-day-pills" class="day-pills"></div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <span style="font-size:14px;font-weight:700;">📝 مینی‌آزمون سبک ÖSD A1</span>
+        <span id="quiz-score" class="badge">امتیاز: 0 / 3</span>
+      </div>
+      <div id="quiz-list"></div>
+    </section>
+
+    <!-- TAB 4: ROADMAP -->
+    <section id="tab-roadmap" class="hidden">
+      <div class="card">
+        <div class="row-between">
+          <strong>📅 چک‌لیست ۳۰ روزه A1 (کلیک = تیک)</strong>
+          <span id="done-count" class="badge">0 / 30</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">خط‌چین زرد = روز آف (۱۴ و ۲۸: ۳ ساعت مطالعه صبح + بقیه استراحت)</p>
+        <div id="days-grid" class="days-grid"></div>
+      </div>
+
+      <div class="card">
+        <strong>🎯 نقشه راه ۹ ماهه تا ۱ سپتامبر ۲۰۲۷</strong>
+        <ul style="font-size:12.5px;color:#cbd5e1;padding-right:18px;margin:8px 0 0 0;">
+          <li><b>ماه ۱ (آذر–دی ۱۴۰۵):</b> اتمام A1 + آرشیو مدارک</li>
+          <li><b>ماه ۲–۳ (دی–اسفند ۱۴۰۵):</b> اتمام A2 + رزرو قطعی ÖSD B1</li>
+          <li><b>ماه ۴–۵ (فروردین–اردیبهشت ۱۴۰۶):</b> اتمام B1 + موج اول اپلای IT</li>
+          <li><b>ماه ۶ (خرداد ۱۴۰۶):</b> آزمون ÖSD B1 + مصاحبه آنلاین</li>
+          <li><b>ماه ۷–۸ (تیر–مرداد ۱۴۰۶):</b> قرارداد + § 81a + سفارت تهران</li>
+          <li><b>ماه ۹ (شهریور ۱۴۰۶):</b> ویزا، اتاق WG و شروع ۱ سپتامبر ۲۰۲۷</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="nav-item active" onclick="switchTab('lesson', this)"><span class="nav-icon">📖</span>درس امروز</button>
+    <button class="nav-item" onclick="switchTab('cards', this)"><span class="nav-icon">🗂️</span>فلش‌کارت</button>
+    <button class="nav-item" onclick="switchTab('quiz', this)"><span class="nav-icon">📝</span>آزمون ÖSD</button>
+    <button class="nav-item" onclick="switchTab('roadmap', this)"><span class="nav-icon">🗺️</span>نقشه راه</button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    const haptic = (type = 'light') => tg?.HapticFeedback?.impactOccurred?.(type);
+
+    const state = {
+      day: 1,
+      cardDay: 1,
+      cardIdx: 0,
+      flipped: false,
+      slow: false,
+      showFa: true,
+      quizDay: 1,
+      quizAnswers: {},
+      doneDays: JSON.parse(localStorage.getItem('doneDays') || '[]'),
+      srs: JSON.parse(localStorage.getItem('srsProgress') || '{}')
+    };
+
+    const audioEl = new Audio();
+    function speakDe(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/\(.*?\)/g, ''));
+      u.lang = 'de-DE';
+      u.rate = state.slow ? 0.8 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function switchTab(name, btn) {
+      haptic('light');
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (name === 'cards') playCurrentAudio();
+    }
+
+    function renderDayPills(containerId, activeDay, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      for (let d = 1; d <= 5; d++) {
+        const b = document.createElement('button');
+        b.className = 'pill' + (d === activeDay ? ' active' : '');
+        b.textContent = `روز ${d}`;
+        b.onclick = () => { haptic('light'); onSelect(d); };
+        el.appendChild(b);
+      }
+    }
+
+    function renderLesson() {
+      renderDayPills('lesson-pills', state.day, d => { state.day = d; renderLesson(); });
+      const l = window.APP_DATA.lessons.find(x => x.day === state.day);
+      document.getElementById('hero-img').src = state.day <= 3 ? 'assets/scene_greeting.jpg' : 'assets/scene_ausbildung.jpg';
+      document.getElementById('lesson-title').textContent = l.title;
+      document.getElementById('lesson-sub').textContent = l.subtitle;
+
+      document.getElementById('chunks-list').innerHTML = l.chunks.map((c, i) => `
+        <div class="card" onclick="speakDe(window.APP_DATA.lessons[${state.day - 1}].chunks[${i}].de)">
+          <div class="row-between">
+            <div class="chunk-de ltr">${c.de}</div>
+            <button class="btn-icon">🔊</button>
+          </div>
+          <div class="chunk-fa">${c.fa}</div>
+          <div class="chunk-note">🎯 ${c.note}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('dialogue-box').innerHTML = `
+        <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;color:#a5b4fc">${l.dialogue.title}</div>
+        ${l.dialogue.lines.map((ln, i) => `
+          <div style="padding:8px 0;border-top:1px solid var(--border);cursor:pointer" onclick="speakDe(window.APP_DATA.lessons[${state.day - 1}].dialogue.lines[${i}].de)">
+            <div class="ltr" style="font-size:13.5px;font-weight:600">🔊 <span style="color:#93c5fd">${ln.speaker}:</span> ${ln.de}</div>
+            <div class="dl-fa ${state.showFa ? '' : 'hidden'}" style="font-size:12px;color:var(--muted);margin-top:3px">${ln.fa}</div>
+          </div>
+        `).join('')}
+      `;
+
+      document.getElementById('traps-list').innerHTML = l.traps.map(t => `
+        <div class="card">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:4px">⚠️ ${t.title}</div>
+          <div class="trap-wrong ltr">❌ ${t.wrong}</div>
+          <div class="trap-right ltr">✅ ${t.right}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">${t.why}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleDialogueFa() {
+      state.showFa = !state.showFa;
+      document.querySelectorAll('.dl-fa').forEach(el => el.classList.toggle('hidden', !state.showFa));
+    }
+
+    function getDayCards() {
+      return window.APP_DATA.cards.filter(c => c.day === state.cardDay);
+    }
+
+    function playCurrentAudio() {
+      const list = getDayCards();
+      const card = list[state.cardIdx];
+      if (!card) return;
+      audioEl.src = card.audio;
+      audioEl.playbackRate = state.slow ? 0.8 : 1.0;
+      audioEl.play().catch(() => {});
+    }
+
+    function toggleSlow() {
+      state.slow = !state.slow;
+      document.getElementById('slow-btn').style.borderColor = state.slow ? 'var(--accent)' : 'var(--border)';
+      playCurrentAudio();
+    }
+
+    function renderCards() {
+      renderDayPills('card-day-pills', state.cardDay, d => {
+        state.cardDay = d; state.cardIdx = 0; state.flipped = false;
+        renderCards(); playCurrentAudio();
+      });
+      const list = getDayCards();
+      const card = list[state.cardIdx];
+      document.getElementById('card-counter').textContent = `کارت ${state.cardIdx + 1} از ${list.length} (روز ${state.cardDay})`;
+      document.getElementById('flash-front').textContent = card.front;
+      document.getElementById('flash-meaning').textContent = card.meaning;
+      document.getElementById('flash-ex').textContent = card.example;
+      document.getElementById('flash-back').classList.toggle('hidden', !state.flipped);
+      document.getElementById('flash-hint').classList.toggle('hidden', state.flipped);
+      document.getElementById('srs-controls').classList.toggle('hidden', !state.flipped);
+    }
+
+    function flipCard() {
+      haptic('light');
+      state.flipped = !state.flipped;
+      renderCards();
+    }
+
+    function rateCard(rating) {
+      haptic(rating >= 2 ? 'medium' : 'light');
+      const list = getDayCards();
+      const card = list[state.cardIdx];
+      state.srs[card.id] = { rating, ts: Date.now() };
+      localStorage.setItem('srsProgress', JSON.stringify(state.srs));
+      state.cardIdx = (state.cardIdx + 1) % list.length;
+      state.flipped = false;
+      renderCards();
+      playCurrentAudio();
+    }
+
+    function renderQuiz() {
+      renderDayPills('quiz-day-pills', state.quizDay, d => { state.quizDay = d; renderQuiz(); });
+      const l = window.APP_DATA.lessons.find(x => x.day === state.quizDay);
+      let score = 0;
+      l.quiz.forEach((q, qi) => {
+        if (state.quizAnswers[`${state.quizDay}_${qi}`] === q.answer) score++;
+      });
+      document.getElementById('quiz-score').textContent = `امتیاز: ${score} / ${l.quiz.length}`;
+      document.getElementById('quiz-list').innerHTML = l.quiz.map((q, qi) => {
+        const key = `${state.quizDay}_${qi}`;
+        const picked = state.quizAnswers[key];
+        return `
+          <div class="card">
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:6px">${qi + 1}. ${q.q}</div>
+            ${q.options.map((opt, oi) => {
+              let cls = 'quiz-opt';
+              if (picked !== undefined) {
+                if (oi === q.answer) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button class="${cls}" onclick="pickQuiz(${qi}, ${oi})">${opt}</button>`;
+            }).join('')}
+            ${picked !== undefined ? `<div class="chunk-note">💡 ${q.explain}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickQuiz(qi, oi) {
+      haptic('medium');
+      state.quizAnswers[`${state.quizDay}_${qi}`] = oi;
+      renderQuiz();
+    }
+
+    function renderRoadmap() {
+      const grid = document.getElementById('days-grid');
+      grid.innerHTML = '';
+      for (let d = 1; d <= 30; d++) {
+        const cell = document.createElement('div');
+        const isDone = state.doneDays.includes(d);
+        const isOff = d === 14 || d === 28;
+        cell.className = 'day-cell' + (isDone ? ' done' : '') + (isOff ? ' off' : '');
+        cell.textContent = isOff ? `آف ${d}` : `روز ${d}`;
+        cell.onclick = () => {
+          haptic('light');
+          if (isDone) state.doneDays = state.doneDays.filter(x => x !== d);
+          else state.doneDays.push(d);
+          localStorage.setItem('doneDays', JSON.stringify(state.doneDays));
+          renderRoadmap();
+        };
+        grid.appendChild(cell);
+      }
+      document.getElementById('done-count').textContent = `${state.doneDays.length} / 30`;
+      document.getElementById('streak-badge').textContent = `🔥 ${state.doneDays.length} / ۳۰ روز`;
+    }
+
+    renderLesson();
+    renderCards();
+    renderQuiz();
+    renderRoadmap();
+  </script>
+</body>
+</html>
