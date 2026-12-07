@@ -162,6 +162,9 @@
         </div>
       </div>
 
+      <!-- 0. GRAMMATIK & SPIRAL LOGIC -->
+      <div id="mod-grammatik" class="card"></div>
+
       <!-- 1. LESEN -->
       <div id="mod-lesen" class="card"></div>
 
@@ -223,6 +226,10 @@
         <span class="mod-tag">📚 ستون فقرات کتاب‌ها و منابع رسمی</span>
         <div id="ex-books"></div>
       </div>
+      <div class="card">
+        <span class="mod-tag">✈️ کانال‌های تلگرام ÖSD و Menschen</span>
+        <div id="ex-telegram"></div>
+      </div>
     </section>
 
     <!-- TAB 4: ROADMAP -->
@@ -256,7 +263,7 @@
     <button class="nav-item" onclick="switchTab('roadmap', this)"><span class="nav-icon">🗺️</span>نقشه راه</button>
   </nav>
 
-  <script src="data.js?v=2"></script>
+  <script src="data.js?v=3"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
@@ -308,6 +315,16 @@
       document.getElementById('hero-img').src = state.day <= 3 ? 'assets/scene_greeting.jpg' : 'assets/scene_ausbildung.jpg';
       document.getElementById('lesson-title').textContent = l.title;
       document.getElementById('lesson-sub').textContent = l.source;
+
+      // 0. Grammatik & Spiral
+      document.getElementById('mod-grammatik').innerHTML = `
+        <span class="mod-tag">🧠 منطق گرامر و فرمول نمره‌آور (Menschen + ÖSD)</span>
+        <div class="ltr" style="background:var(--surface-2);padding:8px 10px;border-radius:8px;font-size:12.5px;font-weight:700;color:#6ee7b7;margin-bottom:8px">${l.grammatik.formula}</div>
+        <ul style="font-size:12.5px;margin:0;padding-right:18px;color:#e2e8f0">
+          ${l.grammatik.rules.map(r => `<li style="margin-bottom:4px">${r}</li>`).join('')}
+        </ul>
+        <div class="note-box">🔁 <b>مرور مارپیچی:</b> ${l.grammatik.spiral}</div>
+      `;
 
       // 1. Lesen
       document.getElementById('mod-lesen').innerHTML = `
@@ -459,6 +476,12 @@
       `).join('');
       document.getElementById('ex-books').innerHTML = ex.books.map(b => `
         <div style="margin-top:8px;font-size:12.5px"><b style="color:#6ee7b7">${b.level}:</b> ${b.books}</div>
+      `).join('');
+      document.getElementById('ex-telegram').innerHTML = (ex.telegram || []).map(t => `
+        <div style="margin-top:8px;font-size:12.5px">
+          <a href="https://t.me/${t.handle.replace('@','')}" target="_blank" style="color:#93c5fd;font-weight:700;text-decoration:none" class="ltr">${t.handle}</a>
+          — ${t.desc}
+        </div>
       `).join('');
     }
 
