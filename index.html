@@ -230,6 +230,10 @@
         <span class="mod-tag">✈️ کانال‌های تلگرام ÖSD و Menschen</span>
         <div id="ex-telegram"></div>
       </div>
+      <div class="card">
+        <span class="mod-tag">🎬 بانک ویدیوهای آزمون ÖSD A1 (از @germanexams)</span>
+        <div id="ex-videos"></div>
+      </div>
     </section>
 
     <!-- TAB 4: ROADMAP -->
@@ -263,7 +267,7 @@
     <button class="nav-item" onclick="switchTab('roadmap', this)"><span class="nav-icon">🗺️</span>نقشه راه</button>
   </nav>
 
-  <script src="data.js?v=3"></script>
+  <script src="data.js?v=4"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
@@ -481,6 +485,16 @@
         <div style="margin-top:8px;font-size:12.5px">
           <a href="https://t.me/${t.handle.replace('@','')}" target="_blank" style="color:#93c5fd;font-weight:700;text-decoration:none" class="ltr">${t.handle}</a>
           — ${t.desc}
+        </div>
+      `).join('');
+      document.getElementById('ex-videos').innerHTML = (ex.osdVideos || []).map((v, i) => `
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="font-weight:700;font-size:13px;color:#fbbf24">${v.module}</div>
+          <div class="ltr" style="font-size:12px;color:#93c5fd;margin:2px 0 6px 0">${v.title}</div>
+          <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px">${v.faExplain}</div>
+          <div id="yt-slot-${i}">
+            <button class="btn-icon" onclick="document.getElementById('yt-slot-${i}').innerHTML='<div class=yt-wrap><iframe src=https://www.youtube.com/embed/${v.youtubeId}?playsinline=1 allowfullscreen></iframe></div>'">▶️ پخش ویدیو داخل مینی‌اپ</button>
+          </div>
         </div>
       `).join('');
     }
