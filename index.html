@@ -1162,6 +1162,23 @@
     .kashoei-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .kashoei-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; text-align: right; font-family: inherit; }
     .kashoei-row.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .formula-wrap { background: var(--surface-2); border: 1px dashed var(--border-strong); border-radius: 12px; padding: 10px; margin: 10px 0; }
+    .formula-caption { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .formula-slots { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
+    .f-slot { flex: 1 1 84px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 9px; padding: 6px 7px; text-align: center; }
+    .f-slot.verb-slot { background: var(--accent-soft); border-color: var(--accent); }
+    .f-slot.conj-slot { background: var(--gold-soft); border-color: var(--gold); }
+    .f-slot.end-slot { background: var(--warn-soft, #F8E7E7); border-color: var(--warn, #A63A3A); }
+    .f-pos { display: block; font-size: 10px; color: var(--muted); direction: rtl; font-weight: 700; margin-bottom: 2px; }
+    .f-val { display: block; font-family: var(--font-de); font-size: 12px; font-weight: 700; color: var(--text); direction: ltr; }
+    .ct-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px; margin-bottom: 8px; }
+    .ct-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+    .ct-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+    .b-quiz-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px; margin-bottom: 8px; }
+    .b-quiz-fb { margin-top: 6px; font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 8px; display: none; }
+    .b-quiz-fb.show { display: block; }
+    .b-quiz-fb.ok { background: var(--green-soft); color: var(--green); }
+    .b-quiz-fb.err { background: var(--warn-soft, #F8E7E7); color: var(--warn, #A63A3A); }
     .sim-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
     .sim-row input[type="range"] { flex: 1; accent-color: var(--accent); }
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
@@ -1376,6 +1393,7 @@
   <script src="data.js?v=7"></script>
   <script src="guide_data.js?v=4"></script>
   <script src="roadmap-data.js?v=1"></script>
+  <script src="bridge-data.js?v=1"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -2093,6 +2111,7 @@
           { label: '🗂️ فلش‌کارت', onClick: `jumpTo('cards',{day:${Math.min(5, rmState.currentDay)}})` },
           { label: '🔤 مرجع پایه', onClick: "jumpTo('ref',{refId:'alphabet'})" },
           { label: '📚 جزوه ۱–۷', onClick: "jumpTo('guide',{sec:'u1'})" },
+          { label: '🌉 پل A2→B1', onClick: "jumpTo('guide',{sec:'bridge'})" },
           { label: '🎓 ممتحن', onClick: "jumpTo('examiner')" }
         ])}
       `;
@@ -2671,6 +2690,28 @@
       if (gc) gc.classList.toggle('recall-on', state.recallMode);
     }
 
+    let bridgeUnitId = 'weil';
+    function answerBridgeQuiz(uid, qIdx, oIdx, btn) {
+      const bu = (window.A2_BRIDGE_DATA?.units || []).find(x => x.id === uid);
+      if (!bu) return;
+      const qz = bu.quizzes[qIdx];
+      const box = btn.closest('.b-quiz-item');
+      box.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      const fb = document.getElementById(`bqfb-${uid}-${qIdx}`);
+      if (oIdx === qz.correct) {
+        btn.classList.add('correct');
+        fb.className = 'b-quiz-fb show ok';
+        fb.textContent = `✅ آفرین! ${qz.explain}`;
+        haptic('medium');
+      } else {
+        btn.classList.add('wrong');
+        box.querySelectorAll('.quiz-opt')[qz.correct]?.classList.add('correct');
+        fb.className = 'b-quiz-fb show err';
+        fb.textContent = `❌ دقت کن: ${qz.explain}`;
+        haptic('light');
+      }
+    }
+
     function toggleGuideDone(secId) {
       haptic('medium');
       if (state.guideDone.includes(secId)) {
@@ -2685,7 +2726,11 @@
     function renderGuide() {
       const gd = window.GUIDE_DATA;
       if (!gd) return;
-      const totalSecs = gd.sections.length;
+      const allSections = [
+        ...gd.sections,
+        ...(window.A2_BRIDGE_DATA ? [{ id: 'bridge', label: '🌉 پل A2→B1 🔥' }] : [])
+      ];
+      const totalSecs = allSections.length;
       const doneCnt = state.guideDone.length;
       const pTxt = document.getElementById('g-progress-text');
       const pBar = document.getElementById('g-progress-bar');
@@ -2694,7 +2739,7 @@
 
       const sel = document.getElementById('guide-select');
       if (sel) {
-        sel.innerHTML = gd.sections.map(s => {
+        sel.innerHTML = allSections.map(s => {
           const isDone = state.guideDone.includes(s.id);
           return `<option value="${s.id}">${isDone ? '✓ ' : ''}${s.label}</option>`;
         }).join('');
@@ -2703,20 +2748,21 @@
 
       const drawer = document.getElementById('guide-drawer-slot');
       if (drawer) {
-        const chaps = gd.sections.filter(s => s.id !== 'roadmap');
+        const chaps = allSections.filter(s => s.id !== 'roadmap');
         drawer.innerHTML = `
           <details class="kashoei-box">
-            <summary>📂 فهرست کشویی فصل‌های ۱ تا ۸ (${doneCnt} مسلط‌شده)</summary>
+            <summary>📂 فهرست کشویی فصل‌های ۱ تا ۸ + پل B1 (${doneCnt} مسلط‌شده)</summary>
             <div class="kashoei-list">
               ${chaps.map(s => {
                 const isDone = state.guideDone.includes(s.id);
                 const active = s.id === state.guideSec;
                 const uObj = gd.units[s.id];
-                const cnt = uObj && uObj.items ? uObj.items.length : 0;
+                const cnt = s.id === 'bridge' ? (window.A2_BRIDGE_DATA?.units?.length || 5) : (uObj && uObj.items ? uObj.items.length : 0);
+                const unitSuffix = s.id === 'bridge' ? 'ماژول' : 'الگو';
                 return `
                   <button class="kashoei-row ${active ? 'active' : ''}" onclick="haptic('light'); state.guideSec='${s.id}'; renderGuide();">
-                    <span>${isDone ? '✅' : '📘'} ${s.label}</span>
-                    <span class="badge">${cnt} الگو</span>
+                    <span>${isDone ? '✅' : (s.id === 'bridge' ? '🌉' : '📘')} ${s.label}</span>
+                    <span class="badge">${cnt} ${unitSuffix}</span>
                   </button>
                 `;
               }).join('')}
@@ -2727,7 +2773,7 @@
 
       const pills = document.getElementById('guide-pills');
       pills.innerHTML = '';
-      gd.sections.forEach(s => {
+      allSections.forEach(s => {
         const b = document.createElement('button');
         const isDone = state.guideDone.includes(s.id);
         b.className = 'pill' + (s.id === state.guideSec ? ' active' : '');
@@ -2741,8 +2787,106 @@
       const sec = state.guideSec;
       let html = '';
 
-      if (sec === 'roadmap') {
+      if (sec === 'bridge' && window.A2_BRIDGE_DATA) {
+        const bd = window.A2_BRIDGE_DATA;
+        const bu = bd.units.find(x => x.id === bridgeUnitId) || bd.units[0];
+        html += `
+          <div class="card">
+            <span class="mod-tag">🌉 پل حیاتی A2 به B1 • جملات پیرو و مودال گذشته</span>
+            <select class="kashoei-select" onchange="bridgeUnitId=this.value; renderGuide();" aria-label="بخش‌های پل A2 به B1">
+              ${bd.units.map(x => `<option value="${x.id}" ${x.id === bu.id ? 'selected' : ''}>${x.shortLabel}</option>`).join('')}
+            </select>
+            <div class="day-pills" style="margin-bottom:8px;">
+              ${bd.units.map(x => `<button class="pill ${x.id === bu.id ? 'active' : ''}" onclick="haptic('light'); bridgeUnitId='${x.id}'; renderGuide();">${x.shortLabel}</button>`).join('')}
+            </div>
+            <div style="font-size:11.5px;color:var(--accent);font-weight:700;">${bu.kicker}</div>
+            <h3 style="margin:3px 0 6px;font-size:15px;font-weight:800;">${bu.title}</h3>
+            <p style="margin:0 0 8px;font-size:12.5px;color:var(--text-soft);">${bu.desc}</p>
+            <div class="${bu.callout.tone === 'warn' ? 'warn-box' : (bu.callout.tone === 'gold' ? 'gold-box' : 'note-box')}">
+              <div style="font-weight:800;font-size:12.5px;margin-bottom:4px;">${bu.callout.title}</div>
+              <div style="font-size:12px;line-height:1.85;">${bu.callout.html}</div>
+            </div>
+            ${(bu.formulas || []).map(f => `
+              <div class="formula-wrap">
+                <div class="formula-caption">📐 ${f.caption}</div>
+                <div class="formula-slots">
+                  ${f.slots.map(s => `<div class="f-slot ${s.cls || ''}"><span class="f-pos">${s.pos}</span><span class="f-val">${s.val}</span></div>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+            ${(bu.cardTables || []).map(ct => `
+              <details class="kashoei-box" ${ct.open ? 'open' : ''}>
+                <summary>📊 ${ct.accTitle}</summary>
+                <div style="margin-top:8px;">
+                  ${ct.cards.map(c => `
+                    <div class="ct-card">
+                      <div class="row-between"><b style="font-size:12.5px;color:var(--accent);">${c.title}</b><span style="font-size:11px;color:var(--muted);">${c.note}</span></div>
+                      <div class="ct-rows">
+                        ${c.cells.map(cell => {
+                          const esc = JSON.stringify(cell.speak || cell.val).replace(/"/g, '&quot;');
+                          return `<div class="ct-cell"><span style="font-size:11px;color:var(--muted);">${cell.label}</span><div class="row-between"><span class="ltr" style="font-size:12px;font-weight:700;">${cell.val}</span>${cell.speak ? `<button class="btn-audio-main" style="padding:2px 6px;font-size:11px;" onclick="speakDe(${esc}, 0.9)">🔊</button>` : ''}</div></div>`;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </details>
+            `).join('')}
+            <details class="kashoei-box" open>
+              <summary>🎧 مثال‌های صوتی (${bu.examples.length} جمله کاربردی)</summary>
+              <div style="margin-top:6px;">
+                ${bu.examples.map(it => {
+                  const esc = JSON.stringify(it.de).replace(/"/g, '&quot;');
+                  return `
+                    <div class="g-ex" onclick="this.classList.toggle('revealed')">
+                      <div class="g-ex-top">
+                        <div class="ltr g-de-text">${it.de}</div>
+                        <div class="g-btn-pair" onclick="event.stopPropagation()">
+                          <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
+                          <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.65)">🐢 آهسته</button>
+                        </div>
+                      </div>
+                      <div class="g-recall-hide">
+                        <div class="g-lit">قالب آلمانی: ${it.literal}</div>
+                        <div class="g-fa-line"><span class="g-tag g-sie">${it.tag}</span> ${it.fa}</div>
+                        <div class="g-pron">تلفظ: ${it.pron}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </details>
+            <details class="kashoei-box">
+              <summary>✍️ کوییز سریع تثبیت (${bu.quizzes.length} تست با بازخورد آنی)</summary>
+              <div style="margin-top:8px;">
+                ${bu.quizzes.map((qz, qIdx) => `
+                  <div class="b-quiz-item">
+                    <div style="font-weight:700;font-size:12.5px;margin-bottom:6px;">${qz.q}</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      ${qz.options.map((opt, oIdx) => `<button class="quiz-opt ltr" style="text-align:left;" onclick="answerBridgeQuiz('${bu.id}', ${qIdx}, ${oIdx}, this)">${opt}</button>`).join('')}
+                    </div>
+                    <div class="b-quiz-fb" id="bqfb-${bu.id}-${qIdx}"></div>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+            <div class="gold-box" style="margin-top:10px;">
+              <div style="font-size:12px;font-weight:800;color:var(--gold);">⏱️ چک‌پوینت ۵ دقیقه‌ای (Active Recall):</div>
+              <ol style="margin:6px 0 0;padding-right:18px;font-size:12px;line-height:1.8;">
+                ${bu.checkpoint.map(cp => `<li>${formatMixedBidi(cp)}</li>`).join('')}
+              </ol>
+            </div>
+            ${renderXrefBar('ادامه و لینک‌های مرتبط', [
+              { label: '📚 فصل ۸ تکمیلی A2', onClick: "jumpTo('guide',{sec:'u8'})" },
+              { label: '🧱 ساختار جمله (مرجع)', onClick: "jumpTo('ref',{refId:'syntax'})" },
+              { label: '🎯 نقشه راه A2/B1', onClick: "jumpTo('guide',{sec:'roadmap'})" },
+              { label: '🗺️ داشبورد نقشه', onClick: "jumpTo('roadmap')" }
+            ])}
+          </div>
+        `;
+      } else if (sec === 'roadmap') {
         const rm = gd.roadmap;
+        const b1p = window.B1_PRIORITY_DATA;
         html += `
           <div class="gold-box">
             <span class="mod-tag" style="margin-bottom:6px;">🎯 نقشه راه ۸ هفته‌ای: صفر تا آزمون A2</span>
@@ -2762,6 +2906,28 @@
               </div>
             `).join('')}
           </div>
+          ${b1p ? `
+            <details class="kashoei-box" style="margin-top:10px;" open>
+              <summary>🚀 نقشه راه B1 (تحلیل ۷۹ درس و اولویت ۸۰/۲۰)</summary>
+              <div style="margin-top:8px;">
+                ${b1p.traps.map(t => `<div class="warn-box" style="margin-bottom:6px;font-size:12px;">${formatMixedBidi(t)}</div>`).join('')}
+                ${b1p.tiers.map(tr => `
+                  <div class="g-ex" style="cursor:default;">
+                    <div style="font-size:12px;font-weight:800;color:var(--accent);">${tr.badge}</div>
+                    <div class="ltr" style="font-size:11.5px;font-weight:700;color:var(--teal);margin:4px 0;">${tr.topics}</div>
+                    <div style="font-size:11.5px;color:var(--text-soft);">${tr.note}</div>
+                  </div>
+                `).join('')}
+                <div style="font-size:12px;font-weight:800;color:var(--green);margin:10px 0 4px;">📅 زمان‌بندی ۲۰ هفته‌ای تا قبولی B1:</div>
+                ${b1p.phases.map(p => `<div class="note-box" style="margin-top:6px;font-size:12px;">${formatMixedBidi(p)}</div>`).join('')}
+              </div>
+            </details>
+          ` : ''}
+          ${renderXrefBar('شروع فوری پل A2 به B1', [
+            { label: '🌉 باز کردن ماژول پل A2→B1', onClick: "jumpTo('guide',{sec:'bridge'})" },
+            { label: '📚 فصل ۱ جزوه', onClick: "jumpTo('guide',{sec:'u1'})" },
+            { label: '🗺️ داشبورد نقشه', onClick: "jumpTo('roadmap')" }
+          ])}
         `;
       } else {
         const u = gd.units[sec];
@@ -2776,7 +2942,7 @@
             u5: [{ label: '📍 حروف اضافه زمانی', onClick: "jumpTo('ref',{refId:'prepositions'})" }],
             u6: [{ label: '✨ صفت و قید', onClick: "jumpTo('ref',{refId:'adj_adv'})" }, { label: '🎯 ضمایر', onClick: "jumpTo('ref',{refId:'pronouns_cases'})" }],
             u7: [{ label: '🧱 ساختار جمله', onClick: "jumpTo('ref',{refId:'syntax'})" }],
-            u8: [{ label: '🧱 ساختار جمله پیرو', onClick: "jumpTo('ref',{refId:'syntax'})" }, { label: '✨ صفت و قید', onClick: "jumpTo('ref',{refId:'adj_adv'})" }]
+            u8: [{ label: '🌉 پل کامل A2→B1 (با کوییز)', onClick: "jumpTo('guide',{sec:'bridge'})" }, { label: '🧱 ساختار جمله پیرو', onClick: "jumpTo('ref',{refId:'syntax'})" }, { label: '✨ صفت و قید', onClick: "jumpTo('ref',{refId:'adj_adv'})" }]
           };
           html += `
             <div class="card">
