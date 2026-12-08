@@ -1179,6 +1179,18 @@
     .b-quiz-fb.show { display: block; }
     .b-quiz-fb.ok { background: var(--green-soft); color: var(--green); }
     .b-quiz-fb.err { background: var(--warn-soft, #F8E7E7); color: var(--warn, #A63A3A); }
+    .fc-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .fc-pos-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; }
+    .fc-pos-der { background: #E5EEF2; color: #1E4E68; border-color: rgba(30,78,104,0.28); }
+    .fc-pos-die { background: #F8E7E7; color: #A63A3A; border-color: rgba(166,58,58,0.28); }
+    .fc-pos-das { background: #E4F2EA; color: #2A6F4E; border-color: rgba(42,111,78,0.28); }
+    .fc-pos-verb { background: #F7EBDA; color: #9A5B13; border-color: rgba(154,91,19,0.28); }
+    .fc-pos-phrase { background: #EFE8F6; color: #5B3A7D; border-color: rgba(91,58,125,0.28); }
+    .fc-svg-wrap { width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+    .fc-prog-track { width: 100%; height: 4px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0 8px; border: 1px solid var(--border); }
+    .fc-prog-fill { height: 100%; background: var(--teal); transition: width 0.25s ease; }
+    .fc-tip-box { margin-top: 8px; padding: 7px 10px; border-radius: 9px; background: var(--gold-soft); border-right: 3px solid var(--gold); font-size: 11.5px; color: var(--text); text-align: right; line-height: 1.75; }
+    .fc-at-pill { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft, #F8E7E7); color: var(--warn, #A63A3A); }
     .sim-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
     .sim-row input[type="range"] { flex: 1; accent-color: var(--accent); }
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
@@ -1257,29 +1269,38 @@
       <div id="lesson-active-module"></div>
     </section>
 
-    <!-- TAB 2: SM-2 FLASHCARDS (DE->FA / FA->DE / AUDIO) -->
+    <!-- TAB 2: SM-2 FLASHCARDS (A1 / A2 / B1 + CALENDAR + VISUAL SVG) -->
     <section id="tab-cards" class="hidden">
-      <div id="card-day-pills" class="day-pills"></div>
+      <div id="card-level-pills" class="day-pills"></div>
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+        <select id="card-day-select" class="kashoei-select" style="margin-bottom:0;flex:1;" onchange="state.cardDay=Number(this.value); state.flipped=false; buildCardQueue(); renderCards(); playWordAudio();" aria-label="انتخاب روز تقویم"></select>
+        <button id="shift-mode-btn" class="btn-icon" style="white-space:nowrap;" onclick="toggleShiftMode()">🌙 شیفت: ۱۲تایی</button>
+      </div>
       <div class="mode-bar">
         <button id="cm-de_fa" class="mode-btn active" onclick="setCardMode('de_fa')">🇩🇪 آلمانی ← فارسی</button>
         <button id="cm-fa_de" class="mode-btn" onclick="setCardMode('fa_de')">🇮🇷 تولید (FA → DE)</button>
         <button id="cm-audio" class="mode-btn" onclick="setCardMode('audio')">🎧 شنیداری خالص</button>
       </div>
+      <div class="fc-prog-track"><div id="card-prog-fill" class="fc-prog-fill" style="width:0%"></div></div>
       <div class="cards-toolbar">
-        <span id="card-counter" style="font-size:12px;font-weight:700;color:var(--text-soft)">کارت ۱ از ۲۰</span>
+        <span id="card-counter" style="font-size:12px;font-weight:700;color:var(--text-soft)">کارت ۱ از ۱۲</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <button id="slow-btn" class="btn-audio-slow" onclick="toggleSlow()">🐢 آهسته 0.8x</button>
+          <button id="slow-btn" class="btn-audio-slow" onclick="toggleSlow()">🐢 آهسته</button>
           <button class="btn-audio-main" onclick="playWordAudio()">🔊 کلمه</button>
           <button class="btn-icon" onclick="playExAudio()">🗣️ جمله</button>
         </div>
       </div>
       <div id="flash-box" class="flash-box" onclick="flipCard()">
+        <div id="flash-meta" class="fc-meta-row"></div>
+        <div id="flash-svg" class="fc-svg-wrap"></div>
         <div id="flash-front" class="flash-front ltr"></div>
-        <div id="flash-hint" class="flash-hint-pill">برای دیدن پاسخ و پخش جمله مثال لمس کن</div>
+        <div id="flash-hint" class="flash-hint-pill">برای دیدن معنی، آرتیکل، نکته و صوت جمله لمس کن</div>
         <div id="flash-back" class="flash-back hidden">
           <div id="flash-meaning" class="flash-meaning"></div>
+          <div id="flash-extra-meta"></div>
           <div id="flash-ex" class="flash-ex ltr"></div>
-          <button class="btn-audio-main" style="margin-top:12px;" onclick="event.stopPropagation(); playExAudio()">🔊 پخش صوت جمله مثال</button>
+          <div id="flash-tip" class="fc-tip-box hidden"></div>
+          <button class="btn-audio-main" style="margin-top:10px;" onclick="event.stopPropagation(); playExAudio()">🔊 پخش صوت جمله مثال</button>
         </div>
       </div>
       <div id="srs-controls" class="srs-grid hidden">
@@ -1288,6 +1309,7 @@
         <button class="srs-btn srs-good" onclick="rateCard(2)">خوب<br><small style="font-weight:500;">(۱+ روز)</small></button>
         <button class="srs-btn srs-easy" onclick="rateCard(3)">آسان<br><small style="font-weight:500;">(۴+ روز)</small></button>
       </div>
+      <div id="card-xref-slot"></div>
     </section>
 
     <!-- TAB 3: REFERENCE HUB (SEARCH + RECALL + STARS + QUICK QUIZ) -->
@@ -1394,6 +1416,7 @@
   <script src="guide_data.js?v=4"></script>
   <script src="roadmap-data.js?v=1"></script>
   <script src="bridge-data.js?v=1"></script>
+  <script src="cards-extra.js?v=1"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -1407,7 +1430,7 @@
     const haptic = (t = 'light') => tg?.HapticFeedback?.impactOccurred?.(t);
 
     const state = {
-      day: 1, lessonStep: 0, cardDay: 0, cardIdx: 0, cardMode: 'de_fa', sessionQueue: [],
+      day: 1, lessonStep: 0, cardDay: 0, cardLevel: 'due', shiftMode: true, cardIdx: 0, cardMode: 'de_fa', sessionQueue: [],
       flipped: false, slow: false, refId: 'alphabet', refQuery: '', refRecall: false, refQuiz: null,
       guideSec: 'u1', recallMode: false, dachQuiz: false, dachIdx: 0, dachFlipped: false,
       rmPhase: 'a1', pomoSec: 45 * 60, pomoRunning: false, pomoTimer: null,
@@ -1454,7 +1477,10 @@
         if (opts.step) state.lessonStep = opts.step;
         renderLesson();
       } else if (tab === 'cards') {
-        if (opts.day) { state.cardDay = opts.day; state.cardIdx = 0; state.flipped = false; }
+        if (opts.day !== undefined) state.cardDay = opts.day;
+        if (opts.level) state.cardLevel = opts.level;
+        state.flipped = false;
+        buildCardQueue();
         renderCards();
       } else if (tab === 'ref') {
         if (opts.refId) state.refId = opts.refId;
@@ -1746,18 +1772,64 @@
       hoerenEl.play().catch(() => {});
     }
 
+    function getAllCards() {
+      const base = (window.APP_DATA.cards || []).map(c => Object.assign({ level: 'A1', icon: 'greeting' }, c));
+      const extra = window.EXTRA_CARDS || [];
+      return [...base, ...extra];
+    }
+
+    function detectCardPos(c) {
+      if (c.pos) return c.pos;
+      const f = (c.front || '').trim().toLowerCase();
+      if (f.startsWith('der ')) return 'der';
+      if (f.startsWith('die ')) return 'die';
+      if (f.startsWith('das ')) return 'das';
+      if (f.includes(' ') || f.includes('?') || f.includes('!')) return 'phrase';
+      return 'verb';
+    }
+
+    function getCardSvg(icon) {
+      const svgs = {
+        time: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+        work: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+        it: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+        travel: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20l2-3M16 20l-2-3"/></svg>',
+        health: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>',
+        home: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+        shop: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>',
+        exam: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M6 10.5v5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5"/></svg>',
+        grammar: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>',
+        greeting: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+      };
+      return svgs[icon] || svgs.greeting;
+    }
+
+    function toggleShiftMode() {
+      haptic('light');
+      state.shiftMode = !state.shiftMode;
+      buildCardQueue();
+      renderCards();
+    }
+
     function buildCardQueue() {
       const now = Date.now();
-      const all = window.APP_DATA.cards || [];
-      if (state.cardDay === 0) {
-        const due = all.filter(c => {
+      let pool = getAllCards();
+      if (state.cardDay > 0) {
+        pool = pool.filter(c => c.day === state.cardDay);
+      } else if (state.cardLevel === 'A1' || state.cardLevel === 'A2' || state.cardLevel === 'B1') {
+        pool = pool.filter(c => c.level === state.cardLevel);
+      } else if (state.cardLevel === 'leech') {
+        const leeches = pool.filter(c => (state.srs[c.id]?.lapses || 0) >= 3);
+        pool = leeches.length ? leeches : pool.slice(0, 12);
+      } else if (state.cardLevel === 'due') {
+        const due = pool.filter(c => {
           const rec = state.srs[c.id];
           return !rec || !rec.dueAt || rec.dueAt <= now;
         });
-        state.sessionQueue = (due.length ? due : all).slice(0, 30);
-      } else {
-        state.sessionQueue = all.filter(c => c.day === state.cardDay);
+        pool = due.length ? due : pool;
       }
+      const limit = state.shiftMode ? 12 : 30;
+      state.sessionQueue = pool.slice(0, limit);
       state.cardIdx = 0;
     }
 
@@ -1766,8 +1838,18 @@
       return state.sessionQueue[state.cardIdx % state.sessionQueue.length];
     }
 
-    function playWordAudio() { const c = getCurrentCard(); if (c) playMp3(c.audio); }
-    function playExAudio() { const c = getCurrentCard(); if (c?.exAudio) playMp3(c.exAudio); }
+    function playWordAudio() {
+      const c = getCurrentCard();
+      if (!c) return;
+      if (c.audio) playMp3(c.audio);
+      else speakDe(c.front.replace(/\(.*?\)/g, '').trim(), state.slow ? 0.72 : 0.92);
+    }
+    function playExAudio() {
+      const c = getCurrentCard();
+      if (!c) return;
+      if (c.exAudio) playMp3(c.exAudio);
+      else if (c.example) speakDe(c.example, state.slow ? 0.72 : 0.92);
+    }
     function toggleSlow() {
       haptic('light');
       state.slow = !state.slow;
@@ -1788,30 +1870,73 @@
 
     function renderCards() {
       const now = Date.now();
-      const dueCnt = (window.APP_DATA.cards || []).filter(c => {
+      const all = getAllCards();
+      const dueCnt = all.filter(c => {
         const r = state.srs[c.id];
         return !r || !r.dueAt || r.dueAt <= now;
       }).length;
+      const leechCnt = all.filter(c => (state.srs[c.id]?.lapses || 0) >= 3).length;
 
-      const pills = document.getElementById('card-day-pills');
-      pills.innerHTML = '';
-      const dueBtn = document.createElement('button');
-      dueBtn.className = 'pill' + (state.cardDay === 0 ? ' active' : '');
-      dueBtn.textContent = `🔥 مرور امروز (${dueCnt})`;
-      dueBtn.onclick = () => { haptic('light'); state.cardDay = 0; state.flipped = false; buildCardQueue(); renderCards(); playWordAudio(); };
-      pills.appendChild(dueBtn);
+      const levels = [
+        { id: 'due', label: `🔥 مرور امروز (${dueCnt})` },
+        { id: 'all', label: `همه (${all.length})` },
+        { id: 'A1', label: 'A1' },
+        { id: 'A2', label: 'A2' },
+        { id: 'B1', label: 'B1' },
+        { id: 'leech', label: `⚠️ سمج (${leechCnt})` }
+      ];
+      const pills = document.getElementById('card-level-pills');
+      if (pills) {
+        pills.innerHTML = '';
+        levels.forEach(lv => {
+          const b = document.createElement('button');
+          b.className = 'pill' + (state.cardDay === 0 && state.cardLevel === lv.id ? ' active' : '');
+          b.textContent = lv.label;
+          b.onclick = () => { haptic('light'); state.cardDay = 0; state.cardLevel = lv.id; state.flipped = false; buildCardQueue(); renderCards(); playWordAudio(); };
+          pills.appendChild(b);
+        });
+      }
 
-      for (let d = 1; d <= 5; d++) {
-        const b = document.createElement('button');
-        b.className = 'pill' + (state.cardDay === d ? ' active' : '');
-        b.textContent = `درس ${d}`;
-        b.onclick = () => { haptic('light'); state.cardDay = d; state.flipped = false; buildCardQueue(); renderCards(); playWordAudio(); };
-        pills.appendChild(b);
+      const daySel = document.getElementById('card-day-select');
+      if (daySel) {
+        const dayOpts = ['<option value="0">📅 بر اساس سطح انتخابی (همه روزها)</option>'];
+        for (let d = 1; d <= 30; d++) {
+          const grp = d <= 5 ? 'A1 درس' : (d <= 10 ? 'A1 پایه' : (d <= 20 ? 'A2 + اتریش' : 'B1 + IT'));
+          dayOpts.push(`<option value="${d}">روز ${d} تقویم (${grp})</option>`);
+        }
+        daySel.innerHTML = dayOpts.join('');
+        daySel.value = String(state.cardDay);
+      }
+
+      const shiftBtn = document.getElementById('shift-mode-btn');
+      if (shiftBtn) {
+        shiftBtn.classList.toggle('btn-recall-active', state.shiftMode);
+        shiftBtn.textContent = state.shiftMode ? '🌙 شیفت: ۱۲تایی ✓' : '📚 حالت کامل: ۳۰تایی';
       }
 
       const card = getCurrentCard();
       if (!card) return;
-      document.getElementById('card-counter').textContent = `کارت ${state.cardIdx + 1} از ${state.sessionQueue.length}`;
+      const totalQ = state.sessionQueue.length || 1;
+      document.getElementById('card-counter').textContent = `کارت ${state.cardIdx + 1} از ${totalQ}`;
+      const progFill = document.getElementById('card-prog-fill');
+      if (progFill) progFill.style.width = `${Math.round(((state.cardIdx + 1) / totalQ) * 100)}%`;
+
+      const pos = detectCardPos(card);
+      const posNames = { der: 'der (مذکر)', die: 'die (مؤنث)', das: 'das (خنثی)', verb: 'فعل / صفت', phrase: 'ساختار / عبارت' };
+      const isLeech = (state.srs[card.id]?.lapses || 0) >= 3;
+      const metaEl = document.getElementById('flash-meta');
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <div style="display:flex;gap:4px;align-items:center;">
+            <span class="badge">${card.level || 'A1'} • روز ${card.day}</span>
+            ${isLeech ? '<span class="badge" style="background:var(--warn-soft,#F8E7E7)!important;color:#A63A3A!important;">⚠️ سمج</span>' : ''}
+          </div>
+          <span class="fc-pos-pill fc-pos-${pos}">${posNames[pos] || pos}</span>
+        `;
+      }
+      const svgEl = document.getElementById('flash-svg');
+      if (svgEl) svgEl.innerHTML = getCardSvg(card.icon || 'greeting');
+
       const frontEl = document.getElementById('flash-front');
       const meaningEl = document.getElementById('flash-meaning');
 
@@ -1832,10 +1957,37 @@
         meaningEl.textContent = card.meaning;
       }
 
-      document.getElementById('flash-ex').textContent = card.example;
+      const extraEl = document.getElementById('flash-extra-meta');
+      if (extraEl) {
+        extraEl.innerHTML = `
+          ${card.plural && card.plural !== '—' ? `<div style="font-size:11.5px;color:var(--muted);margin-top:3px;">جمع: <span class="ltr-inline">${card.plural}</span></div>` : ''}
+          ${card.at ? `<div class="fc-at-pill">🇦🇹 اتریش (ÖSD): ${card.at}</div>` : ''}
+        `;
+      }
+      document.getElementById('flash-ex').textContent = card.example || '';
+      const tipEl = document.getElementById('flash-tip');
+      if (tipEl) {
+        if (card.tip) {
+          tipEl.textContent = '💡 ' + card.tip;
+          tipEl.classList.remove('hidden');
+        } else {
+          tipEl.classList.add('hidden');
+        }
+      }
       document.getElementById('flash-back').classList.toggle('hidden', !state.flipped);
       document.getElementById('flash-hint').classList.toggle('hidden', state.flipped);
       document.getElementById('srs-controls').classList.toggle('hidden', !state.flipped);
+
+      const xrefEl = document.getElementById('card-xref-slot');
+      if (xrefEl) {
+        const matchLinks = [];
+        if (card.day <= 5) matchLinks.push({ label: `📖 درس ${card.day} (متن روز)`, onClick: `jumpTo('lesson',{day:${card.day}})` });
+        if (card.level === 'A2') matchLinks.push({ label: '🌉 پل A2→B1', onClick: "jumpTo('guide',{sec:'bridge'})" });
+        if (card.level === 'B1') matchLinks.push({ label: '🚀 نقشه راه B1', onClick: "jumpTo('guide',{sec:'roadmap'})" });
+        matchLinks.push({ label: '📚 جزوه ۱–۸', onClick: "jumpTo('guide',{sec:'u1'})" });
+        matchLinks.push({ label: '🗺️ تقویم ۳۰ روزه', onClick: "jumpTo('roadmap')" });
+        xrefEl.innerHTML = renderXrefBar('تطبیق با متن روز و بخش‌های مرتبط', matchLinks);
+      }
     }
 
     function flipCard() {
@@ -1850,10 +2002,12 @@
       const card = getCurrentCard();
       if (!card) return;
       const now = Date.now();
-      const prev = state.srs[card.id] || { intervalDays: 0, reps: 0 };
+      const prev = state.srs[card.id] || { intervalDays: 0, reps: 0, lapses: 0 };
       let intervalDays = 1;
+      let lapses = prev.lapses || 0;
       if (rating === 0) {
         intervalDays = 0;
+        lapses += 1;
         const insertAt = Math.min(state.sessionQueue.length, state.cardIdx + 4);
         state.sessionQueue.splice(insertAt, 0, card);
       } else if (rating === 1) {
@@ -1863,9 +2017,11 @@
       } else {
         intervalDays = prev.intervalDays >= 1 ? Math.round(prev.intervalDays * 3) : 4;
       }
+      if (intervalDays >= 4) intervalDays = Math.round(intervalDays * (0.95 + Math.random() * 0.1));
       state.srs[card.id] = {
         rating,
         reps: (prev.reps || 0) + 1,
+        lapses,
         intervalDays,
         dueAt: now + intervalDays * 86400000,
         ts: now
