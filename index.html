@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#06080f" />
+  <meta name="theme-color" content="#F5F0E6" />
   <title>آلمانی تا آوسبیلدونگ | ÖSD A1–B1 Pro</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,37 +47,41 @@
     }
 
     :root {
-      --bg: #05070d;
-      --bg-elevated: #0b101d;
-      --surface: rgba(15, 22, 38, 0.84);
-      --surface-solid: #0f1626;
-      --surface-2: rgba(23, 33, 56, 0.88);
-      --surface-3: rgba(31, 44, 74, 0.72);
-      --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #8b9bb4;
-      --accent: #6366f1;
-      --accent-bright: #818cf8;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.12);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.13);
-      --gold: #d4af37;
-      --gold-bright: #fbbf24;
-      --gold-soft: rgba(212, 175, 55, 0.13);
-      --amber: #f59e0b;
-      --red: #f43f5e;
-      --red-soft: rgba(244, 63, 94, 0.15);
-      --border: rgba(148, 163, 184, 0.15);
-      --border-strong: rgba(148, 163, 184, 0.26);
-      --glass-highlight: rgba(255, 255, 255, 0.06);
+      --bg: #F5F0E6;
+      --bg-elevated: #EFE9DC;
+      --surface: #FBF8F1;
+      --surface-solid: #FBF8F1;
+      --surface-2: #EDE5D5;
+      --surface-3: #E4DAC6;
+      --text: #2B2620;
+      --text-soft: #4A433A;
+      --muted: #736A5E;
+      --accent: #2E5266;
+      --accent-bright: #1F5E5B;
+      --accent-soft: #E5EEF2;
+      --teal: #1F5E5B;
+      --teal-soft: #E3F1EF;
+      --du: #9A5B13;
+      --du-soft: #F7EBDA;
+      --cyan: #2E5266;
+      --cyan-soft: #E5EEF2;
+      --green: #2A6F4E;
+      --green-soft: #E4F2EA;
+      --gold: #8C6A1D;
+      --gold-bright: #8C6A1D;
+      --gold-soft: #F5EEDB;
+      --amber: #9A5B13;
+      --red: #A63A3A;
+      --red-soft: #F8E7E7;
+      --border: #DFD6C5;
+      --border-strong: #C9BDA8;
+      --glass-highlight: rgba(43, 38, 32, 0.04);
       --radius-lg: 20px;
       --radius-md: 15px;
       --radius-sm: 11px;
       --font-fa: 'YekanBakh', Tahoma, system-ui, -apple-system, sans-serif;
       --font-de: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-card: 0 4px 14px rgba(43, 38, 32, 0.06);
     }
 
     * {
@@ -1087,6 +1091,45 @@
       .btn-audio-slow { padding: 5px 7px; font-size: 10.5px; }
       .btn-audio-main { padding: 5px 8px; font-size: 11px; }
     }
+    /* Warm Paper Eye-Comfort Overrides */
+    body { background: var(--bg) !important; color: var(--text) !important; line-height: 1.85; }
+    .ltr, .ltr-inline { unicode-bidi: isolate; }
+    .header, .nav { background: rgba(251, 248, 241, 0.96) !important; border-color: var(--border) !important; color: var(--text) !important; }
+    .header-title, .hero-title, .card strong, .g-de-text, .flash-front { color: var(--text) !important; }
+    .card, .hero, .guide-header-card, .flash-box { background: var(--surface) !important; border: 1px solid var(--border) !important; box-shadow: var(--shadow-card) !important; color: var(--text) !important; }
+    .pill { background: var(--surface) !important; color: var(--text-soft) !important; border: 1px solid var(--border) !important; }
+    .pill.active { background: var(--accent) !important; color: #FBF8F1 !important; border-color: var(--accent) !important; }
+    .nav-item { color: var(--muted) !important; }
+    .nav-item.active { color: var(--accent) !important; font-weight: 800; }
+    .btn-icon, .btn-audio-main, .btn-audio-slow, .quiz-opt, .tf-btn, .g-select { background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--border-strong) !important; }
+    .quiz-opt.correct, .tf-btn.correct { background: var(--green-soft) !important; border-color: var(--green) !important; color: var(--green) !important; }
+    .quiz-opt.wrong, .tf-btn.wrong { background: var(--red-soft) !important; border-color: var(--red) !important; color: var(--red) !important; }
+    .mod-tag, .badge { background: var(--accent-soft) !important; color: var(--accent) !important; border-color: var(--border-strong) !important; }
+    .note-box { background: var(--teal-soft) !important; border: 1px solid rgba(31, 94, 91, 0.25) !important; color: var(--text) !important; border-radius: 11px; padding: 9px 11px; font-size: 12.5px; margin-top: 8px; }
+    .warn-box { background: var(--warn-soft, #F8E7E7) !important; border: 1px solid rgba(166, 58, 58, 0.28) !important; color: var(--warn, #A63A3A) !important; border-radius: 11px; padding: 9px 11px; font-size: 12.5px; margin-top: 8px; }
+    .gold-box, .exam-spotlight { background: var(--gold-soft) !important; border: 1px solid rgba(140, 106, 29, 0.3) !important; color: var(--text) !important; border-radius: 14px; padding: 12px 14px; }
+    .g-ex { background: var(--surface-2) !important; border: 1px solid var(--border) !important; border-radius: 12px; padding: 10px 12px; margin-top: 8px; cursor: pointer; }
+    .g-ex.ans { background: var(--green-soft) !important; border-color: rgba(42, 111, 78, 0.35) !important; }
+    .g-lit { background: var(--teal-soft); color: var(--teal); padding: 4px 8px; border-radius: 7px; font-size: 12px; margin-top: 5px; display: block; }
+    .g-fa-line { color: var(--text) !important; font-size: 13px; margin-top: 5px; }
+    .g-pron { color: var(--muted) !important; font-size: 11.5px; margin-top: 3px; }
+    .g-tag.g-du { background: var(--du-soft) !important; color: var(--du) !important; }
+    .g-tag.g-sie { background: var(--accent-soft) !important; color: var(--accent) !important; }
+    .g-tag.g-ans { background: var(--green-soft) !important; color: var(--green) !important; }
+    .g-slot { background: var(--surface-2) !important; border-color: var(--border-strong) !important; }
+    .g-slot strong { color: var(--text) !important; }
+    .g-slot.verb { background: var(--accent-soft) !important; border-color: var(--accent) !important; }
+    .g-progress-wrap { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; border: 1px solid var(--border); }
+    .g-progress-bar { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+    .recall-on .g-recall-hide { filter: blur(6px); user-select: none; transition: filter 0.18s ease; }
+    .recall-on .g-ex.revealed .g-recall-hide { filter: none; }
+    .btn-mastery { width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--green); background: var(--green-soft); color: var(--green); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-mastery.done { background: var(--green); color: #FBF8F1; }
+    .btn-recall-active { background: var(--accent) !important; color: #FBF8F1 !important; border-color: var(--accent) !important; }
+    .srs-again { background: #A63A3A !important; } .srs-hard { background: #9A5B13 !important; }
+    .srs-good { background: #2A6F4E !important; } .srs-easy { background: #2E5266 !important; }
+    .day-cell { background: var(--surface) !important; color: var(--text-soft) !important; border-color: var(--border) !important; }
+    .day-cell.done { background: var(--green-soft) !important; color: var(--green) !important; border-color: var(--green) !important; }
   </style>
 </head>
 <body>
@@ -1220,17 +1263,22 @@
       </div>
     </section>
 
-    <!-- TAB 6: BOOKLETS / GUIDES (NATIVE DARK LUXURY UI) -->
+    <!-- TAB 6: BOOKLETS / GUIDES (WARM PAPER EYE-COMFORT) -->
     <section id="tab-guide" class="hidden">
       <div class="guide-header-card">
         <div class="row-between" style="margin-bottom:4px;">
           <div>
-            <span class="mod-tag" style="margin-bottom:4px;">📚 جزوه تعاملی A1.2 (نسخه ۲)</span>
-            <div style="font-size:14.5px;font-weight:800;color:#fff;">Treffen und kennenlernen — دیدار و معرفی</div>
+            <span class="mod-tag" style="margin-bottom:4px;">📚 جزوه جامع A1.2 (۷ فصل + نقشه A2)</span>
+            <div style="font-size:14.5px;font-weight:800;">راهنمای کامل از صفر تا آمادگی A2</div>
           </div>
           <span id="g-audio-status" class="badge">آماده پخش 🔊</span>
         </div>
-        <div class="g-voice-bar">
+        <div class="row-between" style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+          <span id="g-progress-text">پیشرفت تسلط: ۰ از ۸ بخش</span>
+          <button id="g-recall-btn" class="btn-icon" onclick="toggleRecall()">👁️ حالت خودآزمایی</button>
+        </div>
+        <div class="g-progress-wrap"><div id="g-progress-bar" class="g-progress-bar" style="width:0%"></div></div>
+        <div class="g-voice-bar" style="margin-top:8px;">
           <select id="g-voice-select" class="g-select"><option value="">انتخاب خودکار صدای آلمانی (de-DE)</option></select>
           <button class="btn-icon" onclick="stopDe()">⏹️ توقف</button>
         </div>
@@ -1250,21 +1298,22 @@
   </nav>
 
   <script src="data.js?v=6"></script>
-  <script src="guide_data.js?v=1"></script>
+  <script src="guide_data.js?v=2"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
       try {
-        tg.setHeaderColor?.('#05070d');
-        tg.setBackgroundColor?.('#05070d');
+        tg.setHeaderColor?.('#F5F0E6');
+        tg.setBackgroundColor?.('#F5F0E6');
       } catch (e) {}
     }
     const haptic = (t = 'light') => tg?.HapticFeedback?.impactOccurred?.(t);
 
     const state = {
-      day: 1, cardDay: 1, cardIdx: 0, flipped: false, slow: false, refId: 'alphabet', guideSec: 'all',
+      day: 1, cardDay: 1, cardIdx: 0, flipped: false, slow: false, refId: 'alphabet', guideSec: 'u1',
+      recallMode: false, guideDone: JSON.parse(localStorage.getItem('guideDone') || '[]'),
       lesenAns: {}, hoerenAns: {}, showTranscript: false, showModel: false,
       doneDays: JSON.parse(localStorage.getItem('doneDays') || '[]'),
       srs: JSON.parse(localStorage.getItem('srsProgress') || '{}')
@@ -1633,184 +1682,148 @@
       next();
     }
 
-    function renderGuideQA(title, groups, extraHtml = '') {
-      return `
-        <div class="card">
-          <span class="mod-tag">${title}</span>
-          ${extraHtml}
-          ${groups.map(g => `
-            <div class="g-group-block">
-              <div class="g-group-title">📌 ${g.title}</div>
-              ${g.items.map(it => {
-                const tagCls = it.tag === 'du' ? 'g-du' : it.tag === 'Sie' ? 'g-sie' : 'g-ans';
-                const cardCls = it.isAnswer ? 'ans' : it.tag === 'du' ? 'du-card' : it.tag === 'Sie' ? 'sie-card' : '';
-                const tagTxt = it.tag === 'du' ? 'du غیررسمی' : it.tag === 'Sie' ? 'Sie رسمی' : '✅ پاسخ';
-                const esc = JSON.stringify(it.de).replace(/"/g, '&quot;');
-                return `
-                  <div class="g-ex ${cardCls}">
-                    <div class="g-ex-top">
-                      <div class="ltr g-de-text">${it.de}</div>
-                      <div class="g-btn-pair">
-                        <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
-                        <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.62)">🐢 آهسته</button>
-                      </div>
-                    </div>
-                    <div class="g-lit">قالب آلمانی: ${it.literal}</div>
-                    <div class="g-fa-line"><span class="g-tag ${tagCls}">${tagTxt}</span> ${it.fa}</div>
-                    <div class="g-pron"><b>تلفظ:</b> ${it.pron}</div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `).join('')}
-        </div>
-      `;
+    function toggleRecall() {
+      haptic('light');
+      state.recallMode = !state.recallMode;
+      const btn = document.getElementById('g-recall-btn');
+      if (btn) btn.classList.toggle('btn-recall-active', state.recallMode);
+      const gc = document.getElementById('guide-content');
+      if (gc) gc.classList.toggle('recall-on', state.recallMode);
+    }
+
+    function toggleGuideDone(secId) {
+      haptic('medium');
+      if (state.guideDone.includes(secId)) {
+        state.guideDone = state.guideDone.filter(x => x !== secId);
+      } else {
+        state.guideDone.push(secId);
+      }
+      localStorage.setItem('guideDone', JSON.stringify(state.guideDone));
+      renderGuide();
     }
 
     function renderGuide() {
       const gd = window.GUIDE_DATA;
       if (!gd) return;
+      const totalSecs = gd.sections.length;
+      const doneCnt = state.guideDone.length;
+      const pTxt = document.getElementById('g-progress-text');
+      const pBar = document.getElementById('g-progress-bar');
+      if (pTxt) pTxt.textContent = `پیشرفت تسلط: ${doneCnt} از ${totalSecs} بخش`;
+      if (pBar) pBar.style.width = `${Math.round((doneCnt / totalSecs) * 100)}%`;
+
       const pills = document.getElementById('guide-pills');
       pills.innerHTML = '';
       gd.sections.forEach(s => {
         const b = document.createElement('button');
+        const isDone = state.guideDone.includes(s.id);
         b.className = 'pill' + (s.id === state.guideSec ? ' active' : '');
-        b.textContent = s.label;
+        b.textContent = (isDone ? '✓ ' : '') + s.label;
         b.onclick = () => { haptic('light'); state.guideSec = s.id; renderGuide(); };
         pills.appendChild(b);
       });
-      const show = id => state.guideSec === 'all' || state.guideSec === id;
+
+      const gc = document.getElementById('guide-content');
+      gc.classList.toggle('recall-on', state.recallMode);
+      const sec = state.guideSec;
       let html = '';
 
-      if (show('structure')) {
+      if (sec === 'roadmap') {
+        const rm = gd.roadmap;
         html += `
-          <div class="card">
-            <span class="mod-tag">۱. ساختار جمله خبری و صرف افعال</span>
-            <p style="font-size:12.5px;color:var(--text-soft);margin:4px 0 8px 0;">در جملات خبری آلمانی، <b style="color:#fff;">فعل همیشه در جایگاه دوم</b> قرار می‌گیرد:</p>
-            <div class="g-formula">
-              <div class="g-slot"><strong>Ich</strong><small>۱. فاعل (من)</small></div>
-              <span class="g-plus">+</span>
-              <div class="g-slot verb"><strong>bin</strong><small>۲. فعل (هستم)</small></div>
-              <span class="g-plus">+</span>
-              <div class="g-slot"><strong>27 Jahre alt.</strong><small>۳. بقیه جمله</small></div>
-            </div>
-            <div class="note-box">💡 مصدر «بودن» = <span class="ltr-inline">sein</span> ← برای <span class="ltr-inline">ich</span> می‌شود <span class="ltr-inline">bin</span>.</div>
-            ${gd.verbs.map(v => `
-              <div class="g-group-block">
-                <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;margin-bottom:7px;">${v.pronoun}</div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                  ${v.forms.map(f => {
-                    const esc = JSON.stringify(f.text).replace(/"/g, '&quot;');
-                    return `<button class="btn-audio-main ltr" onclick="speakDe(${esc}, 0.9)">🔊 ${f.text}</button>`;
-                  }).join('')}
-                </div>
+          <div class="gold-box">
+            <span class="mod-tag" style="margin-bottom:6px;">🎯 نقشه راه ۸ هفته‌ای: صفر تا آزمون A2</span>
+            <p style="font-size:12.5px;margin:4px 0 8px 0;">${rm.summary}</p>
+            <div style="font-size:12.5px;font-weight:800;margin-top:8px;color:var(--warn);">⚠️ ۳ شکاف مهم برای آزمون A2:</div>
+            ${rm.gaps.map(g => `
+              <div class="g-ex" style="cursor:default;">
+                <div style="font-size:12.5px;font-weight:700;">${g.title}</div>
+                <div style="font-size:12px;color:var(--text-soft);margin-top:2px;">${g.desc}</div>
+              </div>
+            `).join('')}
+            <div style="font-size:12.5px;font-weight:800;margin-top:12px;color:var(--primary);">📅 برنامه فشرده ۸ هفته‌ای:</div>
+            ${rm.weeks.map(w => `
+              <div class="g-ex ans" style="cursor:default;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--green);">${w.label}</div>
+                <div style="font-size:12px;margin-top:2px;">${w.desc}</div>
               </div>
             `).join('')}
           </div>
         `;
-      }
-
-      if (show('du_sie')) {
-        html += `
-          <div class="card">
-            <span class="mod-tag">۲. تفاوت کلیدی du (غیررسمی) و Sie (رسمی)</span>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>ویژگی</th><th>du (دوستانه)</th><th>Sie (رسمی / آزمون)</th></tr></thead>
-                <tbody>
-                  ${gd.duSieRows.map(r => `<tr><td><b style="color:#fff;">${r.feat}</b></td><td style="color:#fde68a;">${r.du}</td><td style="color:#c7d2fe;">${r.sie}</td></tr>`).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-
-      if (show('name')) html += renderGuideQA('۳. پرسیدن و گفتن نام', gd.qa.name);
-
-      if (show('age')) {
-        const ageTip = `
-          <div class="note-box">
-            <div class="row-between">
-              <span>💡 <b>ساخت عدد ۲۷:</b> یکان + und + دهگان ← <span class="ltr-inline">siebenundzwanzig</span></span>
-              <div class="g-btn-pair">
-                <button class="btn-audio-main" onclick="speakDe('siebenundzwanzig', 0.9)">🔊</button>
-                <button class="btn-audio-slow" onclick="speakDe('siebenundzwanzig', 0.6)">🐢 آهسته</button>
+      } else {
+        const u = gd.units[sec];
+        if (u) {
+          html += `
+            <div class="card">
+              <span class="mod-tag">${u.title}</span>
+              <div class="note-box">
+                <ul style="margin:0;padding-right:16px;">
+                  ${u.tips.map(t => `<li style="margin-bottom:4px;">${t}</li>`).join('')}
+                </ul>
+              </div>
+              ${sec === 'u1' ? `
+                <details style="margin-top:10px;">
+                  <summary style="font-size:12.5px;font-weight:800;color:var(--primary);cursor:pointer;">📊 جدول طلایی آرتیکل‌ها (Nom / Akk / Dat)</summary>
+                  ${gd.cases.map(c => `
+                    <div class="g-ex" style="cursor:default;">
+                      <div style="font-size:12.5px;font-weight:700;">${c.name}</div>
+                      <div class="ltr" style="font-size:12px;font-weight:700;color:var(--primary);margin-top:3px;">${c.forms}</div>
+                      <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${c.note}</div>
+                    </div>
+                  `).join('')}
+                </details>
+              ` : ''}
+              ${sec === 'u6' ? `
+                <details style="margin-top:10px;">
+                  <summary style="font-size:12.5px;font-weight:800;color:var(--primary);cursor:pointer;">📊 ضمایر شخصی (Nom / Akk / Dat) + صوت</summary>
+                  ${gd.pronouns.map(p => {
+                    const esc = JSON.stringify(p.ex).replace(/"/g, '&quot;');
+                    return `
+                      <div class="g-ex" style="cursor:default;">
+                        <div class="row-between">
+                          <div class="ltr" style="font-size:12.5px;font-weight:700;">${p.nom} → ${p.akk} → <span style="color:var(--primary);">${p.dat}</span></div>
+                          <button class="btn-audio-main" onclick="speakDe(${esc}, 0.9)">🔊 ${p.ex}</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </details>
+              ` : ''}
+              ${u.items.map(it => {
+                const esc = JSON.stringify(it.de).replace(/"/g, '&quot;');
+                return `
+                  <div class="g-ex" onclick="this.classList.toggle('revealed')">
+                    <div class="g-ex-top">
+                      <div class="ltr g-de-text">${it.de}</div>
+                      <div class="g-btn-pair" onclick="event.stopPropagation()">
+                        <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
+                        <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.65)">🐢 آهسته</button>
+                      </div>
+                    </div>
+                    <div class="g-recall-hide">
+                      <div class="g-lit">قالب آلمانی: ${it.literal}</div>
+                      <div class="g-fa-line"><span class="g-tag g-sie">${it.tag}</span> ${it.fa}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+              <div class="gold-box" style="margin-top:12px;">
+                <div style="font-size:12px;font-weight:800;color:var(--gold);">🗣️ چک‌پوینت ۵ دقیقه‌ای (Active Recall):</div>
+                <div style="font-size:12px;margin-top:3px;">${u.checkpoint}</div>
               </div>
             </div>
-          </div>
-        `;
-        html += renderGuideQA('۴. سن (۲۷ سال) و خواندن سال‌ها', gd.qa.age, ageTip);
-        html += `
-          <div class="card">
-            <span class="mod-tag">📅 آموزش صوتی خواندن سال‌ها</span>
-            <ul style="font-size:12px;color:var(--text-soft);padding-right:18px;margin:4px 0 8px 0;">
-              <li><b style="color:#fff;">قبل از ۲۰۰۰ (۱۹۹۹):</b> دو رقم اول + <span class="ltr-inline">hundert</span> + دو رقم دوم</li>
-              <li><b style="color:#fff;">۲۰۰۰ به بعد (۲۰۲۶):</b> <span class="ltr-inline">zweitausend...</span></li>
-            </ul>
-            ${gd.years.map(y => {
-              const esc = JSON.stringify(y.de).replace(/"/g, '&quot;');
-              return `
-                <div class="g-ex">
-                  <div class="g-ex-top">
-                    <div class="ltr g-de-text"><span class="g-tag g-yr">${y.year}</span>${y.de}</div>
-                    <div class="g-btn-pair">
-                      <button class="btn-audio-main" onclick="speakDe(${esc}, 0.9)">🔊</button>
-                      <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.6)">🐢 آهسته</button>
-                    </div>
-                  </div>
-                  <div class="g-lit">تجزیه عدد: ${y.breakdown}</div>
-                  <div class="g-pron"><b>تلفظ:</b> ${y.pron}</div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+          `;
+        }
       }
 
-      if (show('origin')) {
-        const irTip = `<div class="warn-box">⚠️ ایران آرتیکل دارد (<span class="ltr-inline">der Iran</span>): <span class="ltr-inline">aus dem Iran</span> / <span class="ltr-inline">im Iran</span></div>`;
-        html += renderGuideQA('۵. ملیت (Woher) و محل سکونت (Wo)', gd.qa.origin, irTip);
-      }
+      const isDone = state.guideDone.includes(sec);
+      html += `
+        <button class="btn-mastery ${isDone ? 'done' : ''}" onclick="toggleGuideDone('${sec}')">
+          ${isDone ? '✅ این بخش مسلط شد (کلیک برای لغو)' : '✅ این بخش را مسلط شدم'}
+        </button>
+      `;
 
-      if (show('family')) html += renderGuideQA('۶. خانواده و وضعیت تأهل', gd.qa.family);
-      if (show('job')) html += renderGuideQA('۷. شغل و حرفه (Beruf)', gd.qa.job);
-      if (show('hobbies')) html += renderGuideQA('۸. سرگرمی‌ها (Hobbys)', gd.qa.hobbies);
-
-      if (show('exam')) {
-        html += `
-          <div class="exam-spotlight">
-            <div class="row-between" style="margin-bottom:6px;">
-              <span class="mod-tag" style="margin-bottom:0;background:rgba(212,175,55,0.18);color:#fde68a;border-color:rgba(212,175,55,0.42);">🎯 ۹. بخش ویژه آزمون A1 (Sprechen Teil 1)</span>
-              <button class="btn-cta-gold" onclick="playExamIntro()">▶️ پخش کامل معرفی</button>
-            </div>
-            <div class="exam-banner">
-              معرفی استاندارد ۶–۷ جمله‌ای برای بخش اول آزمون شفاهی A1 (گوته / ÖSD) — آماده تسلط تا پایان ماه روی کارت‌های <b>Name, Alter (27), Land, Wohnort, Sprachen, Beruf, Hobby</b>.
-            </div>
-            ${gd.examIntro.map(l => {
-              const esc = JSON.stringify(l.de).replace(/"/g, '&quot;');
-              return `
-                <div class="g-ex ans">
-                  <div class="g-ex-top">
-                    <div style="flex:1;min-width:0;">
-                      <span class="exam-label-chip">${l.label}</span>
-                      <div class="ltr g-de-text">${l.de}</div>
-                    </div>
-                    <div class="g-btn-pair">
-                      <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
-                      <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.62)">🐢 آهسته</button>
-                    </div>
-                  </div>
-                  <div class="g-lit">قالب آلمانی: ${l.literal}</div>
-                  <div class="g-fa-line">${l.fa}</div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      }
-
-      document.getElementById('guide-content').innerHTML = html;
+      gc.innerHTML = html;
     }
 
     renderLesson();
