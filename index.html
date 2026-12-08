@@ -274,7 +274,7 @@
     <button class="nav-item" onclick="switchTab('roadmap', this)"><span class="nav-icon">🗺️</span>نقشه</button>
   </nav>
 
-  <script src="data.js?v=5"></script>
+  <script src="data.js?v=6"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
@@ -295,6 +295,11 @@
       audioEl.src = src;
       audioEl.playbackRate = state.slow ? 0.8 : 1.0;
       audioEl.play().catch(() => {});
+    }
+    function playText(text) {
+      haptic('light');
+      const src = window.APP_DATA.audioMap?.[text];
+      if (src) playMp3(src);
     }
 
     function switchTab(name, btn) {
@@ -339,15 +344,21 @@
 
       // 1. Lesen
       document.getElementById('mod-lesen').innerHTML = `
-        <span class="mod-tag">📖 ماژول ۱: Lesen (متن واقعی آزمون)</span>
-        <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">${l.lesen.title}</div>
+        <div class="row-between">
+          <span class="mod-tag">📖 ماژول ۱: Lesen (متن واقعی آزمون)</span>
+          <button class="btn-icon" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.text)">🔊 شنیدن متن</button>
+        </div>
+        <div style="font-weight:700;font-size:13.5px;margin:4px 0 6px 0">${l.lesen.title}</div>
         <div class="ltr" style="background:var(--surface-2);padding:10px;border-radius:10px;font-size:13px;margin-bottom:10px">${l.lesen.text}</div>
         ${l.lesen.questions.map((q, qi) => {
           const key = `${state.day}_${qi}`;
           const picked = state.lesenAns[key];
           return `
             <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
-              <div class="ltr" style="font-size:13px;font-weight:600">${qi + 1}. ${q.q}</div>
+              <div class="row-between">
+                <div class="ltr" style="font-size:13px;font-weight:600;flex:1">${qi + 1}. ${q.q}</div>
+                <button class="btn-icon" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.questions[${qi}].q)">🔊</button>
+              </div>
               <div class="tf-row">
                 <button class="tf-btn ${picked === true ? (q.answer === true ? 'correct' : 'wrong') : (picked !== undefined && q.answer === true ? 'correct' : '')}" onclick="pickLesen(${qi}, true)">Richtig (درست)</button>
                 <button class="tf-btn ${picked === false ? (q.answer === false ? 'correct' : 'wrong') : (picked !== undefined && q.answer === false ? 'correct' : '')}" onclick="pickLesen(${qi}, false)">Falsch (غلط)</button>
@@ -399,7 +410,7 @@
         <div style="font-size:12px;color:#a5b4fc;font-weight:700">چک‌لیست ممتحن (قبل از ارسال تیک بزن):</div>
         ${l.schreiben.checklist.map(c => `<label class="check-item"><input type="checkbox" /> <span>${c}</span></label>`).join('')}
         <button class="btn-icon" style="margin-top:10px" onclick="state.showModel=!state.showModel; renderLesson()">✅ ${state.showModel ? 'پنهان کردن نمونه نمره کامل' : 'نمایش نمونه پاسخ نمره کامل'}</button>
-        ${state.showModel ? `<pre class="ltr note-box" style="white-space:pre-wrap;color:#6ee7b7;font-family:inherit">${l.schreiben.model}</pre>` : ''}
+        ${state.showModel ? `<pre class="ltr note-box" style="white-space:pre-wrap;color:#6ee7b7;font-family:inherit">${l.schreiben.model}</pre><button class="btn-icon" style="margin-top:6px" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].schreiben.model)">🔊 شنیدن نمونه پاسخ</button>` : ''}
       `;
 
       // 4. Sprechen + YouTube
@@ -409,7 +420,9 @@
         <div class="ltr" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
           ${l.sprechen.prompts.map(p => `<span class="badge">${p}</span>`).join('')}
         </div>
-        <div class="ltr" style="font-size:12.5px;background:var(--surface-2);padding:8px;border-radius:8px;margin-bottom:10px">${l.sprechen.redemittel.join('<br>')}</div>
+        <div class="ltr" style="font-size:12.5px;background:var(--surface-2);padding:8px;border-radius:8px;margin-bottom:10px">
+          ${l.sprechen.redemittel.map((r, ri) => `<div class="row-between" style="margin-bottom:4px"><span>${r}</span><button class="btn-icon" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].sprechen.redemittel[${ri}])">🔊</button></div>`).join('')}
+        </div>
         <div style="font-size:12px;color:#93c5fd;font-weight:700">🎬 ${l.youtubeTitle}</div>
         <div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${l.youtubeId}?playsinline=1" allowfullscreen></iframe></div>
       `;
@@ -547,9 +560,12 @@
           ${cur.blocks.map(bl => `
             <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
               <div style="font-weight:700;font-size:13px;color:#6ee7b7;margin-bottom:6px">${bl.heading}</div>
-              ${bl.rows.map(rw => `
+              ${bl.rows.map((rw, rwi) => `
                 <div style="background:var(--surface-2);padding:8px 10px;border-radius:8px;margin-bottom:6px">
-                  <div class="ltr" style="font-size:13px;font-weight:700;color:#f8fafc">${rw[0]}</div>
+                  <div class="row-between">
+                    <div class="ltr" style="font-size:13px;font-weight:700;color:#f8fafc;flex:1">${rw[0]}</div>
+                    ${window.APP_DATA.audioMap?.[rw[0]] ? `<button class="btn-icon" onclick="playText(${JSON.stringify(rw[0]).replace(/"/g, '&quot;')})">🔊</button>` : ''}
+                  </div>
                   <div style="font-size:12px;color:#cbd5e1;margin-top:2px">${rw[1]}</div>
                 </div>
               `).join('')}
