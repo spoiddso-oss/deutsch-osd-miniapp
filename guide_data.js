@@ -1,3 +1,4 @@
+// Comprehensive A1.2 -> A2 Booklet Data (Extracted & Rewritten)
 window.GUIDE_DATA = {
   "sections": [
     {
@@ -94,13 +95,13 @@ window.GUIDE_DATA = {
   ],
   "units": {
     "u1": {
-      "title": "فصل ۱: Der Lebenslauf (معرفی، شغل، گذشته، اکوزاتیو و داتیو)",
+      "title": "فصل ۱: معرفی، شغل، گذشته و حالت‌های فاعل/مفعول",
       "tips": [
-        "در جملات خبری فعل همیشه جایگاه ۲ است (Ich bin 27 Jahre alt).",
-        "تفاوت مهم: studieren (تحصیل دانشگاهی) ≠ lernen (یادگیری عمومی). پسوند -in شغل را مؤنث می‌کند.",
-        "گذشته در مکالمه: Perfekt (haben/sein + Partizip II آخر جمله)، اما برای haben → hatte و sein → war از Präteritum استفاده می‌کنیم."
+        "قانون طلایی جمله خبری: فعل صرف‌شده همیشه در جایگاه ۲ می‌نشیند (Ich bin 27 Jahre alt).",
+        "تفاوت مهم: studieren فقط برای تحصیل دانشگاهی است؛ lernen برای یادگیری عمومی (مثل زبان). پسوند -in شغل را مؤنث می‌کند (der Lehrer ← die Lehrerin).",
+        "گذشته در مکالمه روزمره: ساختار Perfekt (haben یا sein در جایگاه ۲ + Partizip II در آخر جمله). استثنا: برای «داشتن» از hatte و برای «بودن» از war استفاده می‌کنیم."
       ],
-      "checkpoint": "۳ جمله کلیدی بدون نگاه کردن بگو: سن ۲۷ سال، رشته/شغل خودت، و یک جمله گذشته با hatte یا war.",
+      "checkpoint": "بدون نگاه کردن ۳ جمله بگو: سن خودت (۲۷ سال)، شغل یا رشته‌ات، و یک خاطره کوتاه گذشته با hatte یا war.",
       "items": [
         {
           "de": "Ich bin siebenundzwanzig Jahre alt und komme aus dem Iran.",
@@ -159,13 +160,13 @@ window.GUIDE_DATA = {
       ]
     },
     "u2": {
-      "title": "فصل ۲: Reisen (سفر، افعال مودال، ضمیر man و حالت دستوری)",
+      "title": "فصل ۲: سفر، افعال مُدال، ضمیر man و حالت دستوری",
       "tips": [
-        "افعال مودال (können, müssen, dürfen, wollen, möchten, sollen): فعل مودال جایگاه ۲ صرف می‌شود و فعل اصلی به صورت مصدر در آخر جمله می‌رود.",
-        "ضمیر نامعین man: به معنی «آدم / افراد» (با حروف کوچک و یک n) و فعلش مثل er/sie/es صرف می‌شود.",
-        "حالت دستوری (Imperativ): برای Sie جای فعل و Sie را عوض کن (Gehen Sie!). برای du پایانه -st را حذف کن (Komm!)."
+        "افعال مُدال (können, müssen, dürfen, wollen, möchten, sollen): فعل مُدال در جایگاه ۲ صرف می‌شود و فعل اصلی به شکل مصدر در انتهای جمله می‌آید.",
+        "ضمیر نامعین man: به معنی «آدم / افراد» است (با m کوچک و یک n) و فعل آن همیشه مثل سوم‌شخص مفرد (er/sie/es) صرف می‌شود.",
+        "حالت دستوری (Imperativ): برای خطاب محترمانه جای فعل و Sie را عوض کن (Gehen Sie!). برای خطاب صمیمی du پایانه -st را حذف کن (Komm!)."
       ],
-      "checkpoint": "یک درخواست مودال بساز، یک ممنوعیت با man بگو، و یک آدرس‌دهی با Imperativ تمرین کن.",
+      "checkpoint": "یک درخواست محترمانه با فعل مُدال بساز، یک قانون یا ممنوعیت با man بگو، و یک آدرس کوتاه با Imperativ بده.",
       "items": [
         {
           "de": "Entschuldigen Sie, können Sie mir bitte helfen?",
@@ -200,13 +201,13 @@ window.GUIDE_DATA = {
       ]
     },
     "u3": {
-      "title": "فصل ۳: Körper und Gesundheit (بدن، سلامتی، وقت دکتر و انعکاسی)",
+      "title": "فصل ۳: بدن، سلامتی، نوبت دکتر و افعال انعکاسی",
       "tips": [
-        "بیان درد: Mein Kopf tut weh (مفرد: tut) / Meine Augen tun weh (جمع: tun).",
-        "افعال انعکاسی (Reflexivverben): فاعل و مفعول یکی هستند (ich → mich، du → dich، er/sie/es → sich).",
-        "وقت دکتر: vereinbaren (تنظیم کردن)، verschieben (جابه‌جا کردن)، absagen (لغو کردن)."
+        "بیان درد: برای یک عضو مفرد از tut weh استفاده کن (Mein Kopf tut weh) و برای اعضای جمع از tun weh (Meine Augen tun weh).",
+        "افعال انعکاسی (Reflexivverben): وقتی فاعل و مفعول یک نفر باشند (ich ← mich، du ← dich، er/sie/es ← sich).",
+        "واژگان کلیدی مطب دکتر: vereinbaren (نوبت گرفتن)، verschieben (جابه‌جا کردن نوبت)، absagen (لغو کردن نوبت)."
       ],
-      "checkpoint": "تلفنی وقت دکترت را با verschieben جابه‌جا کن و بگو سرت درد می‌کند.",
+      "checkpoint": "در یک مکالمه فرضی تلفنی، نوبت دکترت را با verschieben جابه‌جا کن و بگو سرت درد می‌کند.",
       "items": [
         {
           "de": "Mein Kopf tut sehr weh und ich habe starke Rückenschmerzen.",
@@ -235,12 +236,12 @@ window.GUIDE_DATA = {
       ]
     },
     "u4": {
-      "title": "فصل ۴: In der Stadt (حمل‌ونقل، حروف اضافه مکانی، ادغام‌ها و تاریخ)",
+      "title": "فصل ۴: در شهر، حمل‌ونقل، حروف اضافه مکانی و تاریخ",
       "tips": [
-        "ادغام‌های حیاتی Dativ: in+dem = im | an+dem = am | bei+dem = beim | zu+dem = zum | zu+der = zur.",
-        "تاریخ (Datum): اعداد ترتیبی تا ۱۹ پسوند -te و از ۲۰ به بعد -ste می‌گیرند. بعد از am یک -n اضافه می‌شود (am 1. März = am ersten März)."
+        "ادغام‌های پرکاربرد Dativ: عبارت‌های in+dem = im | an+dem = am | bei+dem = beim | zu+dem = zum | zu+der = zur.",
+        "خواندن تاریخ (Datum): اعداد ترتیبی تا ۱۹ پسوند -te و از ۲۰ به بعد -ste می‌گیرند. بعد از حرف اضافه am یک -n اضافه می‌شود (am 1. März = am ersten März)."
       ],
-      "checkpoint": "تاریخ تولدت را با am + عدد ترتیبی بگو و تفاوت für den Bus و mit dem Zug را تکرار کن.",
+      "checkpoint": "تاریخ تولدت را با am + عدد ترتیبی بگو و تفاوت کاربرد für den Bus و mit dem Zug را تکرار کن.",
       "items": [
         {
           "de": "Ich kaufe eine Fahrkarte für den Bus, aber ich fahre mit dem Zug.",
@@ -275,12 +276,12 @@ window.GUIDE_DATA = {
       ]
     },
     "u5": {
-      "title": "فصل ۵: Dienstleistungen (خدمات، تعمیرات، زمان و Konjunktiv II)",
+      "title": "فصل ۵: خدمات، تعمیرات، بیان زمان و درخواست مؤدبانه (Konjunktiv II)",
       "tips": [
-        "درخواست فوق‌مودبانه (Konjunktiv II — مهم برای A1/A2): از Könnten Sie bitte ...? یا Würden Sie bitte ...? + مصدر در آخر جمله استفاده کن.",
-        "حروف اضافه زمانی: am (روزها و تاریخ)، im (ماه‌ها و فصل‌ها)، um (ساعت)، in + Dativ (ظرفِ مدتِ...)."
+        "درخواست فوق‌مؤدبانه (حیاتی در ÖSD A1/A2): با Könnten Sie bitte ...? یا Würden Sie bitte ...? شروع کن و فعل اصلی را در آخر جمله بگذار.",
+        "حروف اضافه زمانی: am برای روزها و تاریخ، im برای ماه‌ها و فصل‌ها، um برای ساعت دقیق، و in + Dativ برای «ظرفِ مدتِ...»."
       ],
-      "checkpoint": "یک درخواست فوق‌مودبانه با Könnten Sie و یک رزرو با Ich würde gerne بگو.",
+      "checkpoint": "یک درخواست مؤدبانه با Könnten Sie بگو و یک رزرو یا سفارش با Ich würde gerne تمرین کن.",
       "items": [
         {
           "de": "Mein Handy ist kaputt. Wie lange dauert die Reparatur?",
@@ -315,12 +316,12 @@ window.GUIDE_DATA = {
       ]
     },
     "u6": {
-      "title": "فصل ۶: Mode und Klamotten (پوشاک، ضمایر و مقایسه صفات)",
+      "title": "فصل ۶: پوشاک، ضمایر و مقایسه صفات",
       "tips": [
-        "مقایسه صفات (Komparation): تفضیلی (-er + als) و عالی (am ...-sten).",
-        "بی‌قاعده‌های حیاتی: gut → besser → am besten | viel → mehr → am meisten | gern → lieber → am liebsten | groß → größer → am größten."
+        "مقایسه صفات (Komparation): برای صفت تفضیلی پسوند -er + als می‌گذاریم و برای صفت عالی از ساختار am ...-sten استفاده می‌کنیم.",
+        "بی‌قاعده‌های پرتکرار: gut ← besser ← am besten | viel ← mehr ← am meisten | gern ← lieber ← am liebsten | groß ← größer ← am größten."
       ],
-      "checkpoint": "با gefallen و stehen یک نظر درباره لباس بگو و ۲ صفت را با als مقایسه کن.",
+      "checkpoint": "با افعال gefallen و stehen درباره یک لباس نظر بده و ۲ صفت را با als مقایسه کن.",
       "items": [
         {
           "de": "Wie gefällt dir mein neuer Mantel? Er steht dir sehr gut!",
@@ -355,12 +356,12 @@ window.GUIDE_DATA = {
       ]
     },
     "u7": {
-      "title": "فصل ۷: Feste und Feiern (دعوت‌نامه، حرف ربط denn و Futur I)",
+      "title": "فصل ۷: جشن‌ها، دعوت‌نامه، حرف ربط denn و زمان آینده (Futur I)",
       "tips": [
-        "حرف ربط denn (زیرا): جایگاه صفر دارد! ترتیب جمله دوم عوض نمی‌شود (فاعل + فعل جایگاه ۲) و همیشه قبلش کاما می‌گذاریم.",
-        "زمان آینده (Futur I): فعل کمکی werden (جایگاه ۲) + مصدر در آخر جمله (ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden)."
+        "حرف ربط denn (زیرا): جایگاه صفر دارد؛ یعنی ترتیب جمله بعدی عوض نمی‌شود (فاعل + فعل در جایگاه ۲) و همیشه قبل از آن ویرگول می‌گذاریم.",
+        "زمان آینده (Futur I): فعل کمکی werden در جایگاه ۲ صرف می‌شود و فعل اصلی به صورت مصدر در آخر جمله می‌رود (ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden)."
       ],
-      "checkpoint": "یک دعوت‌نامه کوتاه بگو و با denn دلیل نیامدنت را توضیح بده، سپس یک هدف ماه آینده با werden بگو.",
+      "checkpoint": "یک دعوت کوتاه بنویس، با denn دلیل نیامدنت را توضیح بده، و یک هدف ماه آینده را با werden بگو.",
       "items": [
         {
           "de": "Leider kann ich nicht zur Party kommen, denn ich bin krank.",
@@ -395,7 +396,7 @@ window.GUIDE_DATA = {
       ]
     },
     "u8": {
-      "title": "فصل ۸: تکمیلی حیاتی آزمون A2 (شکاف‌های Nebensatz، مودال گذشته و صفت)",
+      "title": "فصل ۸: تکمیلی آزمون A2 (جملات پیرو، مودال گذشته و صفت)",
       "grammar": [
         {
           "title": "۱. جملات پیرو (Nebensätze) با weil, dass, wenn, obwohl",
@@ -418,7 +419,7 @@ window.GUIDE_DATA = {
           "note": "در آزمون A2 هر ۳ نکته سوال را باید در ۳ جمله واضح جواب بدهی (حدود ۳۰ تا ۴۰ کلمه) و حداقل یک جمله با weil یا wenn بنویسی تا نمره کامل بگیری."
         }
       ],
-      "checkpoint": "با صدای بلند بگو: امروز نمی‌توانم بیایم چون (weil) باید کار کنم؛ و بگو دیروز مجبور بودم (musste) به دکتر بروم.",
+      "checkpoint": "با صدای بلند بگو: «امروز نمی‌توانم بیایم چون (weil) باید کار کنم» و «دیروز مجبور بودم (musste) به دکتر بروم».",
       "items": [
         {
           "de": "Ich komme heute nicht, weil ich zwölf Stunden arbeiten muss.",
@@ -456,11 +457,16 @@ window.GUIDE_DATA = {
           "fa": "دنبال یک خانه ارزان (eine -e) در یک خیابان آرام (einer -en) می‌گردم.",
           "tag": "Adjektiv"
         }
+      ],
+      "tips": [
+        "در A2 دیگر فقط denn کافی نیست: با weil، dass، wenn و obwohl فعل صرف‌شده به آخر جمله می‌رود.",
+        "برای گذشته افعال مُدال به جای Perfekt از Präteritum استفاده کن: konnte، musste، wollte، durfte، sollte (بدون اوملات!).",
+        "در حالت Dativ (چه با dem/der و چه با einem/einer) پسوند صفت قبل از اسم همیشه -en می‌گیرد."
       ]
     }
   },
   "roadmap": {
-    "summary": "این دوره A1.2 حدود ۷۰٪ گرامر پایه A2 را هم پوشش داده است. با روزی ۳ تا ۴ ساعت مطالعه منظم، رسیدن به سطح آزمون A2 تا آخر ماه آینده (۷ تا ۸ هفته) کاملاً شدنی است.",
+    "summary": "این جزوه حدود ۷۰٪ گرامر پایه A2 را هم پوشش می‌دهد. با برنامه منظم شبانه و مرور روزهای آف، رسیدن به آمادگی آزمون A2 در ۷ تا ۸ هفته کاملاً در دسترس است.",
     "gaps": [
       {
         "title": "۱. جملات پیرو (Nebensätze) با weil, dass, wenn, obwohl",

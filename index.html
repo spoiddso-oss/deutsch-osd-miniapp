@@ -1148,6 +1148,20 @@
     .de-key { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--font-de); font-size: 13px; font-weight: 700; cursor: pointer; }
     .search-inp { width: 100%; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; margin-bottom: 8px; }
     .star-btn { background: none; border: none; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+    .xref-bar { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
+    .xref-title { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .xref-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .xref-chip { background: var(--surface-2); color: var(--accent); border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 10px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .xref-chip:active { transform: scale(0.97); background: var(--accent-soft); }
+    .kashoei-select { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700; margin-bottom: 8px; cursor: pointer; }
+    details.kashoei-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 8px 11px; margin-bottom: 10px; }
+    details.kashoei-box > summary { font-size: 12.5px; font-weight: 800; color: var(--accent); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    details.kashoei-box > summary::-webkit-details-marker { display: none; }
+    details.kashoei-box > summary::after { content: '▼'; font-size: 10px; color: var(--muted); }
+    details.kashoei-box[open] > summary::after { content: '▲'; }
+    .kashoei-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .kashoei-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; text-align: right; font-family: inherit; }
+    .kashoei-row.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
     .sim-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
     .sim-row input[type="range"] { flex: 1; accent-color: var(--accent); }
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
@@ -1261,6 +1275,7 @@
 
     <!-- TAB 3: REFERENCE HUB (SEARCH + RECALL + STARS + QUICK QUIZ) -->
     <section id="tab-ref" class="hidden">
+      <select id="ref-select" class="kashoei-select" onchange="state.refId=this.value; state.refQuiz=null; renderRef();" aria-label="انتخاب کشویی مرجع پایه"></select>
       <div id="ref-pills" class="day-pills"></div>
       <input id="ref-search" class="search-inp" type="search" placeholder="🔍 جستجوی سریع در مرجع (مثلاً aus, ihr, 17)..." oninput="state.refQuery=this.value; renderRefContent();" />
       <div class="mode-bar" style="margin-top:0;">
@@ -1342,6 +1357,8 @@
           <button class="btn-icon" onclick="stopDe()">⏹️ توقف</button>
         </div>
       </div>
+      <select id="guide-select" class="kashoei-select" onchange="state.guideSec=this.value; renderGuide();" aria-label="انتخاب کشویی فصل‌های جزوه"></select>
+      <div id="guide-drawer-slot"></div>
       <div id="guide-pills" class="day-pills"></div>
       <div id="guide-content"></div>
     </section>
@@ -1357,7 +1374,7 @@
   </nav>
 
   <script src="data.js?v=7"></script>
-  <script src="guide_data.js?v=3"></script>
+  <script src="guide_data.js?v=4"></script>
   <script src="roadmap-data.js?v=1"></script>
   <script>
     const tg = window.Telegram?.WebApp;
@@ -1410,6 +1427,42 @@
       btn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (name === 'cards') playWordAudio();
+    }
+
+    function jumpTo(tab, opts = {}) {
+      const btn = document.querySelector(`.nav-item[onclick*="'${tab}'"]`);
+      if (tab === 'lesson') {
+        if (opts.day) state.day = opts.day;
+        if (opts.step) state.lessonStep = opts.step;
+        renderLesson();
+      } else if (tab === 'cards') {
+        if (opts.day) { state.cardDay = opts.day; state.cardIdx = 0; state.flipped = false; }
+        renderCards();
+      } else if (tab === 'ref') {
+        if (opts.refId) state.refId = opts.refId;
+        state.refQuiz = null;
+        renderRef();
+      } else if (tab === 'guide') {
+        if (opts.sec) state.guideSec = opts.sec;
+        renderGuide();
+      } else if (tab === 'examiner') {
+        renderExaminer();
+      } else if (tab === 'roadmap') {
+        renderRoadmap();
+      }
+      if (btn) switchTab(tab, btn);
+    }
+
+    function renderXrefBar(title, links) {
+      if (!links || !links.length) return '';
+      return `
+        <div class="xref-bar">
+          <div class="xref-title">🔗 ${title}</div>
+          <div class="xref-chips">
+            ${links.map(l => `<button class="xref-chip" onclick="${l.onClick}">${l.label}</button>`).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderDayPills(id, active, cb) {
@@ -1648,6 +1701,19 @@
 
       const isStepDone = !!state.lessonDone[`${state.day}_${state.lessonStep}`];
       inner += `<button class="btn-mastery ${isStepDone ? 'done' : ''}" onclick="completeLessonStep()">${isStepDone ? '✅ تکمیل شد — رفتن به مرحله بعد' : '✅ این مرحله تکمیل شد و مرحله بعد'}</button>`;
+      const lessonRefMap = {
+        1: [{ label: '🔤 الفبا و اصوات', onClick: "jumpTo('ref',{refId:'alphabet'})" }, { label: '📚 فصل ۱ جزوه', onClick: "jumpTo('guide',{sec:'u1'})" }],
+        2: [{ label: '🔤 الفبا و هجی', onClick: "jumpTo('ref',{refId:'alphabet'})" }, { label: '🔢 اعداد پایه', onClick: "jumpTo('ref',{refId:'numbers'})" }],
+        3: [{ label: '🔢 اعداد ۱–۲۰', onClick: "jumpTo('ref',{refId:'numbers'})" }, { label: '🧱 ساختار جمله', onClick: "jumpTo('ref',{refId:'syntax'})" }],
+        4: [{ label: '🔢 اعداد ۲۱–۱۰۰', onClick: "jumpTo('ref',{refId:'numbers'})" }, { label: '📍 حروف اضافه', onClick: "jumpTo('ref',{refId:'prepositions'})" }],
+        5: [{ label: '🎯 ضمایر و فاعل/مفعول', onClick: "jumpTo('ref',{refId:'pronouns_cases'})" }, { label: '📚 فصل ۱ جزوه', onClick: "jumpTo('guide',{sec:'u1'})" }]
+      };
+      inner += renderXrefBar('ادامه و لینک‌های مرتبط با این درس', [
+        ...(lessonRefMap[state.day] || []),
+        { label: `🗂️ فلش‌کارت درس ${state.day}`, onClick: `jumpTo('cards',{day:${state.day}})` },
+        { label: '🎓 اتاق ممتحن', onClick: "jumpTo('examiner')" },
+        { label: '🗺️ نقشه راه', onClick: "jumpTo('roadmap')" }
+      ]);
       box.innerHTML = inner;
     }
 
@@ -2022,6 +2088,13 @@
             <span>🛟 امشب خیلی خسته‌ام (حالت نجات ۳۰ دقیقه)</span><span>حفظ زنجیره ◀</span>
           </button>
         </div>
+        ${renderXrefBar('دسترسی سریع به بخش‌های دیگر', [
+          { label: `📖 درس ${Math.min(5, rmState.currentDay)}`, onClick: `jumpTo('lesson',{day:${Math.min(5, rmState.currentDay)}})` },
+          { label: '🗂️ فلش‌کارت', onClick: `jumpTo('cards',{day:${Math.min(5, rmState.currentDay)}})` },
+          { label: '🔤 مرجع پایه', onClick: "jumpTo('ref',{refId:'alphabet'})" },
+          { label: '📚 جزوه ۱–۷', onClick: "jumpTo('guide',{sec:'u1'})" },
+          { label: '🎓 ممتحن', onClick: "jumpTo('examiner')" }
+        ])}
       `;
 
       const skills = getOsdReadiness();
@@ -2429,6 +2502,12 @@
 
     function renderRef() {
       const refs = window.APP_DATA.reference || [];
+      const sel = document.getElementById('ref-select');
+      if (sel) {
+        sel.innerHTML = refs.map((r, idx) => `<option value="${r.id}">${idx + 1}. ${r.label}</option>`).join('') +
+          `<option value="starred">⭐ سخت‌های نشان‌شده (${state.refStars.length})</option>`;
+        sel.value = state.refId;
+      }
       const pills = document.getElementById('ref-pills');
       pills.innerHTML = '';
       refs.forEach(r => {
@@ -2467,17 +2546,28 @@
         blocksToShow = cur.blocks;
       }
 
+      const refGuideMap = {
+        alphabet: [{ label: '📖 درس ۱ و ۲ (هجی)', onClick: "jumpTo('lesson',{day:2})" }, { label: '📚 فصل ۱ جزوه', onClick: "jumpTo('guide',{sec:'u1'})" }],
+        numbers: [{ label: '📖 درس ۳ و ۴ (اعداد)', onClick: "jumpTo('lesson',{day:4})" }, { label: '📚 فصل ۴ (تاریخ)', onClick: "jumpTo('guide',{sec:'u4'})" }],
+        body: [{ label: '📚 فصل ۳ (بدن و دکتر)', onClick: "jumpTo('guide',{sec:'u3'})" }, { label: '🎓 ممتحن', onClick: "jumpTo('examiner')" }],
+        pronouns_cases: [{ label: '📚 فصل ۱ (داتیو/اکوزاتیو)', onClick: "jumpTo('guide',{sec:'u1'})" }, { label: '📚 فصل ۶ (ضمایر)', onClick: "jumpTo('guide',{sec:'u6'})" }],
+        syntax: [{ label: '📚 فصل ۲ (مودال/دستوری)', onClick: "jumpTo('guide',{sec:'u2'})" }, { label: '📚 فصل ۸ (جملات پیرو)', onClick: "jumpTo('guide',{sec:'u8'})" }],
+        adj_adv: [{ label: '📚 فصل ۶ (مقایسه صفات)', onClick: "jumpTo('guide',{sec:'u6'})" }, { label: '📚 فصل ۸ (صرف صفت)', onClick: "jumpTo('guide',{sec:'u8'})" }],
+        prepositions: [{ label: '📚 فصل ۴ (حروف مکانی)', onClick: "jumpTo('guide',{sec:'u4'})" }, { label: '📚 فصل ۵ (حروف زمانی)', onClick: "jumpTo('guide',{sec:'u5'})" }]
+      };
+
       const rc = document.getElementById('ref-content');
       rc.classList.toggle('recall-on', state.refRecall);
       rc.innerHTML = `
         <div class="card">
           <div style="font-weight:800;font-size:15px;color:var(--accent);margin-bottom:8px">${title}</div>
-          ${blocksToShow.map(bl => {
+          ${blocksToShow.map((bl, bi) => {
             const rows = q ? bl.rows.filter(rw => rw[0].toLowerCase().includes(q) || rw[1].toLowerCase().includes(q)) : bl.rows;
             if (!rows.length) return '';
             return `
-              <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
-                <div style="font-weight:800;font-size:13px;color:var(--teal);margin-bottom:7px">${bl.heading}</div>
+              <details class="kashoei-box" ${bi === 0 || q ? 'open' : ''}>
+                <summary>${bl.heading} <span class="badge">${rows.length} مورد</span></summary>
+                <div style="margin-top:8px;">
                 ${rows.map(rw => {
                   const starred = state.refStars.includes(rw[0]);
                   const esc = JSON.stringify(rw[0]).replace(/"/g, '&quot;');
@@ -2494,9 +2584,15 @@
                     </div>
                   `;
                 }).join('')}
-              </div>
+                </div>
+              </details>
             `;
           }).join('')}
+          ${renderXrefBar('ادامه در جزوه و درس‌ها', [
+            ...(refGuideMap[state.refId] || []),
+            { label: '🗂️ فلش‌کارت‌ها', onClick: "jumpTo('cards')" },
+            { label: '🗺️ نقشه راه', onClick: "jumpTo('roadmap')" }
+          ])}
         </div>
       `;
     }
@@ -2596,6 +2692,39 @@
       if (pTxt) pTxt.textContent = `پیشرفت تسلط: ${doneCnt} از ${totalSecs} بخش`;
       if (pBar) pBar.style.width = `${Math.round((doneCnt / totalSecs) * 100)}%`;
 
+      const sel = document.getElementById('guide-select');
+      if (sel) {
+        sel.innerHTML = gd.sections.map(s => {
+          const isDone = state.guideDone.includes(s.id);
+          return `<option value="${s.id}">${isDone ? '✓ ' : ''}${s.label}</option>`;
+        }).join('');
+        sel.value = state.guideSec;
+      }
+
+      const drawer = document.getElementById('guide-drawer-slot');
+      if (drawer) {
+        const chaps = gd.sections.filter(s => s.id !== 'roadmap');
+        drawer.innerHTML = `
+          <details class="kashoei-box">
+            <summary>📂 فهرست کشویی فصل‌های ۱ تا ۸ (${doneCnt} مسلط‌شده)</summary>
+            <div class="kashoei-list">
+              ${chaps.map(s => {
+                const isDone = state.guideDone.includes(s.id);
+                const active = s.id === state.guideSec;
+                const uObj = gd.units[s.id];
+                const cnt = uObj && uObj.items ? uObj.items.length : 0;
+                return `
+                  <button class="kashoei-row ${active ? 'active' : ''}" onclick="haptic('light'); state.guideSec='${s.id}'; renderGuide();">
+                    <span>${isDone ? '✅' : '📘'} ${s.label}</span>
+                    <span class="badge">${cnt} الگو</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </details>
+        `;
+      }
+
       const pills = document.getElementById('guide-pills');
       pills.innerHTML = '';
       gd.sections.forEach(s => {
@@ -2637,17 +2766,49 @@
       } else {
         const u = gd.units[sec];
         if (u) {
+          const tipsList = u.tips || [];
+          const gramList = u.grammar || [];
+          const guideRefMap = {
+            u1: [{ label: '🎯 ضمایر و فاعل/مفعول', onClick: "jumpTo('ref',{refId:'pronouns_cases'})" }, { label: '📖 درس ۱ و ۵', onClick: "jumpTo('lesson',{day:1})" }],
+            u2: [{ label: '🧱 ساختار جمله و دستوری', onClick: "jumpTo('ref',{refId:'syntax'})" }, { label: '📖 درس ۳', onClick: "jumpTo('lesson',{day:3})" }],
+            u3: [{ label: '🩺 واژگان اعضای بدن', onClick: "jumpTo('ref',{refId:'body'})" }],
+            u4: [{ label: '📍 حروف اضافه', onClick: "jumpTo('ref',{refId:'prepositions'})" }, { label: '🔢 اعداد و تاریخ', onClick: "jumpTo('ref',{refId:'numbers'})" }],
+            u5: [{ label: '📍 حروف اضافه زمانی', onClick: "jumpTo('ref',{refId:'prepositions'})" }],
+            u6: [{ label: '✨ صفت و قید', onClick: "jumpTo('ref',{refId:'adj_adv'})" }, { label: '🎯 ضمایر', onClick: "jumpTo('ref',{refId:'pronouns_cases'})" }],
+            u7: [{ label: '🧱 ساختار جمله', onClick: "jumpTo('ref',{refId:'syntax'})" }],
+            u8: [{ label: '🧱 ساختار جمله پیرو', onClick: "jumpTo('ref',{refId:'syntax'})" }, { label: '✨ صفت و قید', onClick: "jumpTo('ref',{refId:'adj_adv'})" }]
+          };
           html += `
             <div class="card">
               <span class="mod-tag">${u.title}</span>
-              <div class="note-box">
-                <ul style="margin:0;padding-right:16px;">
-                  ${u.tips.map(t => `<li style="margin-bottom:4px;">${t}</li>`).join('')}
-                </ul>
-              </div>
+              ${tipsList.length ? `
+                <details class="kashoei-box" open>
+                  <summary>💡 نکات کلیدی این فصل (${tipsList.length} نکته)</summary>
+                  <div class="note-box" style="margin-top:8px;">
+                    <ul style="margin:0;padding-right:16px;line-height:1.85;">
+                      ${tipsList.map(t => `<li style="margin-bottom:5px;">${formatMixedBidi(t)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </details>
+              ` : ''}
+              ${gramList.length ? `
+                <details class="kashoei-box" open>
+                  <summary>📐 قواعد ساختاری A2 (${gramList.length} مبحث)</summary>
+                  <div style="margin-top:6px;">
+                    ${gramList.map(g => `
+                      <div class="g-ex" style="cursor:default;">
+                        <div style="font-size:12.5px;font-weight:800;color:var(--accent);">${g.title}</div>
+                        <div class="ltr" style="font-size:12px;font-weight:700;color:var(--teal);margin-top:4px;">${g.formula}</div>
+                        <div style="font-size:12px;color:var(--text-soft);margin-top:4px;line-height:1.8;">${formatMixedBidi(g.note)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </details>
+              ` : ''}
               ${sec === 'u1' ? `
-                <details style="margin-top:10px;">
-                  <summary style="font-size:12.5px;font-weight:800;color:var(--primary);cursor:pointer;">📊 جدول طلایی آرتیکل‌ها (Nom / Akk / Dat)</summary>
+                <details class="kashoei-box">
+                  <summary>📊 جدول طلایی آرتیکل‌ها (Nom / Akk / Dat)</summary>
+                  <div style="margin-top:6px;">
                   ${gd.cases.map(c => `
                     <div class="g-ex" style="cursor:default;">
                       <div style="font-size:12.5px;font-weight:700;">${c.name}</div>
@@ -2655,11 +2816,13 @@
                       <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${c.note}</div>
                     </div>
                   `).join('')}
+                  </div>
                 </details>
               ` : ''}
               ${sec === 'u6' ? `
-                <details style="margin-top:10px;">
-                  <summary style="font-size:12.5px;font-weight:800;color:var(--primary);cursor:pointer;">📊 ضمایر شخصی (Nom / Akk / Dat) + صوت</summary>
+                <details class="kashoei-box">
+                  <summary>📊 ضمایر شخصی (Nom / Akk / Dat) + صوت</summary>
+                  <div style="margin-top:6px;">
                   ${gd.pronouns.map(p => {
                     const esc = JSON.stringify(p.ex).replace(/"/g, '&quot;');
                     return `
@@ -2671,30 +2834,42 @@
                       </div>
                     `;
                   }).join('')}
+                  </div>
                 </details>
               ` : ''}
-              ${u.items.map(it => {
-                const esc = JSON.stringify(it.de).replace(/"/g, '&quot;');
-                return `
-                  <div class="g-ex" onclick="this.classList.toggle('revealed')">
-                    <div class="g-ex-top">
-                      <div class="ltr g-de-text">${it.de}</div>
-                      <div class="g-btn-pair" onclick="event.stopPropagation()">
-                        <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
-                        <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.65)">🐢 آهسته</button>
+              <details class="kashoei-box" open>
+                <summary>🗣️ جملات و الگوهای کاربردی (${u.items.length} جمله)</summary>
+                <div style="margin-top:6px;">
+                  ${u.items.map(it => {
+                    const esc = JSON.stringify(it.de).replace(/"/g, '&quot;');
+                    return `
+                      <div class="g-ex" onclick="this.classList.toggle('revealed')">
+                        <div class="g-ex-top">
+                          <div class="ltr g-de-text">${it.de}</div>
+                          <div class="g-btn-pair" onclick="event.stopPropagation()">
+                            <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
+                            <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.65)">🐢 آهسته</button>
+                          </div>
+                        </div>
+                        <div class="g-recall-hide">
+                          <div class="g-lit">قالب آلمانی: ${it.literal}</div>
+                          <div class="g-fa-line"><span class="g-tag g-sie">${it.tag}</span> ${it.fa}</div>
+                        </div>
                       </div>
-                    </div>
-                    <div class="g-recall-hide">
-                      <div class="g-lit">قالب آلمانی: ${it.literal}</div>
-                      <div class="g-fa-line"><span class="g-tag g-sie">${it.tag}</span> ${it.fa}</div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-              <div class="gold-box" style="margin-top:12px;">
+                    `;
+                  }).join('')}
+                </div>
+              </details>
+              <div class="gold-box" style="margin-top:10px;">
                 <div style="font-size:12px;font-weight:800;color:var(--gold);">🗣️ چک‌پوینت ۵ دقیقه‌ای (Active Recall):</div>
-                <div style="font-size:12px;margin-top:3px;">${u.checkpoint}</div>
+                <div style="font-size:12px;margin-top:3px;line-height:1.8;">${formatMixedBidi(u.checkpoint)}</div>
               </div>
+              ${renderXrefBar('لینک‌های مرتبط با این فصل', [
+                ...(guideRefMap[sec] || []),
+                { label: '🗂️ فلش‌کارت', onClick: "jumpTo('cards')" },
+                { label: '🎓 ممتحن', onClick: "jumpTo('examiner')" },
+                { label: '🗺️ نقشه راه', onClick: "jumpTo('roadmap')" }
+              ])}
             </div>
           `;
         }
