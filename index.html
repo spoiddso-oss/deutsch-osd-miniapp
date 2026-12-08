@@ -47,35 +47,35 @@
     }
 
     :root {
-      --bg: #F5F0E6;
-      --bg-elevated: #EFE9DC;
-      --surface: #FBF8F1;
-      --surface-solid: #FBF8F1;
-      --surface-2: #EDE5D5;
-      --surface-3: #E4DAC6;
-      --text: #2B2620;
-      --text-soft: #4A433A;
-      --muted: #736A5E;
-      --accent: #2E5266;
-      --accent-bright: #1F5E5B;
-      --accent-soft: #E5EEF2;
-      --teal: #1F5E5B;
-      --teal-soft: #E3F1EF;
-      --du: #9A5B13;
+      --bg: #F4EFE6;
+      --bg-elevated: #ECE5D8;
+      --surface: #FCF9F2;
+      --surface-solid: #FCF9F2;
+      --surface-2: #EAE1D0;
+      --surface-3: #DFD3BE;
+      --text: #221D18;
+      --text-soft: #433B32;
+      --muted: #6E6458;
+      --accent: #1E4E68;
+      --accent-bright: #185A54;
+      --accent-soft: #E3EDF2;
+      --teal: #185A54;
+      --teal-soft: #E1F0ED;
+      --du: #9A4E0B;
       --du-soft: #F7EBDA;
-      --cyan: #2E5266;
-      --cyan-soft: #E5EEF2;
-      --green: #2A6F4E;
-      --green-soft: #E4F2EA;
-      --gold: #8C6A1D;
-      --gold-bright: #8C6A1D;
-      --gold-soft: #F5EEDB;
-      --amber: #9A5B13;
-      --red: #A63A3A;
-      --red-soft: #F8E7E7;
-      --border: #DFD6C5;
-      --border-strong: #C9BDA8;
-      --glass-highlight: rgba(43, 38, 32, 0.04);
+      --cyan: #1E4E68;
+      --cyan-soft: #E3EDF2;
+      --green: #226646;
+      --green-soft: #E2F1E8;
+      --gold: #855F12;
+      --gold-bright: #855F12;
+      --gold-soft: #F5EDD9;
+      --amber: #9A4E0B;
+      --red: #A32A2A;
+      --red-soft: #F9E5E5;
+      --border: #DDD3C1;
+      --border-strong: #C5B8A1;
+      --glass-highlight: rgba(34, 29, 24, 0.04);
       --radius-lg: 20px;
       --radius-md: 15px;
       --radius-sm: 11px;
@@ -1126,10 +1126,15 @@
     .btn-mastery { width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--green); background: var(--green-soft); color: var(--green); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-mastery.done { background: var(--green); color: #FBF8F1; }
     .btn-recall-active { background: var(--accent) !important; color: #FBF8F1 !important; border-color: var(--accent) !important; }
-    .srs-again { background: #A63A3A !important; } .srs-hard { background: #9A5B13 !important; }
-    .srs-good { background: #2A6F4E !important; } .srs-easy { background: #2E5266 !important; }
+    .srs-again { background: #A32A2A !important; color: #FCF9F2 !important; border-color: #881F1F !important; }
+    .srs-hard { background: #9A4E0B !important; color: #FCF9F2 !important; border-color: #7D3E08 !important; }
+    .srs-good { background: #226646 !important; color: #FCF9F2 !important; border-color: #1A5037 !important; }
+    .srs-easy { background: #1E4E68 !important; color: #FCF9F2 !important; border-color: #163B4F !important; }
     .day-cell { background: var(--surface) !important; color: var(--text-soft) !important; border-color: var(--border) !important; }
     .day-cell.done { background: var(--green-soft) !important; color: var(--green) !important; border-color: var(--green) !important; }
+    .day-cell.off { background: var(--du-soft) !important; color: var(--du) !important; border: 1.5px dashed var(--du) !important; }
+    .de-inline { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: var(--font-de); font-weight: 700; color: var(--accent); background: rgba(30, 78, 104, 0.08); padding: 1px 6px; border-radius: 6px; margin: 1px 2px; font-size: 0.96em; }
+    .ref-item { padding: 11px 12px !important; line-height: 1.85; text-align: right; }
     .formula-banner, .reading-box, .redemittel-box, .ref-item { background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: 12px; padding: 10px 12px; }
     .formula-banner { background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 700; }
     .flash-meaning { color: var(--accent) !important; font-weight: 700; }
@@ -1351,8 +1356,8 @@
     <button class="nav-item" onclick="switchTab('roadmap', this)"><span class="nav-icon">🗺️</span>نقشه</button>
   </nav>
 
-  <script src="data.js?v=6"></script>
-  <script src="guide_data.js?v=2"></script>
+  <script src="data.js?v=7"></script>
+  <script src="guide_data.js?v=3"></script>
   <script src="roadmap-data.js?v=1"></script>
   <script>
     const tg = window.Telegram?.WebApp;
@@ -2345,6 +2350,11 @@
       `;
     }
 
+    function formatMixedBidi(str) {
+      const safe = String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return safe.replace(/([A-Za-zÄÖÜäöüßß][A-Za-z0-9ÄÖÜäöüß\-\/.,!?]*(\s+[A-Za-z0-9ÄÖÜäöüß\-\/.,!?]+)*)/g, '<span class="de-inline" dir="ltr">$1</span>');
+    }
+
     function toggleRefStar(key) {
       haptic('light');
       if (state.refStars.includes(key)) state.refStars = state.refStars.filter(x => x !== key);
@@ -2473,14 +2483,14 @@
                   const esc = JSON.stringify(rw[0]).replace(/"/g, '&quot;');
                   return `
                     <div class="ref-item g-ex" onclick="this.classList.toggle('revealed')">
-                      <div class="row-between">
-                        <div class="ltr" style="font-size:13.5px;font-weight:700;flex:1;min-width:0;word-break:break-word">${rw[0]}</div>
-                        <div style="display:flex;align-items:center;gap:4px;" onclick="event.stopPropagation()">
+                      <div class="row-between" style="gap:8px;align-items:flex-start;">
+                        <div dir="rtl" style="font-size:13.5px;font-weight:700;flex:1;min-width:0;word-break:break-word;line-height:1.85;text-align:right;">${formatMixedBidi(rw[0])}</div>
+                        <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;" onclick="event.stopPropagation()">
                           <button class="star-btn" onclick="toggleRefStar(${esc})">${starred ? '⭐' : '☆'}</button>
                           ${window.APP_DATA.audioMap?.[rw[0]] ? `<button class="btn-audio-main" onclick="playText(${esc})">🔊</button>` : ''}
                         </div>
                       </div>
-                      <div class="g-recall-hide" style="font-size:12px;color:var(--text-soft);margin-top:4px">${rw[1]}</div>
+                      <div class="g-recall-hide" dir="rtl" style="font-size:12.5px;color:var(--text-soft);margin-top:6px;line-height:1.85;text-align:right;">${formatMixedBidi(rw[1])}</div>
                     </div>
                   `;
                 }).join('')}
