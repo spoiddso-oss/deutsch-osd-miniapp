@@ -129,7 +129,7 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
       padding: 6px 4px env(safe-area-inset-bottom, 8px) 4px;
     }
     .nav-item {
@@ -264,12 +264,26 @@
         </ul>
       </div>
     </section>
+    <!-- TAB 5: BOOKLETS / GUIDES -->
+    <section id="tab-guide" class="hidden">
+      <div class="card" style="padding:10px 12px;margin-bottom:10px;">
+        <div class="row-between">
+          <div>
+            <span class="mod-tag" style="margin-bottom:2px;">📚 جزوه تعاملی A1 (نسخه ۲)</span>
+            <div style="font-size:13px;font-weight:700;">Treffen und kennenlernen</div>
+          </div>
+          <a href="treffen-und-kennenlernen-a1-2-v2.html" target="_blank" class="btn-icon" style="text-decoration:none;">↗️ تمام‌صفحه</a>
+        </div>
+      </div>
+      <iframe id="guide-frame" data-src="treffen-und-kennenlernen-a1-2-v2.html" style="width:100%;height:calc(100vh - 175px);border:1px solid var(--border);border-radius:14px;background:#f6f8fc;" title="Treffen und kennenlernen A1-2 v2"></iframe>
+    </section>
   </main>
 
   <nav class="nav">
     <button class="nav-item active" onclick="switchTab('lesson', this)"><span class="nav-icon">📖</span>درس</button>
     <button class="nav-item" onclick="switchTab('cards', this)"><span class="nav-icon">🗂️</span>فلش‌کارت</button>
     <button class="nav-item" onclick="switchTab('ref', this)"><span class="nav-icon">🔤</span>مرجع پایه</button>
+    <button class="nav-item" onclick="switchTab('guide', this)"><span class="nav-icon">📚</span>جزوه</button>
     <button class="nav-item" onclick="switchTab('examiner', this)"><span class="nav-icon">🎓</span>ممتحن</button>
     <button class="nav-item" onclick="switchTab('roadmap', this)"><span class="nav-icon">🗺️</span>نقشه</button>
   </nav>
@@ -309,6 +323,10 @@
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (name === 'cards') playWordAudio();
+      if (name === 'guide') {
+        const gf = document.getElementById('guide-frame');
+        if (gf && !gf.getAttribute('src')) gf.setAttribute('src', gf.dataset.src);
+      }
     }
 
     function renderDayPills(id, active, cb) {

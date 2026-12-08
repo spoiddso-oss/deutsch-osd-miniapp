@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزوه جامع آلمانی از صفر تا آزمون A1 | Treffen und kennenlernen (نسخه ۲)</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+    color: #fff;
+    padding: 38px 24px 32px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 1.85rem;
+    font-weight: 800;
+  }
+  header p {
+    margin: 0 auto;
+    max-width: 760px;
+    opacity: 0.94;
+    font-size: 0.98rem;
+  }
+
+  /* Sticky Audio Bar */
+  .audio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .audio-bar label { font-weight: 600; }
+  .audio-bar select {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    background: #fff;
+    max-width: 260px;
+  }
+  .audio-status {
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 26px auto 60px;
+    padding: 0 18px;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+  .toc a {
+    text-decoration: none;
+    background: var(--card);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .toc a:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+    color: #0f172a;
+    border-right: 5px solid var(--primary);
+    padding-right: 12px;
+  }
+  section h3 {
+    margin: 22px 0 10px;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+  }
+
+  .callout {
+    background: var(--primary-light);
+    border-right: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 14px 0;
+  }
+  .callout.warn {
+    background: var(--warn-light);
+    border-right-color: var(--warn);
+  }
+  .callout.tip {
+    background: var(--accent-light);
+    border-right-color: var(--accent);
+  }
+  .callout.exam {
+    background: var(--purple-light);
+    border-right-color: var(--purple);
+  }
+
+  .formula-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0;
+    direction: ltr;
+  }
+  .f-slot {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .f-slot.verb {
+    background: #dbeafe;
+    border-color: #3b82f6;
+  }
+  .f-slot small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    direction: rtl;
+  }
+  .f-slot strong {
+    font-size: 1rem;
+    color: #0f172a;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:hover td { background: #f8fafc; }
+
+  .de {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+  }
+
+  /* Q&A Pair Container */
+  .qa-group {
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+    background: #f8fafc;
+  }
+  .qa-group-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .example-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ex-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    background: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ex-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+  }
+  .ex-card.answer-card {
+    border-right: 4px solid #16a34a;
+    background: #fcfffd;
+  }
+  .ex-content { flex: 1 1 320px; }
+  .ex-de {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+  }
+  .ex-literal {
+    font-size: 0.9rem;
+    color: #1e40af;
+    background: #eff6ff;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  .ex-fa {
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-weight: 600;
+  }
+  .ex-pron {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .ex-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 700;
+  }
+  .tag-du { background: #dbeafe; color: #1e40af; }
+  .tag-sie { background: #fce7f3; color: #9d174d; }
+  .tag-ans { background: #dcfce7; color: #166534; }
+  .tag-year { background: #fef3c7; color: #92400e; }
+
+  .btn-group {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .speak-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 11px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.1s, background 0.2s;
+  }
+  .speak-btn:active { transform: scale(0.96); }
+  .btn-normal { background: var(--primary); color: #fff; }
+  .btn-normal:hover { background: var(--primary-dark); }
+  .btn-slow { background: #e2e8f0; color: #1e293b; }
+  .btn-slow:hover { background: #cbd5e1; }
+  .btn-dialogue { background: var(--accent); color: #fff; margin-bottom: 12px; }
+  .btn-dialogue:hover { background: #115e59; }
+  .btn-mini { padding: 4px 8px; font-size: 0.78rem; }
+
+  .dialogue {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    background: #f8fafc;
+    margin-top: 10px;
+  }
+  .d-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .d-line:last-child { border-bottom: none; }
+  .speaker {
+    font-weight: 800;
+    color: var(--primary-dark);
+    min-width: 72px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">از صفر تا آزمون A1 (گوته / ÖSD) • نسخه ۲ اصلاح‌شده</div>
+  <h1>Treffen und kennenlernen — دیدار، معرفی و ساختار جمله</h1>
+  <p>همراه با ساختار جملات خبری (غیرسوالی)، جفت‌سازی شفاف سوال و جواب، ترجمه با قالب آلمانی، آموزش صوتی کامل خواندن سال‌ها و مثال سن ۲۷ سالگی</p>
+</header>
+
+<div class="audio-bar">
+  <label for="voiceSelect">🎙️ صدای آلمانی:</label>
+  <select id="voiceSelect"><option value="">انتخاب خودکار (de-DE)</option></select>
+  <button class="speak-btn btn-slow" onclick="stopSpeech()">⏹️ توقف صدا</button>
+  <span class="audio-status" id="audioStatus">آماده پخش صدا 🔊</span>
+</div>
+
+<div class="container">
+
+  <nav class="toc">
+    <a href="#structure">۱. ساختار جمله خبری و سوالی</a>
+    <a href="#basic">۲. تفاوت du و Sie</a>
+    <a href="#name">۳. نام و آشنایی (سوال و جواب)</a>
+    <a href="#age">۴. سن (۲۷ سال) و خواندن سال‌ها 🔊</a>
+    <a href="#origin">۵. ملیت و محل سکونت</a>
+    <a href="#family">۶. خانواده و تأهل</a>
+    <a href="#job">۷. شغل و حرفه</a>
+    <a href="#hobbies">۸. سرگرمی‌ها</a>
+    <a href="#exam">۹. متن آماده آزمون A1</a>
+  </nav>
+
+  <!-- SECTION 1: SENTENCE STRUCTURE -->
+  <section id="structure">
+    <h2>۱. ساختار جملات غیرسوالی (خبری) — پایه‌ترین قانون آلمانی!</h2>
+    <p>چون از صفر شروع کرده‌اید، این مهم‌ترین قانونی است که باید از همین روز اول ملکه ذهن‌تان شود. در زبان فارسی فعل آخر جمله می‌آید («من ۲۷ ساله <strong>هستم</strong>»)، اما در زبان آلمانی در جملات خبری (غیرسوالی)، <strong>فعل همیشه در جایگاه دوم</strong> قرار می‌گیرد!</p>
+
+    <div class="formula-box">
+      <div class="f-slot">
+        <strong>Ich</strong>
+        <small>جایگاه ۱: فاعل (من)</small>
+      </div>
+      <div style="font-weight:bold;">+</div>
+      <div class="f-slot verb">
+        <strong>bin</strong>
+        <small>جایگاه ۲: فعل (هستم)</small>
+      </div>
+      <div style="font-weight:bold;">+</div>
+      <div class="f-slot">
+        <strong>27 Jahre alt.</strong>
+        <small>جایگاه ۳: بقیه جمله (۲۷ سال پیر)</small>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <strong>💡 چرا «Ich bin»؟</strong><br>
+      در آلمانی مصدر فعل «بودن» می‌شود <span class="de">sein</span> (مثل to be در انگلیسی). وقتی برای «من» (<span class="de">ich</span>) صرف می‌شود، شکلش می‌شود <span class="de">bin</span>. پس <span class="de">Ich bin</span> یعنی «من هستم».
+    </div>
+
+    <h3>جدول صرف افعال ضروری درس ۱ (با پخش صدا 🔊)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ضمیر (فاعل)</th>
+            <th>sein (بودن)</th>
+            <th>haben (داشتن)</th>
+            <th>kommen (آمدن)</th>
+            <th>wohnen (سکونت داشتن)</th>
+            <th>heißen (نامیده شدن)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ich</strong> (من)</td>
+            <td><span class="de">ich bin</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('ich bin', 0.9)">🔊</button></td>
+            <td><span class="de">ich habe</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('ich habe', 0.9)">🔊</button></td>
+            <td><span class="de">ich komme</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('ich komme', 0.9)">🔊</button></td>
+            <td><span class="de">ich wohne</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('ich wohne', 0.9)">🔊</button></td>
+            <td><span class="de">ich heiße</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('ich heiße', 0.9)">🔊</button></td>
+          </tr>
+          <tr>
+            <td><strong>du</strong> (تو - غیررسمی)</td>
+            <td><span class="de">du bist</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('du bist', 0.9)">🔊</button></td>
+            <td><span class="de">du hast</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('du hast', 0.9)">🔊</button></td>
+            <td><span class="de">du kommst</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('du kommst', 0.9)">🔊</button></td>
+            <td><span class="de">du wohnst</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('du wohnst', 0.9)">🔊</button></td>
+            <td><span class="de">du heißt</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('du heißt', 0.9)">🔊</button></td>
+          </tr>
+          <tr>
+            <td><strong>Sie</strong> (شما - رسمی)</td>
+            <td><span class="de">Sie sind</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('Sie sind', 0.9)">🔊</button></td>
+            <td><span class="de">Sie haben</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('Sie haben', 0.9)">🔊</button></td>
+            <td><span class="de">Sie kommen</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('Sie kommen', 0.9)">🔊</button></td>
+            <td><span class="de">Sie wohnen</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('Sie wohnen', 0.9)">🔊</button></td>
+            <td><span class="de">Sie heißen</span> <button class="speak-btn btn-normal btn-mini" onclick="speakText('Sie heißen', 0.9)">🔊</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BASIC DU vs SIE -->
+  <section id="basic">
+    <h2>۲. تفاوت کلیدی <span class="de">du</span> (غیررسمی) و <span class="de">Sie</span> (رسمی)</h2>
+    <p>در تمام مثال‌های پایین، علاوه بر <strong>معنی روان فارسی</strong>، یک کادر آبی به نام <strong>«قالب آلمانی»</strong> گذاشتیم تا دقیقاً ترتیب کلمات آلمانی را ببینید و مغزتان به ساختار آلمانی عادت کند.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ویژگی</th>
+            <th>غیررسمی (<span class="de">du</span> — دوستانه)</th>
+            <th>رسمی (<span class="de">Sie</span> — محترمانه / آزمون)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>چه زمانی استفاده کنیم؟</strong></td>
+            <td>دوستان، خانواده، هم‌سن‌ها، بچه‌ها</td>
+            <td>غریبه‌ها، محیط کار، ممتحن آزمون A1</td>
+          </tr>
+          <tr>
+            <td><strong>پایانه فعل باقاعده</strong></td>
+            <td><span class="de">-st</span> (مثل <span class="de">kommst</span>)</td>
+            <td><span class="de">-en</span> (مثل <span class="de">kommen</span>)</td>
+          </tr>
+          <tr>
+            <td><strong>مالِ تو / مالِ شما</strong></td>
+            <td><span class="de">dein / deine</span></td>
+            <td><span class="de">Ihr / Ihre</span> (همیشه با I بزرگ)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: NAME (PAIRED Q&A) -->
+  <section id="name">
+    <h2>۳. پرسیدن و گفتن نام (جفت‌بندی شفاف سوال و جواب)</h2>
+    <p>برای اینکه اصلاً گنگ نباشد، هر سوال دقیقاً کنار پاسخ خودش قرار گرفته است:</p>
+    <div id="qa-name"></div>
+  </section>
+
+  <!-- SECTION 4: AGE (27) & YEARS WITH 100% AUDIO -->
+  <section id="age">
+    <h2>۴. سن (مثال ۲۷ سالگی) و آموزش صوتی خواندن سال‌ها 🔊</h2>
+    <div class="callout tip">
+      <strong>💡 عدد ۲۷ در آلمانی چطور ساخته می‌شود؟</strong><br>
+      در آلمانی اعداد دو رقمی برعکس فارسی خوانده می‌شوند (اول یکان، بعد «و»، بعد دهگان):<br>
+      <strong>27</strong> = <span class="de">sieben</span> (۷) + <span class="de">und</span> (و) + <span class="de">zwanzig</span> (۲۰) ← <span class="de">siebenundzwanzig</span>
+      <button class="speak-btn btn-normal btn-mini" onclick="speakText('siebenundzwanzig', 0.9)">🔊 پخش</button>
+      <button class="speak-btn btn-slow btn-mini" onclick="speakText('siebenundzwanzig', 0.6)">🐢 آهسته</button>
+    </div>
+
+    <div id="qa-age"></div>
+
+    <h3>📅 آموزش صوتی خواندن سال‌ها در آلمانی (۱۰۰٪ با ویس و مثال‌های فراوان)</h3>
+    <p><strong>قانون خیلی ساده است:</strong></p>
+    <ul>
+      <li><strong>سال‌های قبل از ۲۰۰۰ (مثلاً ۱۹۹۹):</strong> دو رقم اول + <span class="de">hundert</span> (صد) + دو رقم دوم. (مثلاً 1999 یعنی «نوزده‌صد و نودونه»!)</li>
+      <li><strong>سال‌های ۲۰۰۰ به بعد (مثلاً ۲۰۲۶):</strong> مثل عدد معمولی «دو هزار و ...» (<span class="de">zweitausend...</span>).</li>
+    </ul>
+    <div class="example-list" id="list-years"></div>
+  </section>
+
+  <!-- SECTION 5: ORIGIN -->
+  <section id="origin">
+    <h2>۵. ملیت (Woher) و محل سکونت (Wo)</h2>
+    <div class="callout warn">
+      <strong>⚠️ نکته طلایی برای ما ایرانی‌ها:</strong> کشور ایران در آلمانی آرتیکل دارد (<span class="de">der Iran</span>). پس همیشه می‌گوییم:<br>
+      • <span class="de">Ich komme <strong>aus dem Iran</strong>.</span> (قالب آلمانی: من می‌آیم ازِ آن ایران.)<br>
+      • <span class="de">Ich wohne <strong>im Iran</strong>.</span> (قالب آلمانی: من سکونت دارم درِ آن ایران.)
+    </div>
+    <div id="qa-origin"></div>
+  </section>
+
+  <!-- SECTION 6: FAMILY -->
+  <section id="family">
+    <h2>۶. خانواده و وضعیت تأهل (سوالات بله / خیر)</h2>
+    <p>در سوالات بله/خیر (که کلمه پرسشی ندارند)، <strong>فعل می‌آید جایگاه اول</strong> جمله! (مثل: <span class="de">Hast du Kinder?</span> = داری تو بچه‌ها؟)</p>
+    <div id="qa-family"></div>
+  </section>
+
+  <!-- SECTION 7: JOB -->
+  <section id="job">
+    <h2>۷. شغل و حرفه (Beruf)</h2>
+    <p>برای گفتن شغل با <span class="de">Ich bin</span> آرتیکل (<span class="de">ein/eine</span>) نمی‌آوریم.</p>
+    <div id="qa-job"></div>
+  </section>
+
+  <!-- SECTION 8: HOBBIES -->
+  <section id="hobbies">
+    <h2>۸. سرگرمی‌ها (Hobbys)</h2>
+    <p>کلمه <span class="de">gern</span> (با میل و علاقه) را بعد از فعل می‌آوریم تا بگوییم انجام کاری را دوست داریم.</p>
+    <div id="qa-hobbies"></div>
+  </section>
+
+  <!-- SECTION 9: EXAM READY -->
+  <section id="exam">
+    <h2>۹. بخش ویژه آزمون A1 (Sprechen Teil 1 — معرفی خود) 🎯</h2>
+    <div class="callout exam">
+      <strong>آمادگی برای هدف پایان ماه شما (آزمون A1):</strong><br>
+      در بخش اول آزمون شفاهی A1 (گوته / ÖSD)، یک کارت جلوی شما می‌گذارند با کلمات: <em>Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby</em> و باید خودتان را در ۶–۷ جمله ساده و بدون غلط معرفی کنید. متن زیر دقیقاً با سن <strong>۲۷ سال</strong> برای شما آماده شده است!
+    </div>
+    <button class="speak-btn btn-dialogue" onclick="playExamIntro()">▶️ پخش کامل معرفی آزمون A1</button>
+    <div class="dialogue" id="exam-intro"></div>
+  </section>
+
+</div>
+
+<footer>
+  نسخه ۲ (اصلاح‌شده بر اساس نیاز شما) — برای بهترین کیفیت تلفظ آلمانی، فایل را در Google Chrome باز کنید.
+</footer>
+
+<script>
+const qaSections = {
+  name: [
+    {
+      title: "روش اول: پرسیدن نام با فعل heißen (نامیده شدن)",
+      items: [
+        { de: "Wie heißt du?", literal: "چطور نامیده می‌شوی تو؟", fa: "اسمت چیه؟", pron: "وی هایست دو؟", tag: "du", isAnswer: false },
+        { de: "Wie heißen Sie?", literal: "چطور نامیده می‌شوید شما؟", fa: "نام شما چیست؟", pron: "وی هایسن زی؟", tag: "Sie", isAnswer: false },
+        { de: "Ich heiße Ben.", literal: "من نامیده می‌شوم بن.", fa: "اسم من بن است. (پاسخ به هر دو سوال بالا)", pron: "ایش هایسه بن.", tag: "ans", isAnswer: true }
+      ]
+    },
+    {
+      title: "روش دوم: پرسیدن نام با اسم Name (نام)",
+      items: [
+        { de: "Wie ist dein Name?", literal: "چطور هست مالِ‌تو نام؟", fa: "اسم تو چیه؟", pron: "وی ایست داین نامه؟", tag: "du", isAnswer: false },
+        { de: "Wie ist Ihr Name?", literal: "چطور هست مالِ‌شما نام؟", fa: "نام شما چیست؟", pron: "وی ایست ایر نامه؟", tag: "Sie", isAnswer: false },
+        { de: "Mein Name ist Nina Müller.", literal: "مالِ‌من نام هست نینا مولر.", fa: "نام من نینا مولر است. (پاسخ به هر دو سوال بالا)", pron: "ماین نامه ایست نینا مولر.", tag: "ans", isAnswer: true }
+      ]
+    },
+    {
+      title: "عبارت بعد از آشنایی (ابراز خوشحالی — تفکیک رسمی و غیررسمی)",
+      items: [
+        { de: "Freut mich, dich kennenzulernen!", literal: "خوشحال می‌کند مرا، تو را شناختن!", fa: "از آشنایی با تو خوشحالم! (فقط برای دوستان / غیررسمی)", pron: "فرویت میش، دیش کنن‌تسو‌لرنن!", tag: "du", isAnswer: false },
+        { de: "Freut mich, Sie kennenzulernen!", literal: "خوشحال می‌کند مرا، شما را شناختن!", fa: "از آشنایی با شما خوشحالم! (برای غریبه‌ها / رسمی / آزمون)", pron: "فرویت میش، زی کنن‌تسو‌لرنن!", tag: "Sie", isAnswer: false }
+      ]
+    }
+  ],
+  age: [
+    {
+      title: "پرسیدن و گفتن سن (با مثال ۲۷ سالگی)",
+      items: [
+        { de: "Wie alt bist du?", literal: "چقدر پیر هستی تو؟", fa: "چند سالته؟", pron: "وی آلت بیست دو؟", tag: "du", isAnswer: false },
+        { de: "Wie alt sind Sie?", literal: "چقدر پیر هستید شما؟", fa: "چند سالتان است؟", pron: "وی آلت زیند زی؟", tag: "Sie", isAnswer: false },
+        { de: "Ich bin siebenundzwanzig Jahre alt.", literal: "من هستم ۲۷ سال پیر.", fa: "من ۲۷ ساله هستم.", pron: "ایش بین زیبن‌اوند‌تسوانتسیش یاره آلت.", tag: "ans", isAnswer: true }
+      ]
+    },
+    {
+      title: "پرسیدن و گفتن سال تولد",
+      items: [
+        { de: "Wann bist du geboren?", literal: "کِی هستی تو متولد‌شده؟", fa: "کِی به دنیا اومدی؟", pron: "وان بیست دو گبورن؟", tag: "du", isAnswer: false },
+        { de: "Wann sind Sie geboren?", literal: "کِی هستید شما متولد‌شده؟", fa: "چه زمانی متولد شدید؟", pron: "وان زیند زی گبورن؟", tag: "Sie", isAnswer: false },
+        { de: "Ich bin 1999 geboren.", literal: "من هستم ۱۹۹۹ متولد‌شده.", fa: "من سال ۱۹۹۹ به دنیا آمده‌ام.", pron: "ایش بین نوین‌تسن‌هوندرت‌نوین‌اوند‌نوین‌تسیش گبورن.", tag: "ans", isAnswer: true }
+      ]
+    }
+  ],
+  origin: [
+    {
+      title: "پرسیدن ملیت / زادگاه (Woher = از کجا)",
+      items: [
+        { de: "Woher kommst du?", literal: "از کجا می‌آیی تو؟", fa: "اهل کجایی؟", pron: "ووهِر کُمست دو؟", tag: "du", isAnswer: false },
+        { de: "Woher kommen Sie?", literal: "از کجا می‌آیید شما؟", fa: "شما اهل کجا هستید؟", pron: "ووهِر کُمن زی؟", tag: "Sie", isAnswer: false },
+        { de: "Ich komme aus dem Iran.", literal: "من می‌آیم ازِ آن ایران.", fa: "من اهل ایران هستم.", pron: "ایش کُمه آوس دِم ایران.", tag: "ans", isAnswer: true }
+      ]
+    },
+    {
+      title: "پرسیدن محل سکونت فعلی (Wo = کجا)",
+      items: [
+        { de: "Wo wohnst du?", literal: "کجا سکونت داری تو؟", fa: "کجا زندگی می‌کنی؟", pron: "وو وُونست دو؟", tag: "du", isAnswer: false },
+        { de: "Wo wohnen Sie?", literal: "کجا سکونت دارید شما؟", fa: "شما کجا زندگی می‌کنید؟", pron: "وو وُونن زی؟", tag: "Sie", isAnswer: false },
+        { de: "Ich wohne in Teheran.", literal: "من سکونت دارم در تهران.", fa: "من در تهران زندگی می‌کنم.", pron: "ایش وُونه این تهران.", tag: "ans", isAnswer: true },
+        { de: "Ich wohne in Deutschland, in Hamburg.", literal: "من سکونت دارم در آلمان، در هامبورگ.", fa: "من در آلمان، در هامبورگ زندگی می‌کنم.", pron: "ایش وُونه این دویچلند، این هامبورگ.", tag: "ans", isAnswer: true }
+      ]
+    }
+  ],
+  family: [
+    {
+      title: "وضعیت تأهل",
+      items: [
+        { de: "Bist du verheiratet?", literal: "هستی تو متأهل؟", fa: "متأهلی؟", pron: "بیست دو فِرهایراتت؟", tag: "du", isAnswer: false },
+        { de: "Sind Sie verheiratet?", literal: "هستید شما متأهل؟", fa: "آیا متأهل هستید؟", pron: "زیند زی فِرهایراتت؟", tag: "Sie", isAnswer: false },
+        { de: "Nein, ich bin ledig.", literal: "نه، من هستم مجرد.", fa: "نه، من مجرد هستم.", pron: "ناین، ایش بین لِدیش.", tag: "ans", isAnswer: true },
+        { de: "Ja, ich bin verheiratet.", literal: "بله، من هستم متأهل.", fa: "بله، من متأهل هستم.", pron: "یا، ایش بین فِرهایراتت.", tag: "ans", isAnswer: true }
+      ]
+    },
+    {
+      title: "داشتن فرزند",
+      items: [
+        { de: "Hast du Kinder?", literal: "داری تو بچه‌ها؟", fa: "بچه داری؟", pron: "هاست دو کیندر؟", tag: "du", isAnswer: false },
+        { de: "Haben Sie Kinder?", literal: "دارید شما بچه‌ها؟", fa: "آیا فرزند دارید؟", pron: "هابن زی کیندر؟", tag: "Sie", isAnswer: false },
+        { de: "Nein, ich habe keine Kinder.", literal: "نه، من دارم هیچ بچه‌ای.", fa: "نه، بچه ندارم.", pron: "ناین، ایش هابه کاینه کیندر.", tag: "ans", isAnswer: true }
+      ]
+    }
+  ],
+  job: [
+    {
+      title: "پرسیدن و گفتن شغل",
+      items: [
+        { de: "Was bist du von Beruf?", literal: "چه هستی تو از لحاظِ شغل؟", fa: "شغلت چیه؟", pron: "واس بیست دو فُن بِروف؟", tag: "du", isAnswer: false },
+        { de: "Was sind Sie von Beruf?", literal: "چه هستید شما از لحاظِ شغل؟", fa: "شغل شما چیست؟", pron: "واس زیند زی فُن بِروف؟", tag: "Sie", isAnswer: false },
+        { de: "Ich bin Ingenieur.", literal: "من هستم مهندس.", fa: "من مهندس هستم.", pron: "ایش بین اینژنیور.", tag: "ans", isAnswer: true },
+        { de: "Ich arbeite als Programmierer.", literal: "من کار می‌کنم به عنوانِ برنامه‌نویس.", fa: "من به عنوان برنامه‌نویس کار می‌کنم.", pron: "ایش آربایته آلس پروگرامیـرر.", tag: "ans", isAnswer: true }
+      ]
+    }
+  ],
+  hobbies: [
+    {
+      title: "پرسیدن و گفتن سرگرمی‌ها",
+      items: [
+        { de: "Was sind deine Hobbys?", literal: "چه هستند مالِ‌تو سرگرمی‌ها؟", fa: "سرگرمی‌هات چیه؟", pron: "واس زیند داینه هابیز؟", tag: "du", isAnswer: false },
+        { de: "Was sind Ihre Hobbys?", literal: "چه هستند مالِ‌شما سرگرمی‌ها؟", fa: "سرگرمی‌های شما چیست؟", pron: "واس زیند ایره هابیز؟", tag: "Sie", isAnswer: false },
+        { de: "Ich lese gern Bücher und höre gern Musik.", literal: "من می‌خوانم با علاقه کتاب‌ها و گوش می‌دهم با علاقه موسیقی.", fa: "دوست دارم کتاب بخوانم و موسیقی گوش بدهم.", pron: "ایش لِزه گِرن بوشر اوند هُره گِرن موزیک.", tag: "ans", isAnswer: true },
+        { de: "Meine Hobbys sind Sport und Reisen.", literal: "مالِ‌من سرگرمی‌ها هستند ورزش و سفر کردن.", fa: "سرگرمی‌های من ورزش و سفر کردن هستند.", pron: "ماینه هابیز زیند اشپورت اوند رایزن.", tag: "ans", isAnswer: true }
+      ]
+    }
+  ]
+};
+
+const yearExamples = [
+  { year: "1985", de: "neunzehnhundertfünfundachtzig", breakdown: "19 (neunzehn) + 100 (hundert) + 85 (fünfundachtzig)", pron: "نوین‌تسن‌هوندرت‌فونف‌اوند‌آخت‌تسیش" },
+  { year: "1995", de: "neunzehnhundertfünfundneunzig", breakdown: "19 (neunzehn) + 100 (hundert) + 95 (fünfundneunzig)", pron: "نوین‌تسن‌هوندرت‌فونف‌اوند‌نوین‌تسیش" },
+  { year: "1998", de: "neunzehnhundertachtundneunzig", breakdown: "19 (neunzehn) + 100 (hundert) + 98 (achtundneunzig)", pron: "نوین‌تسن‌هوندرت‌آخت‌اوند‌نوین‌تسیش" },
+  { year: "1999", de: "neunzehnhundertneunundneunzig", breakdown: "19 (neunzehn) + 100 (hundert) + 99 (neunundneunzig)", pron: "نوین‌تسن‌هوندرت‌نوین‌اوند‌نوین‌تسیش" },
+  { year: "2000", de: "zweitausend", breakdown: "2 (zwei) + 1000 (tausend)", pron: "تسوای‌تاوزند" },
+  { year: "2002", de: "zweitausendzwei", breakdown: "2000 (zweitausend) + 2 (zwei)", pron: "تسوای‌تاوزند‌تسوای" },
+  { year: "2010", de: "zweitausendzehn", breakdown: "2000 (zweitausend) + 10 (zehn)", pron: "تسوای‌تاوزند‌تسن" },
+  { year: "2026", de: "zweitausendsechsundzwanzig", breakdown: "2000 (zweitausend) + 26 (sechsundzwanzig)", pron: "تسوای‌تاوزند‌زکس‌اوند‌تسوانتسیش" }
+];
+
+const examIntroLines = [
+  { label: "سلام و نام:", de: "Guten Tag! Mein Name ist Ali.", literal: "روز بخیر! مالِ‌من نام هست علی.", fa: "روز بخیر! نام من علی است." },
+  { label: "سن:", de: "Ich bin siebenundzwanzig Jahre alt.", literal: "من هستم ۲۷ سال پیر.", fa: "من ۲۷ ساله هستم." },
+  { label: "ملیت:", de: "Ich komme aus dem Iran.", literal: "من می‌آیم ازِ آن ایران.", fa: "من اهل ایران هستم." },
+  { label: "محل سکونت:", de: "Ich wohne in Teheran.", literal: "من سکونت دارم در تهران.", fa: "من در تهران زندگی می‌کنم." },
+  { label: "زبان‌ها:", de: "Ich spreche Persisch, Englisch und ein bisschen Deutsch.", literal: "من صحبت می‌کنم فارسی، انگلیسی و یک کم آلمانی.", fa: "من فارسی، انگلیسی و کمی آلمانی صحبت می‌کنم." },
+  { label: "شغل:", de: "Ich bin Ingenieur von Beruf.", literal: "من هستم مهندس از لحاظ شغل.", fa: "شغل من مهندسی است." },
+  { label: "سرگرمی:", de: "Meine Hobbys sind Sport und Musik.", literal: "مالِ‌من سرگرمی‌ها هستند ورزش و موسیقی.", fa: "سرگرمی‌های من ورزش و موسیقی هستند." }
+];
+
+function getTagHtml(tag) {
+  if (tag === "du") return '<span class="ex-tag tag-du">غیررسمی (du)</span>';
+  if (tag === "Sie") return '<span class="ex-tag tag-sie">رسمی (Sie)</span>';
+  return '<span class="ex-tag tag-ans">✅ پاسخ</span>';
+}
+
+function renderAll() {
+  Object.keys(qaSections).forEach(secKey => {
+    const container = document.getElementById("qa-" + secKey);
+    if (!container) return;
+    container.innerHTML = qaSections[secKey].map(group => `
+      <div class="qa-group">
+        <div class="qa-group-title">📌 ${group.title}</div>
+        <div class="example-list">
+          ${group.items.map(item => `
+            <div class="ex-card ${item.isAnswer ? 'answer-card' : ''}">
+              <div class="ex-content">
+                <div class="ex-de">${item.de}</div>
+                <div class="ex-literal">قالب آلمانی: ${item.literal}</div>
+                <div class="ex-fa">${getTagHtml(item.tag)} ${item.fa}</div>
+                <div class="ex-pron">تلفظ تقریبی: ${item.pron}</div>
+              </div>
+              <div class="btn-group">
+                <button class="speak-btn btn-normal" onclick="speakText('${item.de.replace(/'/g, "\'")}', 0.92)">🔊 پخش</button>
+                <button class="speak-btn btn-slow" onclick="speakText('${item.de.replace(/'/g, "\'")}', 0.62)">🐢 آهسته</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  });
+
+  // Render Years
+  const yearContainer = document.getElementById("list-years");
+  yearContainer.innerHTML = yearExamples.map(y => `
+    <div class="ex-card">
+      <div class="ex-content">
+        <div class="ex-de"><span class="ex-tag tag-year">${y.year}</span> ${y.de}</div>
+        <div class="ex-literal">تجزیه عدد: ${y.breakdown}</div>
+        <div class="ex-pron">تلفظ تقریبی: ${y.pron}</div>
+      </div>
+      <div class="btn-group">
+        <button class="speak-btn btn-normal" onclick="speakText('${y.de}', 0.9)">🔊 پخش</button>
+        <button class="speak-btn btn-slow" onclick="speakText('${y.de}', 0.6)">🐢 آهسته</button>
+      </div>
+    </div>
+  `).join("");
+
+  // Render Exam Intro
+  const examContainer = document.getElementById("exam-intro");
+  examContainer.innerHTML = examIntroLines.map(line => `
+    <div class="d-line">
+      <div class="ex-content">
+        <div><span class="speaker">${line.label}</span> <span class="de">${line.de}</span></div>
+        <div class="ex-literal" style="margin-top:4px;">قالب آلمانی: ${line.literal}</div>
+        <div class="ex-fa">${line.fa}</div>
+      </div>
+      <div class="btn-group">
+        <button class="speak-btn btn-normal" onclick="speakText('${line.de.replace(/'/g, "\'")}', 0.92)">🔊</button>
+        <button class="speak-btn btn-slow" onclick="speakText('${line.de.replace(/'/g, "\'")}', 0.62)">🐢</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// Web Speech API
+let voices = [];
+const voiceSelect = document.getElementById("voiceSelect");
+const statusEl = document.getElementById("audioStatus");
+
+function loadVoices() {
+  voices = window.speechSynthesis.getVoices();
+  const germanVoices = voices.filter(v => v.lang.toLowerCase().startsWith("de"));
+  voiceSelect.innerHTML = '<option value="">انتخاب خودکار آلمانی (de-DE)</option>';
+  germanVoices.forEach(v => {
+    const opt = document.createElement("option");
+    opt.value = v.name;
+    opt.textContent = `${v.name} (${v.lang})`;
+    voiceSelect.appendChild(opt);
+  });
+  if (germanVoices.length > 0) {
+    statusEl.textContent = `${germanVoices.length} صدای آلمانی آماده است 🔊`;
+  }
+}
+
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function getSelectedVoice() {
+  const name = voiceSelect.value;
+  if (name) return voices.find(v => v.name === name) || null;
+  return voices.find(v => v.lang === "de-DE") || voices.find(v => v.lang.toLowerCase().startsWith("de")) || null;
+}
+
+function speakText(text, rate = 0.92) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "de-DE";
+  utter.rate = rate;
+  const v = getSelectedVoice();
+  if (v) utter.voice = v;
+  utter.onstart = () => { statusEl.textContent = "در حال پخش... 🔊"; };
+  utter.onend = () => { statusEl.textContent = "آماده پخش صدا 🔊"; };
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    statusEl.textContent = "متوقف شد ⏹️";
+  }
+}
+
+function playExamIntro() {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  let i = 0;
+  function next() {
+    if (i >= examIntroLines.length) {
+      statusEl.textContent = "پخش معرفی آزمون تمام شد ✅";
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(examIntroLines[i].de);
+    utter.lang = "de-DE";
+    utter.rate = 0.9;
+    const v = getSelectedVoice();
+    if (v) utter.voice = v;
+    statusEl.textContent = `در حال پخش جمله ${i + 1} از ${examIntroLines.length}...`;
+    utter.onend = () => { i++; setTimeout(next, 500); };
+    window.speechSynthesis.speak(utter);
+  }
+  next();
+}
+
+renderAll();
+</script>
+</body>
+</html>
