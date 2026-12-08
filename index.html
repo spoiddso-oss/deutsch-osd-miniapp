@@ -2,167 +2,1102 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06080f" />
   <title>آلمانی تا آوسبیلدونگ | ÖSD A1–B1 Pro</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/Yekan_Bakh_Fanum_Regular.TTF') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/Yekan_Bakh_Fanum_Medium.TTF') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/Yekan_Bakh_Fanum_Semi_Bold.TTF') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/Yekan_Bakh_Fanum_Bold.TTF') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/Yekan_Bakh_Fanum_Extra_Bold.TTF') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --bg: #0b1120;
-      --surface: #162033;
-      --surface-2: #1f2d45;
+      --bg: #05070d;
+      --bg-elevated: #0b101d;
+      --surface: rgba(15, 22, 38, 0.84);
+      --surface-solid: #0f1626;
+      --surface-2: rgba(23, 33, 56, 0.88);
+      --surface-3: rgba(31, 44, 74, 0.72);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --muted: #8b9bb4;
       --accent: #6366f1;
+      --accent-bright: #818cf8;
       --accent-soft: rgba(99, 102, 241, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
       --green: #10b981;
-      --red: #ef4444;
+      --green-soft: rgba(16, 185, 129, 0.13);
+      --gold: #d4af37;
+      --gold-bright: #fbbf24;
+      --gold-soft: rgba(212, 175, 55, 0.13);
       --amber: #f59e0b;
-      --border: rgba(148, 163, 184, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.15);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --glass-highlight: rgba(255, 255, 255, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --font-fa: 'YekanBakh', Tahoma, system-ui, -apple-system, sans-serif;
+      --font-de: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.36);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+
     body {
-      margin: 0; padding: 0 0 84px 0;
-      font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.65;
+      margin: 0;
+      padding: 0 0 calc(86px + env(safe-area-inset-bottom, 0px)) 0;
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.09), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 13.5px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .ltr { direction: ltr; unicode-bidi: embed; text-align: left; }
+
+    button, input, select, textarea {
+      font-family: var(--font-fa);
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      text-align: left;
+      font-family: var(--font-de);
+      letter-spacing: -0.01em;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-de);
+      font-weight: 700;
+    }
+
+    /* HEADER */
     .header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 7, 13, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .header-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+
+    .header-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-flag {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .brand-main {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 0.02em;
+      font-family: var(--font-de);
+    }
+
     .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--accent-soft); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .container { max-width: 660px; margin: 0 auto; padding: 12px 14px; }
-    .day-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
+
+    #streak-badge {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(245, 158, 11, 0.1));
+      color: #fde68a;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.12);
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 660px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 13px 16px 13px;
+    }
+
+    /* PILLS */
+    .day-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 1px 10px 1px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
     .day-pills::-webkit-scrollbar { display: none; }
+
     .pill {
-      flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill:active { transform: scale(0.96); }
+    .pill.active {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff;
+      border-color: rgba(165, 180, 252, 0.55);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+    }
+
+    /* HERO */
     .hero {
-      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
-      background: var(--surface); margin-bottom: 12px;
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      margin-bottom: 13px;
+      box-shadow: var(--shadow-card);
     }
-    .hero img { width: 100%; height: 135px; object-fit: cover; display: block; }
-    .hero-body { padding: 11px 13px; }
-    .hero-title { font-size: 15.5px; font-weight: 700; margin: 0 0 3px 0; }
-    .hero-sub { font-size: 11.5px; color: #93c5fd; margin: 0; }
+    .hero-media {
+      position: relative;
+      height: 142px;
+      overflow: hidden;
+      background: #0d1424;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.82) contrast(1.06);
+    }
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.12) 0%, rgba(15, 22, 38, 0.96) 100%);
+    }
+    .hero-body {
+      position: relative;
+      padding: 10px 15px 14px 15px;
+      margin-top: -18px;
+      z-index: 2;
+    }
+    .hero-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+    .hero-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7dd3fc;
+      margin: 0;
+    }
+
+    /* CARDS */
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-card);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin-bottom: 13px;
     }
+
     .mod-tag {
-      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
-      border-radius: 6px; background: rgba(99,102,241,0.18); color: #a5b4fc; margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(56, 189, 248, 0.12));
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      margin-bottom: 8px;
     }
+
+    /* BUTTONS */
     .btn-icon {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(180deg, rgba(30, 41, 66, 0.95), rgba(18, 26, 44, 0.95));
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
     }
-    .btn-icon:active { transform: scale(0.96); }
+    .btn-icon:active { transform: scale(0.95); }
+    .btn-icon.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-bright);
+      color: #e0e7ff;
+      box-shadow: 0 0 14px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-audio-main {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #eef2ff;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+    .btn-audio-main:active { transform: scale(0.95); }
+
+    .btn-audio-slow {
+      background: rgba(212, 175, 55, 0.11);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .btn-audio-slow:active { transform: scale(0.95); }
+
+    .btn-cta-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f59e0b 100%);
+      color: #0b0f19;
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease;
+    }
+    .btn-cta-gold:active { transform: scale(0.96); }
+
+    /* LESSON ELEMENTS */
+    .formula-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+
+    .reading-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .redemittel-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      margin: 6px 0 10px 0;
+    }
+
+    .redemittel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+    .redemittel-row:last-child { border-bottom: none; padding-bottom: 0; }
+
     .quiz-opt {
-      width: 100%; text-align: right; background: var(--surface-2);
-      border: 1px solid var(--border); color: var(--text);
-      padding: 9px 11px; border-radius: 10px; margin-top: 7px;
-      font-size: 13px; cursor: pointer; display: block;
+      width: 100%;
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 11px;
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: block;
+      transition: all 0.18s ease;
     }
-    .quiz-opt.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
-    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: #fca5a5; }
-    .tf-row { display: flex; gap: 8px; margin-top: 6px; }
+    .quiz-opt:active { transform: scale(0.99); }
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+    .quiz-opt.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fda4af;
+    }
+
+    .tf-row { display: flex; gap: 8px; margin-top: 8px; }
     .tf-btn {
-      flex: 1; padding: 7px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .tf-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--green); color: #6ee7b7; }
-    .tf-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fca5a5; }
+    .tf-btn:active { transform: scale(0.97); }
+    .tf-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+    .tf-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fda4af;
+    }
+
     .note-box {
-      font-size: 11.5px; color: #93c5fd; margin-top: 7px;
-      background: rgba(59, 130, 246, 0.1); padding: 6px 9px; border-radius: 8px;
+      font-size: 12px;
+      color: #bae6fd;
+      margin-top: 8px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-right: 3px solid var(--cyan);
+      padding: 8px 11px;
+      border-radius: 10px;
+      line-height: 1.68;
     }
+
+    .warn-box {
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-right: 3px solid var(--amber);
+      padding: 8px 11px;
+      border-radius: 10px;
+      line-height: 1.68;
+    }
+
     .gold-box {
-      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.13), rgba(15, 22, 38, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.18), var(--shadow-card);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin-bottom: 13px;
     }
+
     .yt-wrap {
-      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-      border-radius: 12px; border: 1px solid var(--border); margin-top: 8px;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      margin-top: 10px;
+      background: #000;
     }
-    .yt-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .yt-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* FLASHCARDS */
+    .cards-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+
     .flash-box {
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid rgba(99,102,241,0.35);
-      border-radius: 20px; padding: 22px 16px; text-align: center;
-      min-height: 250px; display: flex; flex-direction: column; justify-content: center;
-      margin: 10px 0; cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #131c31 0%, #0b1120 55%, #080c16 100%);
+      border: 1px solid rgba(129, 140, 248, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 18px 40px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(99, 102, 241, 0.12);
+      border-radius: 24px;
+      padding: 28px 18px;
+      text-align: center;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 14px 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
     }
-    .flash-front { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 10px; }
-    .flash-back { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; }
-    .flash-meaning { font-size: 15.5px; font-weight: 600; color: #a5b4fc; margin-bottom: 8px; }
-    .flash-ex { font-size: 14px; color: #cbd5e1; font-style: italic; }
-    .srs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .srs-btn {
-      border: none; border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 700;
-      color: #fff; cursor: pointer;
+    .flash-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--accent-bright), transparent);
+      opacity: 0.75;
     }
-    .srs-again { background: #dc2626; } .srs-hard { background: #d97706; }
-    .srs-good { background: #059669; } .srs-easy { background: #2563eb; }
-    .days-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 16px 0; }
-    .day-cell {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 4px; text-align: center; font-size: 12px; font-weight: 700;
-      cursor: pointer; color: var(--muted);
+    .flash-box:active { transform: scale(0.99); }
+
+    .flash-front {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-align: center;
+      line-height: 1.35;
+      word-break: break-word;
     }
-    .day-cell.done { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
-    .day-cell.off { border-style: dashed; border-color: var(--amber); }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 7px 5px; text-align: right; }
-    th { color: #a5b4fc; }
-    .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(12px);
+
+    .flash-hint-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px dashed rgba(148, 163, 184, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .flash-back {
+      width: 100%;
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      padding: 6px 4px env(safe-area-inset-bottom, 8px) 4px;
+      padding-top: 15px;
+      margin-top: 8px;
     }
+    .flash-meaning {
+      font-size: 17px;
+      font-weight: 800;
+      color: #c7d2fe;
+      margin-bottom: 10px;
+    }
+    .flash-ex {
+      font-size: 14px;
+      color: #e2e8f0;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .srs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .srs-btn {
+      border-radius: 13px;
+      padding: 11px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .srs-btn:active { transform: scale(0.95); }
+    .srs-again {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.28), rgba(159, 18, 57, 0.4));
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+    }
+    .srs-hard {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.26), rgba(180, 83, 9, 0.36));
+      border: 1px solid rgba(245, 158, 11, 0.52);
+      color: #fde68a;
+    }
+    .srs-good {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(4, 120, 87, 0.4));
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+    .srs-easy {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.26), rgba(37, 99, 235, 0.38));
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      color: #bae6fd;
+    }
+
+    /* ROADMAP */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin: 12px 0 4px 0;
+    }
+    .day-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 4px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+    .day-cell:active { transform: scale(0.94); }
+    .day-cell.done {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.24), rgba(6, 95, 70, 0.28));
+      border-color: var(--green);
+      color: #6ee7b7;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
+    }
+    .day-cell.off {
+      border-style: dashed;
+      border-color: rgba(212, 175, 55, 0.65);
+      color: #fde68a;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0 16px 0 0;
+      border-right: 2px solid rgba(99, 102, 241, 0.35);
+    }
+    .timeline-list li {
+      position: relative;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      padding: 0 0 10px 0;
+    }
+    .timeline-list li:last-child { padding-bottom: 0; }
+    .timeline-list li::before {
+      content: '';
+      position: absolute;
+      right: -21px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+    }
+    .timeline-list b { color: #e2e8f0; }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: rgba(11, 16, 29, 0.55);
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 8px;
+      text-align: right;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: rgba(99, 102, 241, 0.14);
+      color: #c7d2fe;
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+
+    /* GUIDE TAB LUXURY STYLES */
+    .guide-header-card {
+      background: linear-gradient(145deg, rgba(22, 31, 56, 0.94), rgba(10, 14, 26, 0.96));
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .g-voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .g-select {
+      flex: 1;
+      min-width: 145px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .g-select:focus { border-color: var(--accent-bright); }
+
+    .g-formula {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+      margin: 12px 0;
+      padding: 12px 8px;
+      background: rgba(7, 10, 19, 0.7);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+    }
+    .g-slot {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 8px 11px;
+      text-align: center;
+      min-width: 86px;
+    }
+    .g-slot.verb {
+      border-color: rgba(129, 140, 248, 0.65);
+      background: linear-gradient(145deg, rgba(99, 102, 241, 0.28), rgba(56, 189, 248, 0.12));
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.2);
+    }
+    .g-slot strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      font-family: var(--font-de);
+    }
+    .g-slot small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-soft);
+      direction: rtl;
+      font-family: var(--font-fa);
+      margin-top: 2px;
+    }
+    .g-plus {
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .g-group-block {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+    .g-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .g-ex {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      transition: border-color 0.2s ease;
+    }
+    .g-ex.du-card {
+      border-right-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), rgba(20, 28, 48, 0.92));
+    }
+    .g-ex.sie-card {
+      border-right-color: var(--accent-bright);
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.08), rgba(20, 28, 48, 0.92));
+    }
+    .g-ex.ans {
+      border-color: rgba(16, 185, 129, 0.38);
+      border-right: 3.5px solid var(--green);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.11), rgba(14, 24, 38, 0.94));
+    }
+
+    .g-ex-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .g-de-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      flex: 1;
+      min-width: 0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .g-btn-pair {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .g-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-family: var(--font-fa);
+      vertical-align: middle;
+    }
+    .g-du {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.36);
+    }
+    .g-sie {
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+    }
+    .g-ans {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+    .g-yr {
+      background: rgba(212, 175, 55, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      font-family: var(--font-de);
+      margin-left: 0;
+      margin-right: 6px;
+    }
+
+    .g-lit {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-top: 2px;
+      line-height: 1.55;
+    }
+    .g-fa-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+    .g-pron {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+    .g-pron b { color: #cbd5e1; font-weight: 700; }
+
+    /* EXAM INTRO SPOTLIGHT */
+    .exam-spotlight {
+      background: linear-gradient(155deg, rgba(99, 102, 241, 0.16) 0%, rgba(15, 22, 38, 0.94) 48%, rgba(212, 175, 55, 0.1) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-card);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 13px;
+    }
+    .exam-banner {
+      background: rgba(5, 7, 13, 0.55);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin: 8px 0 11px 0;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .exam-label-chip {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    /* CHECKBOX */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-top: 7px;
+      cursor: pointer;
+      color: var(--text-soft);
+    }
+    .check-item input[type="checkbox"] {
+      accent-color: var(--green);
+      width: 15px;
+      height: 15px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* BOTTOM NAV */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(6, 9, 17, 0.93);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding: 6px 4px calc(7px + env(safe-area-inset-bottom, 0px)) 4px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.42);
+    }
+
     .nav-item {
-      background: none; border: none; color: var(--muted);
-      font-size: 11px; font-weight: 600; padding: 5px 2px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 2px 3px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 11px;
+      transition: color 0.18s ease, background 0.18s ease;
     }
-    .nav-item.active { color: #818cf8; }
-    .nav-icon { font-size: 18px; }
+    .nav-item.active {
+      color: #e0e7ff;
+      background: rgba(99, 102, 241, 0.14);
+    }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 26%;
+      right: 26%;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-bright), var(--gold-bright));
+    }
+    .nav-icon {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
     .hidden { display: none !important; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .check-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; margin-top: 6px; cursor: pointer; }
-    .g-formula { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; direction: ltr; margin: 10px 0; }
-    .g-slot { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; text-align: center; }
-    .g-slot.verb { border-color: var(--accent); background: var(--accent-soft); }
-    .g-slot strong { display: block; font-size: 14px; color: #f8fafc; }
-    .g-slot small { display: block; font-size: 10.5px; color: var(--muted); direction: rtl; }
-    .g-ex { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-top: 8px; }
-    .g-ex.ans { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.08); }
-    .g-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 6px; margin-left: 5px; }
-    .g-du { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .g-sie { background: rgba(99,102,241,0.22); color: #a5b4fc; }
-    .g-ans { background: rgba(16,185,129,0.22); color: #6ee7b7; }
-    .g-yr { background: rgba(14,165,233,0.22); color: #7dd3fc; }
-    .g-lit { font-size: 11.5px; color: #93c5fd; margin-top: 3px; }
-    .g-pron { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .g-voice-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .g-select { flex: 1; min-width: 140px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: 12px; }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ref-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 11px;
+      margin-bottom: 7px;
+    }
+
+    @media (max-width: 380px) {
+      .container { padding: 10px 10px 16px 10px; }
+      .card, .guide-header-card, .exam-spotlight { padding: 12px 12px; }
+      .flash-front { font-size: 21px; }
+      .nav-item { font-size: 9.5px; }
+      .btn-audio-slow { padding: 5px 7px; font-size: 10.5px; }
+      .btn-audio-main { padding: 5px 8px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
   <header class="header">
-    <div class="header-title">🇩🇪 آوسبیلدونگ IT <span class="badge">ÖSD Exam Engine</span></div>
+    <div class="header-title">
+      <span class="brand-flag">🇩🇪</span>
+      <span class="brand-text">
+        <span class="brand-main">آوسبیلدونگ IT</span>
+        <span class="brand-sub">ÖSD A1→B1 • Pro Engine</span>
+      </span>
+    </div>
     <div id="streak-badge" class="badge">🔥 0 / ۳۰</div>
   </header>
 
@@ -171,7 +1106,9 @@
     <section id="tab-lesson">
       <div id="lesson-pills" class="day-pills"></div>
       <div class="hero">
-        <img id="hero-img" src="assets/scene_greeting.jpg" alt="German Scene" />
+        <div class="hero-media">
+          <img id="hero-img" src="assets/scene_greeting.jpg" alt="German Scene" />
+        </div>
         <div class="hero-body">
           <h2 id="lesson-title" class="hero-title"></h2>
           <p id="lesson-sub" class="hero-sub"></p>
@@ -200,21 +1137,21 @@
     <!-- TAB 2: FLASHCARDS WITH WORD + SENTENCE AUDIO -->
     <section id="tab-cards" class="hidden">
       <div id="card-day-pills" class="day-pills"></div>
-      <div class="row-between" style="margin-bottom:8px;">
-        <span id="card-counter" style="font-size:13px;color:var(--muted)">کارت ۱ از ۲۰</span>
-        <div style="display:flex;gap:6px;">
-          <button id="slow-btn" class="btn-icon" onclick="toggleSlow()">🐢 0.8x</button>
-          <button class="btn-icon" onclick="playWordAudio()">🔊 کلمه</button>
+      <div class="cards-toolbar">
+        <span id="card-counter" style="font-size:12px;font-weight:700;color:var(--text-soft)">کارت ۱ از ۲۰</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button id="slow-btn" class="btn-audio-slow" onclick="toggleSlow()">🐢 آهسته 0.8x</button>
+          <button class="btn-audio-main" onclick="playWordAudio()">🔊 کلمه</button>
           <button class="btn-icon" onclick="playExAudio()">🗣️ جمله</button>
         </div>
       </div>
       <div id="flash-box" class="flash-box" onclick="flipCard()">
         <div id="flash-front" class="flash-front ltr"></div>
-        <div id="flash-hint" style="font-size:12px;color:var(--muted)">برای دیدن معنی و پخش جمله مثال لمس کن</div>
+        <div id="flash-hint" class="flash-hint-pill">برای دیدن معنی و پخش جمله مثال لمس کن</div>
         <div id="flash-back" class="flash-back hidden">
           <div id="flash-meaning" class="flash-meaning"></div>
           <div id="flash-ex" class="flash-ex ltr"></div>
-          <button class="btn-icon" style="margin-top:10px;" onclick="event.stopPropagation(); playExAudio()">🔊 پخش صوت جمله مثال</button>
+          <button class="btn-audio-main" style="margin-top:12px;" onclick="event.stopPropagation(); playExAudio()">🔊 پخش صوت جمله مثال</button>
         </div>
       </div>
       <div id="srs-controls" class="srs-grid hidden">
@@ -239,10 +1176,12 @@
       </div>
       <div class="card">
         <span class="mod-tag">🇦🇹 واژگان D-A-CH (فقط شناخت در Hören/Lesen)</span>
-        <table>
-          <thead><tr><th>آلمان</th><th>اتریش (ÖSD)</th><th>معنی</th></tr></thead>
-          <tbody id="ex-dach"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>آلمان</th><th>اتریش (ÖSD)</th><th>معنی</th></tr></thead>
+            <tbody id="ex-dach"></tbody>
+          </table>
+        </div>
       </div>
       <div class="card">
         <span class="mod-tag">📚 ستون فقرات کتاب‌ها و منابع رسمی</span>
@@ -258,35 +1197,36 @@
       </div>
     </section>
 
-    <!-- TAB 4: ROADMAP -->
+    <!-- TAB 5: ROADMAP -->
     <section id="tab-roadmap" class="hidden">
       <div class="card">
         <div class="row-between">
-          <strong>📅 چک‌لیست ۳۰ روزه A1 (کلیک = تیک)</strong>
+          <strong style="font-size:14px;">📅 چک‌لیست ۳۰ روزه A1 (کلیک = تیک)</strong>
           <span id="done-count" class="badge">0 / 30</span>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">خط‌چین زرد = روز آف (۱۴ و ۲۸: ۳ ساعت مطالعه صبح + آزمون زمان‌دار)</p>
+        <div class="warn-box" style="margin-top:8px;">خط‌چین طلایی = روز آف (۱۴ و ۲۸: ۳ ساعت مطالعه صبح + آزمون زمان‌دار)</div>
         <div id="days-grid" class="days-grid"></div>
       </div>
       <div class="card">
-        <strong>🎯 نقشه راه ۹ ماهه تا ۱ سپتامبر ۲۰۲۷</strong>
-        <ul style="font-size:12.5px;color:#cbd5e1;padding-right:18px;margin:8px 0 0 0;">
-          <li><b>ماه ۱:</b> اتمام A1 + آرشیو اسکن مدارک</li>
-          <li><b>ماه ۲–۳:</b> اتمام A2 + رزرو قطعی ÖSD B1</li>
-          <li><b>ماه ۴–۵:</b> اتمام B1 + موج اول اپلای IT</li>
-          <li><b>ماه ۶:</b> شرکت در آزمون ÖSD B1 + مصاحبه آنلاین</li>
-          <li><b>ماه ۷–۸:</b> قرارداد + § 81a + سفارت تهران</li>
-          <li><b>ماه ۹:</b> ویزا، اتاق WG و شروع ۱ سپتامبر ۲۰۲۷</li>
+        <span class="mod-tag">🎯 مسیر ۹ ماهه تا ۱ سپتامبر ۲۰۲۷ (شرق آلمان)</span>
+        <ul class="timeline-list">
+          <li><b>ماه ۱:</b> اتمام A1/A1.2 + آرشیو اسکن مدارک</li>
+          <li><b>ماه ۲–۳:</b> اتمام A2 + رزرو قطعی آزمون ÖSD B1</li>
+          <li><b>ماه ۴–۵:</b> اتمام B1 + موج اول اپلای IT-Ausbildung</li>
+          <li><b>ماه ۶:</b> قبولی ÖSD B1 + مصاحبه آنلاین کارفرما</li>
+          <li><b>ماه ۷–۸:</b> قرارداد بدون Sperrkonto + § 81a + سفارت تهران</li>
+          <li><b>ماه ۹:</b> دریافت ویزا، اتاق WG و شروع ۱ سپتامبر ۲۰۲۷</li>
         </ul>
       </div>
     </section>
-    <!-- TAB 5: BOOKLETS / GUIDES (NATIVE DARK UI) -->
+
+    <!-- TAB 6: BOOKLETS / GUIDES (NATIVE DARK LUXURY UI) -->
     <section id="tab-guide" class="hidden">
-      <div class="card" style="padding:10px 12px;margin-bottom:10px;">
-        <div class="row-between" style="margin-bottom:6px;">
+      <div class="guide-header-card">
+        <div class="row-between" style="margin-bottom:4px;">
           <div>
-            <span class="mod-tag" style="margin-bottom:2px;">📚 جزوه جامع A1 (نسخه ۲)</span>
-            <div style="font-size:14px;font-weight:700;">Treffen und kennenlernen — دیدار و معرفی</div>
+            <span class="mod-tag" style="margin-bottom:4px;">📚 جزوه تعاملی A1.2 (نسخه ۲)</span>
+            <div style="font-size:14.5px;font-weight:800;color:#fff;">Treffen und kennenlernen — دیدار و معرفی</div>
           </div>
           <span id="g-audio-status" class="badge">آماده پخش 🔊</span>
         </div>
@@ -313,7 +1253,14 @@
   <script src="guide_data.js?v=1"></script>
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try {
+        tg.setHeaderColor?.('#05070d');
+        tg.setBackgroundColor?.('#05070d');
+      } catch (e) {}
+    }
     const haptic = (t = 'light') => tg?.HapticFeedback?.impactOccurred?.(t);
 
     const state = {
@@ -344,6 +1291,7 @@
       document.getElementById('tab-' + name).classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       if (name === 'cards') playWordAudio();
     }
 
@@ -371,29 +1319,29 @@
       // 0. Grammatik & Spiral
       document.getElementById('mod-grammatik').innerHTML = `
         <span class="mod-tag">🧠 منطق گرامر و فرمول نمره‌آور (Menschen + ÖSD)</span>
-        <div class="ltr" style="background:var(--surface-2);padding:8px 10px;border-radius:8px;font-size:12.5px;font-weight:700;color:#6ee7b7;margin-bottom:8px">${l.grammatik.formula}</div>
+        <div class="ltr formula-banner">${l.grammatik.formula}</div>
         <ul style="font-size:12.5px;margin:0;padding-right:18px;color:#e2e8f0">
-          ${l.grammatik.rules.map(r => `<li style="margin-bottom:4px">${r}</li>`).join('')}
+          ${l.grammatik.rules.map(r => `<li style="margin-bottom:5px">${r}</li>`).join('')}
         </ul>
         <div class="note-box">🔁 <b>مرور مارپیچی:</b> ${l.grammatik.spiral}</div>
       `;
 
       // 1. Lesen
       document.getElementById('mod-lesen').innerHTML = `
-        <div class="row-between">
-          <span class="mod-tag">📖 ماژول ۱: Lesen (متن واقعی آزمون)</span>
-          <button class="btn-icon" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.text)">🔊 شنیدن متن</button>
+        <div class="row-between" style="margin-bottom:6px;">
+          <span class="mod-tag" style="margin-bottom:0;">📖 ماژول ۱: Lesen (متن واقعی آزمون)</span>
+          <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.text)">🔊 شنیدن متن</button>
         </div>
-        <div style="font-weight:700;font-size:13.5px;margin:4px 0 6px 0">${l.lesen.title}</div>
-        <div class="ltr" style="background:var(--surface-2);padding:10px;border-radius:10px;font-size:13px;margin-bottom:10px">${l.lesen.text}</div>
+        <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;color:#fff">${l.lesen.title}</div>
+        <div class="ltr reading-box">${l.lesen.text}</div>
         ${l.lesen.questions.map((q, qi) => {
           const key = `${state.day}_${qi}`;
           const picked = state.lesenAns[key];
           return `
-            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
               <div class="row-between">
-                <div class="ltr" style="font-size:13px;font-weight:600;flex:1">${qi + 1}. ${q.q}</div>
-                <button class="btn-icon" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.questions[${qi}].q)">🔊</button>
+                <div class="ltr" style="font-size:13px;font-weight:700;color:#f8fafc;flex:1">${qi + 1}. ${q.q}</div>
+                <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.questions[${qi}].q)">🔊</button>
               </div>
               <div class="tf-row">
                 <button class="tf-btn ${picked === true ? (q.answer === true ? 'correct' : 'wrong') : (picked !== undefined && q.answer === true ? 'correct' : '')}" onclick="pickLesen(${qi}, true)">Richtig (درست)</button>
@@ -407,20 +1355,20 @@
 
       // 2. Hören (Dual-Speaker D-A-CH MP3)
       document.getElementById('mod-hoeren').innerHTML = `
-        <div class="row-between">
-          <span class="mod-tag">🎧 ماژول ۲: Hören (فایل دوگوینده D-A-CH)</span>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-icon" onclick="playHoeren(0.85)">🐢 0.85x</button>
-            <button class="btn-icon" onclick="playHoeren(1.0)">▶️ پخش دیالوگ</button>
+        <div class="row-between" style="margin-bottom:6px;">
+          <span class="mod-tag" style="margin-bottom:0;">🎧 ماژول ۲: Hören (دوگوینده D-A-CH)</span>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-audio-slow" onclick="playHoeren(0.85)">🐢 آهسته</button>
+            <button class="btn-audio-main" onclick="playHoeren(1.0)">▶️ پخش دیالوگ</button>
           </div>
         </div>
-        <div style="font-weight:700;font-size:13.5px;margin:4px 0 8px 0">${l.hoeren.title}</div>
+        <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;color:#fff">${l.hoeren.title}</div>
         ${l.hoeren.questions.map((q, qi) => {
           const key = `${state.day}_${qi}`;
           const picked = state.hoerenAns[key];
           return `
-            <div style="margin-top:8px">
-              <div style="font-size:13px;font-weight:600">${qi + 1}. ${q.q}</div>
+            <div style="margin-top:10px">
+              <div style="font-size:13px;font-weight:700;color:#e2e8f0">${qi + 1}. ${q.q}</div>
               ${q.options.map((opt, oi) => {
                 let cls = 'quiz-opt';
                 if (picked !== undefined) {
@@ -433,41 +1381,44 @@
             </div>
           `;
         }).join('')}
-        <button class="btn-icon" style="margin-top:10px" onclick="state.showTranscript=!state.showTranscript; renderLesson()">📄 ${state.showTranscript ? 'بستن متن صوت' : 'نمایش متن صوت (Transkript)'}</button>
-        ${state.showTranscript ? `<div class="ltr note-box" style="color:#e2e8f0;margin-top:8px">${l.hoeren.transcript.join('<br>')}</div>` : ''}
+        <button class="btn-icon" style="margin-top:11px" onclick="state.showTranscript=!state.showTranscript; renderLesson()">📄 ${state.showTranscript ? 'بستن متن صوت' : 'نمایش متن صوت (Transkript)'}</button>
+        ${state.showTranscript ? `<div class="ltr note-box" style="color:#f1f5f9;margin-top:8px">${l.hoeren.transcript.join('<br>')}</div>` : ''}
       `;
 
       // 3. Schreiben
       document.getElementById('mod-schreiben').innerHTML = `
         <span class="mod-tag">✍️ ماژول ۳: Schreiben (ایمیل ۳بندی ÖSD)</span>
-        <div style="font-size:13px;margin-bottom:8px">${l.schreiben.prompt}</div>
-        <div style="font-size:12px;color:#a5b4fc;font-weight:700">قالب‌های نمره‌آور (Redemittel):</div>
-        <div class="ltr" style="font-size:12.5px;background:var(--surface-2);padding:8px;border-radius:8px;margin:4px 0 8px 0">${l.schreiben.redemittel.join('<br>')}</div>
-        <div style="font-size:12px;color:#a5b4fc;font-weight:700">چک‌لیست ممتحن (قبل از ارسال تیک بزن):</div>
+        <div style="font-size:13px;color:#e2e8f0;margin-bottom:10px">${l.schreiben.prompt}</div>
+        <div style="font-size:12px;color:#c7d2fe;font-weight:800">قالب‌های نمره‌آور (Redemittel):</div>
+        <div class="ltr redemittel-box">${l.schreiben.redemittel.join('<br>')}</div>
+        <div style="font-size:12px;color:#c7d2fe;font-weight:800">چک‌لیست ممتحن (قبل از ارسال تیک بزن):</div>
         ${l.schreiben.checklist.map(c => `<label class="check-item"><input type="checkbox" /> <span>${c}</span></label>`).join('')}
-        <button class="btn-icon" style="margin-top:10px" onclick="state.showModel=!state.showModel; renderLesson()">✅ ${state.showModel ? 'پنهان کردن نمونه نمره کامل' : 'نمایش نمونه پاسخ نمره کامل'}</button>
-        ${state.showModel ? `<pre class="ltr note-box" style="white-space:pre-wrap;color:#6ee7b7;font-family:inherit">${l.schreiben.model}</pre><button class="btn-icon" style="margin-top:6px" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].schreiben.model)">🔊 شنیدن نمونه پاسخ</button>` : ''}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;">
+          <button class="btn-icon" onclick="state.showModel=!state.showModel; renderLesson()">✅ ${state.showModel ? 'پنهان کردن نمونه نمره کامل' : 'نمایش نمونه پاسخ نمره کامل'}</button>
+          ${state.showModel ? `<button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].schreiben.model)">🔊 شنیدن نمونه پاسخ</button>` : ''}
+        </div>
+        ${state.showModel ? `<pre class="ltr note-box" style="white-space:pre-wrap;color:#6ee7b7;border-right-color:var(--green);background:rgba(16,185,129,0.09);border-color:rgba(16,185,129,0.28);font-family:var(--font-de);margin-top:9px">${l.schreiben.model}</pre>` : ''}
       `;
 
       // 4. Sprechen + YouTube
       document.getElementById('mod-sprechen').innerHTML = `
         <span class="mod-tag">🗣️ ماژول ۴: Sprechen + ویدیوی YouTube</span>
-        <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">${l.sprechen.cardTitle}</div>
-        <div class="ltr" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <div style="font-weight:800;font-size:14px;color:#fff;margin-bottom:8px">${l.sprechen.cardTitle}</div>
+        <div class="ltr" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
           ${l.sprechen.prompts.map(p => `<span class="badge">${p}</span>`).join('')}
         </div>
-        <div class="ltr" style="font-size:12.5px;background:var(--surface-2);padding:8px;border-radius:8px;margin-bottom:10px">
-          ${l.sprechen.redemittel.map((r, ri) => `<div class="row-between" style="margin-bottom:4px"><span>${r}</span><button class="btn-icon" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].sprechen.redemittel[${ri}])">🔊</button></div>`).join('')}
+        <div class="ltr redemittel-box">
+          ${l.sprechen.redemittel.map((r, ri) => `<div class="redemittel-row"><span style="flex:1;color:#f1f5f9;font-weight:600">${r}</span><button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].sprechen.redemittel[${ri}])">🔊</button></div>`).join('')}
         </div>
-        <div style="font-size:12px;color:#93c5fd;font-weight:700">🎬 ${l.youtubeTitle}</div>
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;margin-top:4px">🎬 ${l.youtubeTitle}</div>
         <div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${l.youtubeId}?playsinline=1" allowfullscreen></iframe></div>
       `;
 
       // 5. Prüfer Tipps
       document.getElementById('mod-tipps').innerHTML = `
-        <div style="font-weight:700;font-size:13.5px;color:#fbbf24;margin-bottom:6px">🏆 باکس طلایی ممتحن (ÖSD-Prüfer-Geheimnis)</div>
+        <div style="font-weight:800;font-size:14px;color:#fde68a;margin-bottom:8px">🏆 باکس طلایی ممتحن (ÖSD-Prüfer-Geheimnis)</div>
         <ul style="font-size:12.5px;margin:0;padding-right:18px;color:#fef3c7">
-          ${l.prueferTipps.map(t => `<li style="margin-bottom:4px">${t}</li>`).join('')}
+          ${l.prueferTipps.map(t => `<li style="margin-bottom:5px">${t}</li>`).join('')}
         </ul>
       `;
     }
@@ -475,6 +1426,7 @@
     function pickLesen(qi, val) { haptic('medium'); state.lesenAns[`${state.day}_${qi}`] = val; renderLesson(); }
     function pickHoeren(qi, val) { haptic('medium'); state.hoerenAns[`${state.day}_${qi}`] = val; renderLesson(); }
     function playHoeren(rate) {
+      haptic('light');
       const l = window.APP_DATA.lessons.find(x => x.day === state.day);
       hoerenEl.pause();
       hoerenEl.src = l.hoerenAudio;
@@ -486,8 +1438,13 @@
     function playWordAudio() { const c = getDayCards()[state.cardIdx]; if (c) playMp3(c.audio); }
     function playExAudio() { const c = getDayCards()[state.cardIdx]; if (c?.exAudio) playMp3(c.exAudio); }
     function toggleSlow() {
+      haptic('light');
       state.slow = !state.slow;
-      document.getElementById('slow-btn').style.borderColor = state.slow ? 'var(--accent)' : 'var(--border)';
+      const btn = document.getElementById('slow-btn');
+      if (btn) {
+        btn.classList.toggle('is-active', state.slow);
+        btn.style.borderColor = state.slow ? 'var(--accent)' : '';
+      }
     }
 
     function renderCards() {
@@ -526,30 +1483,30 @@
     function renderExaminer() {
       const ex = window.APP_DATA.examiner;
       document.getElementById('ex-scoring').innerHTML = ex.scoring.map(s => `
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
-          <div style="font-weight:700;font-size:13px;color:#a5b4fc">${s.title}</div>
+        <div style="margin-top:9px;padding-top:9px;border-top:1px solid var(--border)">
+          <div style="font-weight:800;font-size:13px;color:#c7d2fe;margin-bottom:2px">${s.title}</div>
           <div style="font-size:12.5px;color:#cbd5e1">${s.desc}</div>
         </div>
       `).join('');
       document.getElementById('ex-dach').innerHTML = ex.dach.map(r => `
-        <tr><td class="ltr">${r.de}</td><td class="ltr" style="color:#fbbf24">${r.at}</td><td>${r.fa}</td></tr>
+        <tr><td class="ltr" style="font-weight:700;color:#fff">${r.de}</td><td class="ltr" style="color:#fde68a;font-weight:700">${r.at}</td><td>${r.fa}</td></tr>
       `).join('');
       document.getElementById('ex-books').innerHTML = ex.books.map(b => `
-        <div style="margin-top:8px;font-size:12.5px"><b style="color:#6ee7b7">${b.level}:</b> ${b.books}</div>
+        <div style="margin-top:8px;font-size:12.5px;color:#e2e8f0"><b style="color:#6ee7b7">${b.level}:</b> ${b.books}</div>
       `).join('');
       document.getElementById('ex-telegram').innerHTML = (ex.telegram || []).map(t => `
-        <div style="margin-top:8px;font-size:12.5px">
-          <a href="https://t.me/${t.handle.replace('@','')}" target="_blank" style="color:#93c5fd;font-weight:700;text-decoration:none" class="ltr">${t.handle}</a>
+        <div style="margin-top:8px;font-size:12.5px;color:#cbd5e1">
+          <a href="https://t.me/${t.handle.replace('@','')}" target="_blank" style="color:#7dd3fc;font-weight:700;text-decoration:none" class="ltr-inline">${t.handle}</a>
           — ${t.desc}
         </div>
       `).join('');
       document.getElementById('ex-videos').innerHTML = (ex.osdVideos || []).map((v, i) => `
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-          <div style="font-weight:700;font-size:13px;color:#fbbf24">${v.module}</div>
-          <div class="ltr" style="font-size:12px;color:#93c5fd;margin:2px 0 6px 0">${v.title}</div>
-          <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px">${v.faExplain}</div>
+        <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
+          <div style="font-weight:800;font-size:13px;color:#fde68a">${v.module}</div>
+          <div class="ltr" style="font-size:12px;color:#7dd3fc;font-weight:600;margin:3px 0 6px 0">${v.title}</div>
+          <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:9px">${v.faExplain}</div>
           <div id="yt-slot-${i}">
-            <button class="btn-icon" onclick="document.getElementById('yt-slot-${i}').innerHTML='<div class=yt-wrap><iframe src=https://www.youtube.com/embed/${v.youtubeId}?playsinline=1 allowfullscreen></iframe></div>'">▶️ پخش ویدیو داخل مینی‌اپ</button>
+            <button class="btn-audio-main" onclick="document.getElementById('yt-slot-${i}').innerHTML='<div class=yt-wrap><iframe src=https://www.youtube.com/embed/${v.youtubeId}?playsinline=1 allowfullscreen></iframe></div>'">▶️ پخش ویدیو داخل مینی‌اپ</button>
           </div>
         </div>
       `).join('');
@@ -592,17 +1549,17 @@
       if (!cur) return;
       document.getElementById('ref-content').innerHTML = `
         <div class="card">
-          <div style="font-weight:700;font-size:15px;color:#a5b4fc;margin-bottom:8px">${cur.title}</div>
+          <div style="font-weight:800;font-size:15.5px;color:#c7d2fe;margin-bottom:8px">${cur.title}</div>
           ${cur.blocks.map(bl => `
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-              <div style="font-weight:700;font-size:13px;color:#6ee7b7;margin-bottom:6px">${bl.heading}</div>
-              ${bl.rows.map((rw, rwi) => `
-                <div style="background:var(--surface-2);padding:8px 10px;border-radius:8px;margin-bottom:6px">
+            <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
+              <div style="font-weight:800;font-size:13px;color:#6ee7b7;margin-bottom:7px">${bl.heading}</div>
+              ${bl.rows.map(rw => `
+                <div class="ref-item">
                   <div class="row-between">
-                    <div class="ltr" style="font-size:13px;font-weight:700;color:#f8fafc;flex:1">${rw[0]}</div>
-                    ${window.APP_DATA.audioMap?.[rw[0]] ? `<button class="btn-icon" onclick="playText(${JSON.stringify(rw[0]).replace(/"/g, '&quot;')})">🔊</button>` : ''}
+                    <div class="ltr" style="font-size:13.5px;font-weight:700;color:#ffffff;flex:1;min-width:0;word-break:break-word">${rw[0]}</div>
+                    ${window.APP_DATA.audioMap?.[rw[0]] ? `<button class="btn-audio-main" onclick="playText(${JSON.stringify(rw[0]).replace(/"/g, '&quot;')})">🔊</button>` : ''}
                   </div>
-                  <div style="font-size:12px;color:#cbd5e1;margin-top:2px">${rw[1]}</div>
+                  <div style="font-size:12px;color:#cbd5e1;margin-top:4px">${rw[1]}</div>
                 </div>
               `).join('')}
             </div>
@@ -682,24 +1639,25 @@
           <span class="mod-tag">${title}</span>
           ${extraHtml}
           ${groups.map(g => `
-            <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
-              <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:4px;">📌 ${g.title}</div>
+            <div class="g-group-block">
+              <div class="g-group-title">📌 ${g.title}</div>
               ${g.items.map(it => {
                 const tagCls = it.tag === 'du' ? 'g-du' : it.tag === 'Sie' ? 'g-sie' : 'g-ans';
+                const cardCls = it.isAnswer ? 'ans' : it.tag === 'du' ? 'du-card' : it.tag === 'Sie' ? 'sie-card' : '';
                 const tagTxt = it.tag === 'du' ? 'du غیررسمی' : it.tag === 'Sie' ? 'Sie رسمی' : '✅ پاسخ';
                 const esc = JSON.stringify(it.de).replace(/"/g, '&quot;');
                 return `
-                  <div class="g-ex ${it.isAnswer ? 'ans' : ''}">
-                    <div class="row-between">
-                      <div class="ltr" style="font-size:13.5px;font-weight:700;color:#fff;flex:1;">${it.de}</div>
-                      <div style="display:flex;gap:4px;">
-                        <button class="btn-icon" onclick="speakDe(${esc}, 0.92)">🔊</button>
-                        <button class="btn-icon" onclick="speakDe(${esc}, 0.62)">🐢</button>
+                  <div class="g-ex ${cardCls}">
+                    <div class="g-ex-top">
+                      <div class="ltr g-de-text">${it.de}</div>
+                      <div class="g-btn-pair">
+                        <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
+                        <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.62)">🐢 آهسته</button>
                       </div>
                     </div>
                     <div class="g-lit">قالب آلمانی: ${it.literal}</div>
-                    <div style="font-size:12.5px;margin-top:3px;"><span class="g-tag ${tagCls}">${tagTxt}</span> ${it.fa}</div>
-                    <div class="g-pron">تلفظ: ${it.pron}</div>
+                    <div class="g-fa-line"><span class="g-tag ${tagCls}">${tagTxt}</span> ${it.fa}</div>
+                    <div class="g-pron"><b>تلفظ:</b> ${it.pron}</div>
                   </div>
                 `;
               }).join('')}
@@ -728,22 +1686,22 @@
         html += `
           <div class="card">
             <span class="mod-tag">۱. ساختار جمله خبری و صرف افعال</span>
-            <p style="font-size:12.5px;color:#cbd5e1;margin:4px 0;">در جملات خبری آلمانی، <b>فعل همیشه در جایگاه دوم</b> قرار می‌گیرد:</p>
+            <p style="font-size:12.5px;color:var(--text-soft);margin:4px 0 8px 0;">در جملات خبری آلمانی، <b style="color:#fff;">فعل همیشه در جایگاه دوم</b> قرار می‌گیرد:</p>
             <div class="g-formula">
               <div class="g-slot"><strong>Ich</strong><small>۱. فاعل (من)</small></div>
-              <span>+</span>
+              <span class="g-plus">+</span>
               <div class="g-slot verb"><strong>bin</strong><small>۲. فعل (هستم)</small></div>
-              <span>+</span>
+              <span class="g-plus">+</span>
               <div class="g-slot"><strong>27 Jahre alt.</strong><small>۳. بقیه جمله</small></div>
             </div>
-            <div class="note-box">💡 مصدر «بودن» = <span class="ltr">sein</span> → برای <span class="ltr">ich</span> می‌شود <span class="ltr">bin</span>.</div>
+            <div class="note-box">💡 مصدر «بودن» = <span class="ltr-inline">sein</span> ← برای <span class="ltr-inline">ich</span> می‌شود <span class="ltr-inline">bin</span>.</div>
             ${gd.verbs.map(v => `
-              <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
-                <div style="font-size:12.5px;font-weight:700;color:#6ee7b7;margin-bottom:6px;">${v.pronoun}</div>
+              <div class="g-group-block">
+                <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;margin-bottom:7px;">${v.pronoun}</div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;">
                   ${v.forms.map(f => {
                     const esc = JSON.stringify(f.text).replace(/"/g, '&quot;');
-                    return `<button class="btn-icon ltr" onclick="speakDe(${esc}, 0.9)">🔊 ${f.text}</button>`;
+                    return `<button class="btn-audio-main ltr" onclick="speakDe(${esc}, 0.9)">🔊 ${f.text}</button>`;
                   }).join('')}
                 </div>
               </div>
@@ -756,12 +1714,14 @@
         html += `
           <div class="card">
             <span class="mod-tag">۲. تفاوت کلیدی du (غیررسمی) و Sie (رسمی)</span>
-            <table>
-              <thead><tr><th>ویژگی</th><th>du (دوستانه)</th><th>Sie (رسمی / آزمون)</th></tr></thead>
-              <tbody>
-                ${gd.duSieRows.map(r => `<tr><td><b>${r.feat}</b></td><td>${r.du}</td><td>${r.sie}</td></tr>`).join('')}
-              </tbody>
-            </table>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ویژگی</th><th>du (دوستانه)</th><th>Sie (رسمی / آزمون)</th></tr></thead>
+                <tbody>
+                  ${gd.duSieRows.map(r => `<tr><td><b style="color:#fff;">${r.feat}</b></td><td style="color:#fde68a;">${r.du}</td><td style="color:#c7d2fe;">${r.sie}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         `;
       }
@@ -771,38 +1731,45 @@
       if (show('age')) {
         const ageTip = `
           <div class="note-box">
-            💡 <b>ساخت عدد ۲۷:</b> یکان + und + دهگان → <span class="ltr">siebenundzwanzig</span>
-            <button class="btn-icon" style="margin-right:6px;" onclick="speakDe('siebenundzwanzig', 0.9)">🔊</button>
-            <button class="btn-icon" onclick="speakDe('siebenundzwanzig', 0.6)">🐢</button>
+            <div class="row-between">
+              <span>💡 <b>ساخت عدد ۲۷:</b> یکان + und + دهگان ← <span class="ltr-inline">siebenundzwanzig</span></span>
+              <div class="g-btn-pair">
+                <button class="btn-audio-main" onclick="speakDe('siebenundzwanzig', 0.9)">🔊</button>
+                <button class="btn-audio-slow" onclick="speakDe('siebenundzwanzig', 0.6)">🐢 آهسته</button>
+              </div>
+            </div>
           </div>
         `;
         html += renderGuideQA('۴. سن (۲۷ سال) و خواندن سال‌ها', gd.qa.age, ageTip);
         html += `
           <div class="card">
             <span class="mod-tag">📅 آموزش صوتی خواندن سال‌ها</span>
-            <ul style="font-size:12px;color:#cbd5e1;padding-right:18px;margin:4px 0;">
-              <li><b>قبل از ۲۰۰۰ (۱۹۹۹):</b> دو رقم اول + <span class="ltr">hundert</span> + دو رقم دوم</li>
-              <li><b>۲۰۰۰ به بعد (۲۰۲۶):</b> <span class="ltr">zweitausend...</span></li>
+            <ul style="font-size:12px;color:var(--text-soft);padding-right:18px;margin:4px 0 8px 0;">
+              <li><b style="color:#fff;">قبل از ۲۰۰۰ (۱۹۹۹):</b> دو رقم اول + <span class="ltr-inline">hundert</span> + دو رقم دوم</li>
+              <li><b style="color:#fff;">۲۰۰۰ به بعد (۲۰۲۶):</b> <span class="ltr-inline">zweitausend...</span></li>
             </ul>
-            ${gd.years.map(y => `
-              <div class="g-ex">
-                <div class="row-between">
-                  <div class="ltr" style="font-size:13px;font-weight:700;color:#fff;flex:1;"><span class="g-tag g-yr">${y.year}</span> ${y.de}</div>
-                  <div style="display:flex;gap:4px;">
-                    <button class="btn-icon" onclick="speakDe('${y.de}', 0.9)">🔊</button>
-                    <button class="btn-icon" onclick="speakDe('${y.de}', 0.6)">🐢</button>
+            ${gd.years.map(y => {
+              const esc = JSON.stringify(y.de).replace(/"/g, '&quot;');
+              return `
+                <div class="g-ex">
+                  <div class="g-ex-top">
+                    <div class="ltr g-de-text"><span class="g-tag g-yr">${y.year}</span>${y.de}</div>
+                    <div class="g-btn-pair">
+                      <button class="btn-audio-main" onclick="speakDe(${esc}, 0.9)">🔊</button>
+                      <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.6)">🐢 آهسته</button>
+                    </div>
                   </div>
+                  <div class="g-lit">تجزیه عدد: ${y.breakdown}</div>
+                  <div class="g-pron"><b>تلفظ:</b> ${y.pron}</div>
                 </div>
-                <div class="g-lit">تجزیه: ${y.breakdown}</div>
-                <div class="g-pron">تلفظ: ${y.pron}</div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `;
       }
 
       if (show('origin')) {
-        const irTip = `<div class="note-box">⚠️ ایران آرتیکل دارد (<span class="ltr">der Iran</span>): <span class="ltr">aus dem Iran</span> / <span class="ltr">im Iran</span></div>`;
+        const irTip = `<div class="warn-box">⚠️ ایران آرتیکل دارد (<span class="ltr-inline">der Iran</span>): <span class="ltr-inline">aus dem Iran</span> / <span class="ltr-inline">im Iran</span></div>`;
         html += renderGuideQA('۵. ملیت (Woher) و محل سکونت (Wo)', gd.qa.origin, irTip);
       }
 
@@ -812,28 +1779,30 @@
 
       if (show('exam')) {
         html += `
-          <div class="card">
-            <span class="mod-tag">۹. بخش ویژه آزمون A1 (Sprechen Teil 1) 🎯</span>
-            <div class="row-between" style="margin:6px 0;">
-              <span style="font-size:12px;color:#cbd5e1;">معرفی کامل ۶–۷ جمله‌ای با سن ۲۷ سال:</span>
-              <button class="btn-icon" onclick="playExamIntro()">▶️ پخش کامل</button>
+          <div class="exam-spotlight">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="mod-tag" style="margin-bottom:0;background:rgba(212,175,55,0.18);color:#fde68a;border-color:rgba(212,175,55,0.42);">🎯 ۹. بخش ویژه آزمون A1 (Sprechen Teil 1)</span>
+              <button class="btn-cta-gold" onclick="playExamIntro()">▶️ پخش کامل معرفی</button>
+            </div>
+            <div class="exam-banner">
+              معرفی استاندارد ۶–۷ جمله‌ای برای بخش اول آزمون شفاهی A1 (گوته / ÖSD) — آماده تسلط تا پایان ماه روی کارت‌های <b>Name, Alter (27), Land, Wohnort, Sprachen, Beruf, Hobby</b>.
             </div>
             ${gd.examIntro.map(l => {
               const esc = JSON.stringify(l.de).replace(/"/g, '&quot;');
               return `
                 <div class="g-ex ans">
-                  <div class="row-between">
-                    <div style="flex:1;">
-                      <span style="font-size:11.5px;color:#a5b4fc;font-weight:700;">${l.label}</span>
-                      <div class="ltr" style="font-size:13px;font-weight:700;color:#fff;">${l.de}</div>
+                  <div class="g-ex-top">
+                    <div style="flex:1;min-width:0;">
+                      <span class="exam-label-chip">${l.label}</span>
+                      <div class="ltr g-de-text">${l.de}</div>
                     </div>
-                    <div style="display:flex;gap:4px;">
-                      <button class="btn-icon" onclick="speakDe(${esc}, 0.92)">🔊</button>
-                      <button class="btn-icon" onclick="speakDe(${esc}, 0.62)">🐢</button>
+                    <div class="g-btn-pair">
+                      <button class="btn-audio-main" onclick="speakDe(${esc}, 0.92)">🔊</button>
+                      <button class="btn-audio-slow" onclick="speakDe(${esc}, 0.62)">🐢 آهسته</button>
                     </div>
                   </div>
                   <div class="g-lit">قالب آلمانی: ${l.literal}</div>
-                  <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">${l.fa}</div>
+                  <div class="g-fa-line">${l.fa}</div>
                 </div>
               `;
             }).join('')}
