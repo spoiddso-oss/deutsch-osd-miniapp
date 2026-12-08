@@ -1130,6 +1130,27 @@
     .srs-good { background: #2A6F4E !important; } .srs-easy { background: #2E5266 !important; }
     .day-cell { background: var(--surface) !important; color: var(--text-soft) !important; border-color: var(--border) !important; }
     .day-cell.done { background: var(--green-soft) !important; color: var(--green) !important; border-color: var(--green) !important; }
+    .formula-banner, .reading-box, .redemittel-box, .ref-item { background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: 12px; padding: 10px 12px; }
+    .formula-banner { background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 700; }
+    .flash-meaning { color: var(--accent) !important; font-weight: 700; }
+    .flash-ex, .timeline-list li, .flash-hint-pill { color: var(--text-soft) !important; }
+    .hero-sub { color: var(--muted) !important; }
+    .mode-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .mode-btn { flex: 1; min-width: 85px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: var(--accent); color: #FBF8F1; border-color: var(--accent); }
+    .de-textarea { width: 100%; min-height: 110px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); padding: 10px 12px; font-family: var(--font-de); font-size: 13px; line-height: 1.6; resize: vertical; margin-top: 8px; }
+    .de-keys { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .de-key { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--font-de); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .search-inp { width: 100%; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; margin-bottom: 8px; }
+    .star-btn { background: none; border: none; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+    .sim-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
+    .sim-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); }
+    .pomo-box { background: var(--teal-soft); border: 1px solid rgba(31, 94, 91, 0.25); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .pomo-time { font-size: 26px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -1145,7 +1166,7 @@
   </header>
 
   <main class="container">
-    <!-- TAB 1: 4-MODULE ÖSD LESSON -->
+    <!-- TAB 1: 6-STEP FOCUS LESSON -->
     <section id="tab-lesson">
       <div id="lesson-pills" class="day-pills"></div>
       <div class="hero">
@@ -1157,29 +1178,18 @@
           <p id="lesson-sub" class="hero-sub"></p>
         </div>
       </div>
-
-      <!-- 0. GRAMMATIK & SPIRAL LOGIC -->
-      <div id="mod-grammatik" class="card"></div>
-
-      <!-- 1. LESEN -->
-      <div id="mod-lesen" class="card"></div>
-
-      <!-- 2. HÖREN -->
-      <div id="mod-hoeren" class="card"></div>
-
-      <!-- 3. SCHREIBEN -->
-      <div id="mod-schreiben" class="card"></div>
-
-      <!-- 4. SPRECHEN + YOUTUBE -->
-      <div id="mod-sprechen" class="card"></div>
-
-      <!-- 5. PRÜFER GEHEIMNIS -->
-      <div id="mod-tipps" class="gold-box"></div>
+      <div id="lesson-step-pills" class="day-pills"></div>
+      <div id="lesson-active-module"></div>
     </section>
 
-    <!-- TAB 2: FLASHCARDS WITH WORD + SENTENCE AUDIO -->
+    <!-- TAB 2: SM-2 FLASHCARDS (DE->FA / FA->DE / AUDIO) -->
     <section id="tab-cards" class="hidden">
       <div id="card-day-pills" class="day-pills"></div>
+      <div class="mode-bar">
+        <button id="cm-de_fa" class="mode-btn active" onclick="setCardMode('de_fa')">🇩🇪 آلمانی ← فارسی</button>
+        <button id="cm-fa_de" class="mode-btn" onclick="setCardMode('fa_de')">🇮🇷 تولید (FA → DE)</button>
+        <button id="cm-audio" class="mode-btn" onclick="setCardMode('audio')">🎧 شنیداری خالص</button>
+      </div>
       <div class="cards-toolbar">
         <span id="card-counter" style="font-size:12px;font-weight:700;color:var(--text-soft)">کارت ۱ از ۲۰</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1190,7 +1200,7 @@
       </div>
       <div id="flash-box" class="flash-box" onclick="flipCard()">
         <div id="flash-front" class="flash-front ltr"></div>
-        <div id="flash-hint" class="flash-hint-pill">برای دیدن معنی و پخش جمله مثال لمس کن</div>
+        <div id="flash-hint" class="flash-hint-pill">برای دیدن پاسخ و پخش جمله مثال لمس کن</div>
         <div id="flash-back" class="flash-back hidden">
           <div id="flash-meaning" class="flash-meaning"></div>
           <div id="flash-ex" class="flash-ex ltr"></div>
@@ -1198,33 +1208,47 @@
         </div>
       </div>
       <div id="srs-controls" class="srs-grid hidden">
-        <button class="srs-btn srs-again" onclick="rateCard(0)">دوباره</button>
-        <button class="srs-btn srs-hard" onclick="rateCard(1)">سخت</button>
-        <button class="srs-btn srs-good" onclick="rateCard(2)">خوب</button>
-        <button class="srs-btn srs-easy" onclick="rateCard(3)">آسان</button>
+        <button class="srs-btn srs-again" onclick="rateCard(0)">دوباره<br><small style="font-weight:500;">(+۳ کارت)</small></button>
+        <button class="srs-btn srs-hard" onclick="rateCard(1)">سخت<br><small style="font-weight:500;">(۱۲ ساعت)</small></button>
+        <button class="srs-btn srs-good" onclick="rateCard(2)">خوب<br><small style="font-weight:500;">(۱+ روز)</small></button>
+        <button class="srs-btn srs-easy" onclick="rateCard(3)">آسان<br><small style="font-weight:500;">(۴+ روز)</small></button>
       </div>
     </section>
 
-    <!-- TAB 3: REFERENCE HUB (ALPHABET, NUMBERS, BODY, PRONOUNS, SYNTAX, ADJ/ADV, PREPOSITIONS) -->
+    <!-- TAB 3: REFERENCE HUB (SEARCH + RECALL + STARS + QUICK QUIZ) -->
     <section id="tab-ref" class="hidden">
       <div id="ref-pills" class="day-pills"></div>
+      <input id="ref-search" class="search-inp" type="search" placeholder="🔍 جستجوی سریع در مرجع (مثلاً aus, ihr, 17)..." oninput="state.refQuery=this.value; renderRefContent();" />
+      <div class="mode-bar" style="margin-top:0;">
+        <button id="ref-recall-btn" class="mode-btn" onclick="state.refRecall=!state.refRecall; renderRef()">👁️ خودآزمایی</button>
+        <button class="mode-btn" onclick="startRefQuiz()">⚡ تست سریع ۵تایی</button>
+      </div>
+      <div id="ref-quiz-slot"></div>
       <div id="ref-content"></div>
     </section>
 
-    <!-- TAB 4: EXAMINER ROOM (ÖSD SPECIALIZED TIPS, D-A-CH, BOOKS) -->
+    <!-- TAB 4: EXAMINER ROOM (D-A-CH QUIZ + SCORE SIMULATOR + VIDEOS) -->
     <section id="tab-examiner" class="hidden">
       <div class="card">
-        <span class="mod-tag">🎓 معیارهای نمره‌دهی ممتحن ÖSD</span>
-        <div id="ex-scoring"></div>
+        <span class="mod-tag">🎛️ شبیه‌ساز قبولی واقعی ÖSD (حداقل ۶۰٪ در هر ۴ مهارت)</span>
+        <div id="ex-sim"></div>
       </div>
       <div class="card">
-        <span class="mod-tag">🇦🇹 واژگان D-A-CH (فقط شناخت در Hören/Lesen)</span>
+        <div class="row-between" style="margin-bottom:6px;">
+          <span class="mod-tag" style="margin-bottom:0;">🇦🇹 شکار تله‌های D-A-CH (اتریش vs آلمان)</span>
+          <button id="dach-quiz-btn" class="btn-icon" onclick="state.dachQuiz=!state.dachQuiz; renderExaminer()">⚡ تمرین تله‌ها</button>
+        </div>
+        <div id="ex-dach-quiz"></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>آلمان</th><th>اتریش (ÖSD)</th><th>معنی</th></tr></thead>
             <tbody id="ex-dach"></tbody>
           </table>
         </div>
+      </div>
+      <div class="card">
+        <span class="mod-tag">🎓 معیارهای نمره‌دهی ممتحن ÖSD</span>
+        <div id="ex-scoring"></div>
       </div>
       <div class="card">
         <span class="mod-tag">📚 ستون فقرات کتاب‌ها و منابع رسمی</span>
@@ -1235,31 +1259,25 @@
         <div id="ex-telegram"></div>
       </div>
       <div class="card">
-        <span class="mod-tag">🎬 بانک ویدیوهای آزمون ÖSD A1 (از @germanexams)</span>
+        <div class="row-between" style="margin-bottom:4px;">
+          <span class="mod-tag" style="margin-bottom:0;">🎬 بانک ویدیوهای آزمون ÖSD A1</span>
+          <span id="ex-vid-count" class="badge">0 / 0</span>
+        </div>
         <div id="ex-videos"></div>
       </div>
     </section>
 
-    <!-- TAB 5: ROADMAP -->
+    <!-- TAB 5: ROADMAP (LIVE DASHBOARD + POMODORO + 3 PHASES) -->
     <section id="tab-roadmap" class="hidden">
+      <div id="rm-dashboard" class="card"></div>
+      <div id="rm-pomo" class="pomo-box"></div>
       <div class="card">
-        <div class="row-between">
-          <strong style="font-size:14px;">📅 چک‌لیست ۳۰ روزه A1 (کلیک = تیک)</strong>
-          <span id="done-count" class="badge">0 / 30</span>
+        <div class="mode-bar" style="margin-top:0;">
+          <button id="rm-ph-a1" class="mode-btn active" onclick="state.rmPhase='a1'; renderRoadmap()">فاز ۱: A1 (۳۰ روز)</button>
+          <button id="rm-ph-a2" class="mode-btn" onclick="state.rmPhase='a2'; renderRoadmap()">فاز ۲: A2 فشرده</button>
+          <button id="rm-ph-b1" class="mode-btn" onclick="state.rmPhase='b1'; renderRoadmap()">فاز ۳: ÖSD B1</button>
         </div>
-        <div class="warn-box" style="margin-top:8px;">خط‌چین طلایی = روز آف (۱۴ و ۲۸: ۳ ساعت مطالعه صبح + آزمون زمان‌دار)</div>
-        <div id="days-grid" class="days-grid"></div>
-      </div>
-      <div class="card">
-        <span class="mod-tag">🎯 مسیر ۹ ماهه تا ۱ سپتامبر ۲۰۲۷ (شرق آلمان)</span>
-        <ul class="timeline-list">
-          <li><b>ماه ۱:</b> اتمام A1/A1.2 + آرشیو اسکن مدارک</li>
-          <li><b>ماه ۲–۳:</b> اتمام A2 + رزرو قطعی آزمون ÖSD B1</li>
-          <li><b>ماه ۴–۵:</b> اتمام B1 + موج اول اپلای IT-Ausbildung</li>
-          <li><b>ماه ۶:</b> قبولی ÖSD B1 + مصاحبه آنلاین کارفرما</li>
-          <li><b>ماه ۷–۸:</b> قرارداد بدون Sperrkonto + § 81a + سفارت تهران</li>
-          <li><b>ماه ۹:</b> دریافت ویزا، اتاق WG و شروع ۱ سپتامبر ۲۰۲۷</li>
-        </ul>
+        <div id="rm-phase-body"></div>
       </div>
     </section>
 
@@ -1312,8 +1330,16 @@
     const haptic = (t = 'light') => tg?.HapticFeedback?.impactOccurred?.(t);
 
     const state = {
-      day: 1, cardDay: 1, cardIdx: 0, flipped: false, slow: false, refId: 'alphabet', guideSec: 'u1',
-      recallMode: false, guideDone: JSON.parse(localStorage.getItem('guideDone') || '[]'),
+      day: 1, lessonStep: 0, cardDay: 0, cardIdx: 0, cardMode: 'de_fa', sessionQueue: [],
+      flipped: false, slow: false, refId: 'alphabet', refQuery: '', refRecall: false, refQuiz: null,
+      guideSec: 'u1', recallMode: false, dachQuiz: false, dachIdx: 0, dachFlipped: false,
+      rmPhase: 'a1', pomoSec: 45 * 60, pomoRunning: false, pomoTimer: null,
+      sim: { lesen: 75, hoeren: 70, schreiben: 65, sprechen: 70 },
+      guideDone: JSON.parse(localStorage.getItem('guideDone') || '[]'),
+      lessonDone: JSON.parse(localStorage.getItem('lessonDone') || '{}'),
+      schreibenDrafts: JSON.parse(localStorage.getItem('schreibenDrafts') || '{}'),
+      refStars: JSON.parse(localStorage.getItem('refStars') || '[]'),
+      watchedVideos: JSON.parse(localStorage.getItem('watchedVideos') || '[]'),
       lesenAns: {}, hoerenAns: {}, showTranscript: false, showModel: false,
       doneDays: JSON.parse(localStorage.getItem('doneDays') || '[]'),
       srs: JSON.parse(localStorage.getItem('srsProgress') || '{}')
@@ -1356,120 +1382,231 @@
       }
     }
 
+    const LESSON_STEPS = [
+      { id: 'grammatik', label: '۱. گرامر' },
+      { id: 'lesen', label: '۲. Lesen' },
+      { id: 'hoeren', label: '۳. Hören' },
+      { id: 'schreiben', label: '۴. Schreiben' },
+      { id: 'sprechen', label: '۵. Sprechen' },
+      { id: 'tipps', label: '۶. ممتحن' }
+    ];
+    let sprechenInterval = null;
+
+    function completeLessonStep() {
+      haptic('medium');
+      const key = `${state.day}_${state.lessonStep}`;
+      state.lessonDone[key] = true;
+      localStorage.setItem('lessonDone', JSON.stringify(state.lessonDone));
+      if (state.lessonStep < LESSON_STEPS.length - 1) state.lessonStep++;
+      renderLesson();
+    }
+
+    function insertDeChar(ch) {
+      const ta = document.getElementById('schreiben-input');
+      if (!ta) return;
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, start) + ch + ta.value.slice(end);
+      ta.selectionStart = ta.selectionEnd = start + ch.length;
+      ta.focus();
+      onSchreibenInput(ta.value);
+    }
+
+    function onSchreibenInput(val) {
+      state.schreibenDrafts[state.day] = val;
+      localStorage.setItem('schreibenDrafts', JSON.stringify(state.schreibenDrafts));
+      const wc = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const el = document.getElementById('schreiben-wc');
+      if (el) el.textContent = `${wc} کلمه (هدف: ۳۰–۵۰)`;
+    }
+
+    function toggleModelSafe(wc) {
+      if (!state.showModel && wc < 15) {
+        if (!confirm('هنوز کمتر از ۱۵ کلمه نوشتی! برای یادگیری بهتر اول خودت بنویس. باز هم نمونه پاسخ را ببینی؟')) return;
+      }
+      state.showModel = !state.showModel;
+      renderLesson();
+    }
+
+    function startSprechenTimer() {
+      haptic('light');
+      clearInterval(sprechenInterval);
+      let left = 60;
+      const el = document.getElementById('sprechen-timer');
+      if (!el) return;
+      el.textContent = '⏱️ 60s';
+      sprechenInterval = setInterval(() => {
+        left--;
+        if (el) el.textContent = left > 0 ? `⏱️ ${left}s` : '✅ تمام!';
+        if (left <= 0) {
+          clearInterval(sprechenInterval);
+          haptic('medium');
+        }
+      }, 1000);
+    }
+
     function renderLesson() {
       renderDayPills('lesson-pills', state.day, d => {
-        state.day = d; state.showTranscript = false; state.showModel = false; renderLesson();
+        state.day = d; state.lessonStep = 0; state.showTranscript = false; state.showModel = false; renderLesson();
       });
       const l = window.APP_DATA.lessons.find(x => x.day === state.day);
       document.getElementById('hero-img').src = state.day <= 3 ? 'assets/scene_greeting.jpg' : 'assets/scene_ausbildung.jpg';
       document.getElementById('lesson-title').textContent = l.title;
       document.getElementById('lesson-sub').textContent = l.source;
 
-      // 0. Grammatik & Spiral
-      document.getElementById('mod-grammatik').innerHTML = `
-        <span class="mod-tag">🧠 منطق گرامر و فرمول نمره‌آور (Menschen + ÖSD)</span>
-        <div class="ltr formula-banner">${l.grammatik.formula}</div>
-        <ul style="font-size:12.5px;margin:0;padding-right:18px;color:#e2e8f0">
-          ${l.grammatik.rules.map(r => `<li style="margin-bottom:5px">${r}</li>`).join('')}
-        </ul>
-        <div class="note-box">🔁 <b>مرور مارپیچی:</b> ${l.grammatik.spiral}</div>
-      `;
+      const sp = document.getElementById('lesson-step-pills');
+      sp.innerHTML = '';
+      LESSON_STEPS.forEach((st, idx) => {
+        const b = document.createElement('button');
+        const done = !!state.lessonDone[`${state.day}_${idx}`];
+        b.className = 'pill' + (idx === state.lessonStep ? ' active' : '');
+        b.textContent = (done ? '✓ ' : '') + st.label;
+        b.onclick = () => { haptic('light'); state.lessonStep = idx; renderLesson(); };
+        sp.appendChild(b);
+      });
 
-      // 1. Lesen
-      document.getElementById('mod-lesen').innerHTML = `
-        <div class="row-between" style="margin-bottom:6px;">
-          <span class="mod-tag" style="margin-bottom:0;">📖 ماژول ۱: Lesen (متن واقعی آزمون)</span>
-          <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.text)">🔊 شنیدن متن</button>
-        </div>
-        <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;color:#fff">${l.lesen.title}</div>
-        <div class="ltr reading-box">${l.lesen.text}</div>
-        ${l.lesen.questions.map((q, qi) => {
-          const key = `${state.day}_${qi}`;
-          const picked = state.lesenAns[key];
-          return `
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-              <div class="row-between">
-                <div class="ltr" style="font-size:13px;font-weight:700;color:#f8fafc;flex:1">${qi + 1}. ${q.q}</div>
-                <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.questions[${qi}].q)">🔊</button>
-              </div>
-              <div class="tf-row">
-                <button class="tf-btn ${picked === true ? (q.answer === true ? 'correct' : 'wrong') : (picked !== undefined && q.answer === true ? 'correct' : '')}" onclick="pickLesen(${qi}, true)">Richtig (درست)</button>
-                <button class="tf-btn ${picked === false ? (q.answer === false ? 'correct' : 'wrong') : (picked !== undefined && q.answer === false ? 'correct' : '')}" onclick="pickLesen(${qi}, false)">Falsch (غلط)</button>
-              </div>
-              ${picked !== undefined ? `<div class="note-box">🎯 تحلیل ممتحن: ${q.explain}</div>` : ''}
-            </div>
-          `;
-        }).join('')}
-      `;
+      const box = document.getElementById('lesson-active-module');
+      const stepId = LESSON_STEPS[state.lessonStep].id;
+      let inner = '';
 
-      // 2. Hören (Dual-Speaker D-A-CH MP3)
-      document.getElementById('mod-hoeren').innerHTML = `
-        <div class="row-between" style="margin-bottom:6px;">
-          <span class="mod-tag" style="margin-bottom:0;">🎧 ماژول ۲: Hören (دوگوینده D-A-CH)</span>
-          <div style="display:flex;gap:5px;">
-            <button class="btn-audio-slow" onclick="playHoeren(0.85)">🐢 آهسته</button>
-            <button class="btn-audio-main" onclick="playHoeren(1.0)">▶️ پخش دیالوگ</button>
+      if (stepId === 'grammatik') {
+        inner = `
+          <div class="card">
+            <span class="mod-tag">🧠 منطق گرامر و فرمول نمره‌آور (Menschen + ÖSD)</span>
+            <div class="ltr formula-banner">${l.grammatik.formula}</div>
+            <ul style="font-size:12.5px;margin:8px 0 0 0;padding-right:18px;color:var(--text);">
+              ${l.grammatik.rules.map(r => `<li style="margin-bottom:5px">${r}</li>`).join('')}
+            </ul>
+            <div class="note-box">🔁 <b>مرور مارپیچی:</b> ${l.grammatik.spiral}</div>
           </div>
-        </div>
-        <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;color:#fff">${l.hoeren.title}</div>
-        ${l.hoeren.questions.map((q, qi) => {
-          const key = `${state.day}_${qi}`;
-          const picked = state.hoerenAns[key];
-          return `
-            <div style="margin-top:10px">
-              <div style="font-size:13px;font-weight:700;color:#e2e8f0">${qi + 1}. ${q.q}</div>
-              ${q.options.map((opt, oi) => {
-                let cls = 'quiz-opt';
-                if (picked !== undefined) {
-                  if (oi === q.answer) cls += ' correct';
-                  else if (oi === picked) cls += ' wrong';
-                }
-                return `<button class="${cls}" onclick="pickHoeren(${qi}, ${oi})">${opt}</button>`;
-              }).join('')}
-              ${picked !== undefined ? `<div class="note-box">💡 ${q.explain}</div>` : ''}
+        `;
+      } else if (stepId === 'lesen') {
+        inner = `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="mod-tag" style="margin-bottom:0;">📖 ماژول ۱: Lesen (متن واقعی آزمون)</span>
+              <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.text)">🔊 شنیدن متن</button>
             </div>
-          `;
-        }).join('')}
-        <button class="btn-icon" style="margin-top:11px" onclick="state.showTranscript=!state.showTranscript; renderLesson()">📄 ${state.showTranscript ? 'بستن متن صوت' : 'نمایش متن صوت (Transkript)'}</button>
-        ${state.showTranscript ? `<div class="ltr note-box" style="color:#f1f5f9;margin-top:8px">${l.hoeren.transcript.join('<br>')}</div>` : ''}
-      `;
+            <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;">${l.lesen.title}</div>
+            <div class="ltr reading-box">${l.lesen.text}</div>
+            ${l.lesen.questions.map((q, qi) => {
+              const key = `${state.day}_${qi}`;
+              const picked = state.lesenAns[key];
+              return `
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+                  <div class="row-between">
+                    <div class="ltr" style="font-size:13px;font-weight:700;flex:1">${qi + 1}. ${q.q}</div>
+                    <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].lesen.questions[${qi}].q)">🔊</button>
+                  </div>
+                  <div class="tf-row">
+                    <button class="tf-btn ${picked === true ? (q.answer === true ? 'correct' : 'wrong') : (picked !== undefined && q.answer === true ? 'correct' : '')}" onclick="pickLesen(${qi}, true)">Richtig (درست)</button>
+                    <button class="tf-btn ${picked === false ? (q.answer === false ? 'correct' : 'wrong') : (picked !== undefined && q.answer === false ? 'correct' : '')}" onclick="pickLesen(${qi}, false)">Falsch (غلط)</button>
+                  </div>
+                  ${picked !== undefined ? `<div class="note-box">🎯 تحلیل ممتحن: ${q.explain}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (stepId === 'hoeren') {
+        inner = `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="mod-tag" style="margin-bottom:0;">🎧 ماژول ۲: Hören (دوگوینده D-A-CH)</span>
+              <div style="display:flex;gap:5px;">
+                <button class="btn-audio-slow" onclick="playHoeren(0.85)">🐢 آهسته</button>
+                <button class="btn-audio-main" onclick="playHoeren(1.0)">▶️ پخش دیالوگ</button>
+              </div>
+            </div>
+            <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;">${l.hoeren.title}</div>
+            ${l.hoeren.questions.map((q, qi) => {
+              const key = `${state.day}_${qi}`;
+              const picked = state.hoerenAns[key];
+              return `
+                <div style="margin-top:10px">
+                  <div style="font-size:13px;font-weight:700;">${qi + 1}. ${q.q}</div>
+                  ${q.options.map((opt, oi) => {
+                    let cls = 'quiz-opt';
+                    if (picked !== undefined) {
+                      if (oi === q.answer) cls += ' correct';
+                      else if (oi === picked) cls += ' wrong';
+                    }
+                    return `<button class="${cls}" onclick="pickHoeren(${qi}, ${oi})">${opt}</button>`;
+                  }).join('')}
+                  ${picked !== undefined ? `<div class="note-box">💡 ${q.explain}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+            <button class="btn-icon" style="margin-top:11px" onclick="state.showTranscript=!state.showTranscript; renderLesson()">📄 ${state.showTranscript ? 'بستن متن صوت' : 'نمایش متن صوت (Transkript)'}</button>
+            ${state.showTranscript ? `<div class="ltr note-box" style="margin-top:8px">${l.hoeren.transcript.join('<br>')}</div>` : ''}
+          </div>
+        `;
+      } else if (stepId === 'schreiben') {
+        const draft = state.schreibenDrafts[state.day] || '';
+        const wc = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+        inner = `
+          <div class="card">
+            <span class="mod-tag">✍️ ماژول ۳: Schreiben (ایمیل ۳بندی ÖSD)</span>
+            <div style="font-size:13px;margin-bottom:10px">${l.schreiben.prompt}</div>
+            <div style="font-size:12px;color:var(--accent);font-weight:800">قالب‌های نمره‌آور (Redemittel):</div>
+            <div class="ltr redemittel-box" style="margin:6px 0 10px 0;">${l.schreiben.redemittel.join('<br>')}</div>
+            <div class="row-between">
+              <span style="font-size:12px;font-weight:800;color:var(--accent);">محل تمرین نوشتن (Generation Effect):</span>
+              <span id="schreiben-wc" class="badge">${wc} کلمه (هدف: ۳۰–۵۰)</span>
+            </div>
+            <div class="de-keys">
+              ${['ä','ö','ü','ß','Ä','Ö','Ü'].map(ch => `<button class="de-key" onclick="insertDeChar('${ch}')">${ch}</button>`).join('')}
+            </div>
+            <textarea id="schreiben-input" class="de-textarea" dir="ltr" placeholder="Sehr geehrte..." oninput="onSchreibenInput(this.value)">${draft}</textarea>
+            <div style="font-size:12px;color:var(--accent);font-weight:800;margin-top:10px;">چک‌لیست ممتحن:</div>
+            ${l.schreiben.checklist.map(c => `<label class="check-item"><input type="checkbox" /> <span>${c}</span></label>`).join('')}
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;">
+              <button class="btn-icon" onclick="toggleModelSafe(${wc})">✅ ${state.showModel ? 'پنهان کردن نمونه پاسخ' : 'نمایش نمونه پاسخ نمره کامل'}</button>
+              ${state.showModel ? `<button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].schreiben.model)">🔊 شنیدن نمونه</button>` : ''}
+            </div>
+            ${state.showModel ? `<pre class="ltr note-box" style="white-space:pre-wrap;font-family:var(--font-de);margin-top:9px">${l.schreiben.model}</pre>` : ''}
+          </div>
+        `;
+      } else if (stepId === 'sprechen') {
+        inner = `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="mod-tag" style="margin-bottom:0;">🗣️ ماژول ۴: Sprechen</span>
+              <button id="sprechen-timer" class="btn-icon" onclick="startSprechenTimer()">⏱️ تایمر ۶۰ ثانیه</button>
+            </div>
+            <div style="font-weight:800;font-size:14px;margin:6px 0 8px 0;">${l.sprechen.cardTitle}</div>
+            <div class="ltr" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+              ${l.sprechen.prompts.map(p => `<span class="badge">${p}</span>`).join('')}
+            </div>
+            <div class="ltr redemittel-box">
+              ${l.sprechen.redemittel.map((r, ri) => `
+                <div class="redemittel-row" style="margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+                  <span style="flex:1;font-weight:600">${r}</span>
+                  <button class="btn-audio-slow" onclick="speakDe(${JSON.stringify(r).replace(/"/g,'&quot;')}, 0.75)">🐢</button>
+                  <button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].sprechen.redemittel[${ri}])">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+            <div style="font-size:12px;color:var(--accent);font-weight:700;margin-top:10px">🎬 ${l.youtubeTitle}</div>
+            <div id="lesson-yt-slot" style="margin-top:6px;">
+              <button class="btn-audio-main" onclick="document.getElementById('lesson-yt-slot').innerHTML='<div class=yt-wrap><iframe src=https://www.youtube.com/embed/${l.youtubeId}?playsinline=1 allowfullscreen></iframe></div>'">▶️ پخش ویدیوی درس</button>
+            </div>
+          </div>
+        `;
+      } else {
+        inner = `
+          <div class="gold-box">
+            <div style="font-weight:800;font-size:14px;color:var(--gold);margin-bottom:8px">🏆 باکس طلایی ممتحن (ÖSD-Prüfer-Geheimnis)</div>
+            <ul style="font-size:12.5px;margin:0;padding-right:18px;">
+              ${l.prueferTipps.map(t => `<li style="margin-bottom:5px">${t}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
 
-      // 3. Schreiben
-      document.getElementById('mod-schreiben').innerHTML = `
-        <span class="mod-tag">✍️ ماژول ۳: Schreiben (ایمیل ۳بندی ÖSD)</span>
-        <div style="font-size:13px;color:#e2e8f0;margin-bottom:10px">${l.schreiben.prompt}</div>
-        <div style="font-size:12px;color:#c7d2fe;font-weight:800">قالب‌های نمره‌آور (Redemittel):</div>
-        <div class="ltr redemittel-box">${l.schreiben.redemittel.join('<br>')}</div>
-        <div style="font-size:12px;color:#c7d2fe;font-weight:800">چک‌لیست ممتحن (قبل از ارسال تیک بزن):</div>
-        ${l.schreiben.checklist.map(c => `<label class="check-item"><input type="checkbox" /> <span>${c}</span></label>`).join('')}
-        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;">
-          <button class="btn-icon" onclick="state.showModel=!state.showModel; renderLesson()">✅ ${state.showModel ? 'پنهان کردن نمونه نمره کامل' : 'نمایش نمونه پاسخ نمره کامل'}</button>
-          ${state.showModel ? `<button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].schreiben.model)">🔊 شنیدن نمونه پاسخ</button>` : ''}
-        </div>
-        ${state.showModel ? `<pre class="ltr note-box" style="white-space:pre-wrap;color:#6ee7b7;border-right-color:var(--green);background:rgba(16,185,129,0.09);border-color:rgba(16,185,129,0.28);font-family:var(--font-de);margin-top:9px">${l.schreiben.model}</pre>` : ''}
-      `;
-
-      // 4. Sprechen + YouTube
-      document.getElementById('mod-sprechen').innerHTML = `
-        <span class="mod-tag">🗣️ ماژول ۴: Sprechen + ویدیوی YouTube</span>
-        <div style="font-weight:800;font-size:14px;color:#fff;margin-bottom:8px">${l.sprechen.cardTitle}</div>
-        <div class="ltr" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-          ${l.sprechen.prompts.map(p => `<span class="badge">${p}</span>`).join('')}
-        </div>
-        <div class="ltr redemittel-box">
-          ${l.sprechen.redemittel.map((r, ri) => `<div class="redemittel-row"><span style="flex:1;color:#f1f5f9;font-weight:600">${r}</span><button class="btn-audio-main" onclick="playText(window.APP_DATA.lessons[${state.day - 1}].sprechen.redemittel[${ri}])">🔊</button></div>`).join('')}
-        </div>
-        <div style="font-size:12px;color:#7dd3fc;font-weight:700;margin-top:4px">🎬 ${l.youtubeTitle}</div>
-        <div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${l.youtubeId}?playsinline=1" allowfullscreen></iframe></div>
-      `;
-
-      // 5. Prüfer Tipps
-      document.getElementById('mod-tipps').innerHTML = `
-        <div style="font-weight:800;font-size:14px;color:#fde68a;margin-bottom:8px">🏆 باکس طلایی ممتحن (ÖSD-Prüfer-Geheimnis)</div>
-        <ul style="font-size:12.5px;margin:0;padding-right:18px;color:#fef3c7">
-          ${l.prueferTipps.map(t => `<li style="margin-bottom:5px">${t}</li>`).join('')}
-        </ul>
-      `;
+      const isStepDone = !!state.lessonDone[`${state.day}_${state.lessonStep}`];
+      inner += `<button class="btn-mastery ${isStepDone ? 'done' : ''}" onclick="completeLessonStep()">${isStepDone ? '✅ تکمیل شد — رفتن به مرحله بعد' : '✅ این مرحله تکمیل شد و مرحله بعد'}</button>`;
+      box.innerHTML = inner;
     }
 
     function pickLesen(qi, val) { haptic('medium'); state.lesenAns[`${state.day}_${qi}`] = val; renderLesson(); }
@@ -1483,28 +1620,92 @@
       hoerenEl.play().catch(() => {});
     }
 
-    function getDayCards() { return window.APP_DATA.cards.filter(c => c.day === state.cardDay); }
-    function playWordAudio() { const c = getDayCards()[state.cardIdx]; if (c) playMp3(c.audio); }
-    function playExAudio() { const c = getDayCards()[state.cardIdx]; if (c?.exAudio) playMp3(c.exAudio); }
+    function buildCardQueue() {
+      const now = Date.now();
+      const all = window.APP_DATA.cards || [];
+      if (state.cardDay === 0) {
+        const due = all.filter(c => {
+          const rec = state.srs[c.id];
+          return !rec || !rec.dueAt || rec.dueAt <= now;
+        });
+        state.sessionQueue = (due.length ? due : all).slice(0, 30);
+      } else {
+        state.sessionQueue = all.filter(c => c.day === state.cardDay);
+      }
+      state.cardIdx = 0;
+    }
+
+    function getCurrentCard() {
+      if (!state.sessionQueue.length) buildCardQueue();
+      return state.sessionQueue[state.cardIdx % state.sessionQueue.length];
+    }
+
+    function playWordAudio() { const c = getCurrentCard(); if (c) playMp3(c.audio); }
+    function playExAudio() { const c = getCurrentCard(); if (c?.exAudio) playMp3(c.exAudio); }
     function toggleSlow() {
       haptic('light');
       state.slow = !state.slow;
       const btn = document.getElementById('slow-btn');
-      if (btn) {
-        btn.classList.toggle('is-active', state.slow);
-        btn.style.borderColor = state.slow ? 'var(--accent)' : '';
-      }
+      if (btn) btn.classList.toggle('btn-recall-active', state.slow);
+    }
+
+    function setCardMode(mode) {
+      haptic('light');
+      state.cardMode = mode;
+      state.flipped = false;
+      ['de_fa', 'fa_de', 'audio'].forEach(m => {
+        document.getElementById('cm-' + m)?.classList.toggle('active', m === mode);
+      });
+      renderCards();
+      if (mode === 'audio') playWordAudio();
     }
 
     function renderCards() {
-      renderDayPills('card-day-pills', state.cardDay, d => {
-        state.cardDay = d; state.cardIdx = 0; state.flipped = false; renderCards(); playWordAudio();
-      });
-      const list = getDayCards();
-      const card = list[state.cardIdx];
-      document.getElementById('card-counter').textContent = `کارت ${state.cardIdx + 1} از ${list.length} (روز ${state.cardDay})`;
-      document.getElementById('flash-front').textContent = card.front;
-      document.getElementById('flash-meaning').textContent = card.meaning;
+      const now = Date.now();
+      const dueCnt = (window.APP_DATA.cards || []).filter(c => {
+        const r = state.srs[c.id];
+        return !r || !r.dueAt || r.dueAt <= now;
+      }).length;
+
+      const pills = document.getElementById('card-day-pills');
+      pills.innerHTML = '';
+      const dueBtn = document.createElement('button');
+      dueBtn.className = 'pill' + (state.cardDay === 0 ? ' active' : '');
+      dueBtn.textContent = `🔥 مرور امروز (${dueCnt})`;
+      dueBtn.onclick = () => { haptic('light'); state.cardDay = 0; state.flipped = false; buildCardQueue(); renderCards(); playWordAudio(); };
+      pills.appendChild(dueBtn);
+
+      for (let d = 1; d <= 5; d++) {
+        const b = document.createElement('button');
+        b.className = 'pill' + (state.cardDay === d ? ' active' : '');
+        b.textContent = `درس ${d}`;
+        b.onclick = () => { haptic('light'); state.cardDay = d; state.flipped = false; buildCardQueue(); renderCards(); playWordAudio(); };
+        pills.appendChild(b);
+      }
+
+      const card = getCurrentCard();
+      if (!card) return;
+      document.getElementById('card-counter').textContent = `کارت ${state.cardIdx + 1} از ${state.sessionQueue.length}`;
+      const frontEl = document.getElementById('flash-front');
+      const meaningEl = document.getElementById('flash-meaning');
+
+      if (state.cardMode === 'fa_de') {
+        frontEl.classList.remove('ltr');
+        frontEl.textContent = card.meaning;
+        meaningEl.classList.add('ltr');
+        meaningEl.textContent = card.front;
+      } else if (state.cardMode === 'audio') {
+        frontEl.classList.remove('ltr');
+        frontEl.textContent = '🎧 گوش بده و کلمه را حدس بزن';
+        meaningEl.classList.remove('ltr');
+        meaningEl.textContent = `${card.front} — ${card.meaning}`;
+      } else {
+        frontEl.classList.add('ltr');
+        frontEl.textContent = card.front;
+        meaningEl.classList.remove('ltr');
+        meaningEl.textContent = card.meaning;
+      }
+
       document.getElementById('flash-ex').textContent = card.example;
       document.getElementById('flash-back').classList.toggle('hidden', !state.flipped);
       document.getElementById('flash-hint').classList.toggle('hidden', state.flipped);
@@ -1520,10 +1721,31 @@
 
     function rateCard(rating) {
       haptic(rating >= 2 ? 'medium' : 'light');
-      const list = getDayCards();
-      state.srs[list[state.cardIdx].id] = { rating, ts: Date.now() };
+      const card = getCurrentCard();
+      if (!card) return;
+      const now = Date.now();
+      const prev = state.srs[card.id] || { intervalDays: 0, reps: 0 };
+      let intervalDays = 1;
+      if (rating === 0) {
+        intervalDays = 0;
+        const insertAt = Math.min(state.sessionQueue.length, state.cardIdx + 4);
+        state.sessionQueue.splice(insertAt, 0, card);
+      } else if (rating === 1) {
+        intervalDays = 0.5;
+      } else if (rating === 2) {
+        intervalDays = prev.intervalDays >= 1 ? Math.round(prev.intervalDays * 2) : 1;
+      } else {
+        intervalDays = prev.intervalDays >= 1 ? Math.round(prev.intervalDays * 3) : 4;
+      }
+      state.srs[card.id] = {
+        rating,
+        reps: (prev.reps || 0) + 1,
+        intervalDays,
+        dueAt: now + intervalDays * 86400000,
+        ts: now
+      };
       localStorage.setItem('srsProgress', JSON.stringify(state.srs));
-      state.cardIdx = (state.cardIdx + 1) % list.length;
+      state.cardIdx = (state.cardIdx + 1) % state.sessionQueue.length;
       state.flipped = false;
       renderCards();
       playWordAudio();
@@ -1531,56 +1753,272 @@
 
     function renderExaminer() {
       const ex = window.APP_DATA.examiner;
+      // Score simulator
+      const s = state.sim;
+      const writtenOk = s.lesen >= 60 && s.hoeren >= 60 && s.schreiben >= 60;
+      const oralOk = s.sprechen >= 60;
+      const allOk = writtenOk && oralOk;
+      document.getElementById('ex-sim').innerHTML = `
+        ${['lesen','hoeren','schreiben','sprechen'].map(k => `
+          <div class="sim-row">
+            <span style="width:78px;font-weight:700;text-transform:capitalize;">${k}</span>
+            <input type="range" min="0" max="100" value="${s[k]}" oninput="state.sim['${k}']=Number(this.value); renderExaminer();" />
+            <span style="width:42px;text-align:left;font-weight:800;color:${s[k]>=60?'var(--green)':'var(--red)'};">${s[k]}%</span>
+          </div>
+        `).join('')}
+        <div class="${allOk ? 'note-box' : 'warn-box'}" style="margin-top:10px;font-weight:700;">
+          ${allOk ? '✅ قبولی کامل ÖSD! هر ۴ ماژول بالای حداقل ۶۰٪ هستند.' : '⚠️ مردود در بخش زیر ۶۰٪ — در ÖSD هر ۴ ماژول باید جداگانه حداقل ۶۰٪ بگیرند.'}
+        </div>
+      `;
+
+      // D-A-CH interactive trap quiz
+      const dachQ = document.getElementById('ex-dach-quiz');
+      if (state.dachQuiz && ex.dach?.length) {
+        const item = ex.dach[state.dachIdx % ex.dach.length];
+        dachQ.innerHTML = `
+          <div class="g-ex ans" style="margin-bottom:10px;" onclick="state.dachFlipped=!state.dachFlipped; renderExaminer()">
+            <div class="row-between">
+              <div class="ltr" style="font-size:15px;font-weight:800;color:var(--du);">🇦🇹 ${item.at}</div>
+              <button class="btn-audio-main" onclick="event.stopPropagation(); speakDe(${JSON.stringify(item.at).replace(/"/g,'&quot;')}, 0.9)">🔊</button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">${state.dachFlipped ? `🇩🇪 ${item.de} — ${item.fa}` : 'برای دیدن معادل آلمانی و معنی لمس کن'}</div>
+            <button class="btn-icon" style="margin-top:8px;" onclick="event.stopPropagation(); state.dachIdx++; state.dachFlipped=false; renderExaminer()">بعدی ←</button>
+          </div>
+        `;
+      } else {
+        dachQ.innerHTML = '';
+      }
+
       document.getElementById('ex-scoring').innerHTML = ex.scoring.map(s => `
         <div style="margin-top:9px;padding-top:9px;border-top:1px solid var(--border)">
-          <div style="font-weight:800;font-size:13px;color:#c7d2fe;margin-bottom:2px">${s.title}</div>
-          <div style="font-size:12.5px;color:#cbd5e1">${s.desc}</div>
+          <div style="font-weight:800;font-size:13px;color:var(--accent);margin-bottom:2px">${s.title}</div>
+          <div style="font-size:12.5px;">${s.desc}</div>
         </div>
       `).join('');
       document.getElementById('ex-dach').innerHTML = ex.dach.map(r => `
-        <tr><td class="ltr" style="font-weight:700;color:#fff">${r.de}</td><td class="ltr" style="color:#fde68a;font-weight:700">${r.at}</td><td>${r.fa}</td></tr>
+        <tr><td class="ltr" style="font-weight:700;">${r.de}</td><td class="ltr" style="color:var(--du);font-weight:700">${r.at}</td><td>${r.fa}</td></tr>
       `).join('');
       document.getElementById('ex-books').innerHTML = ex.books.map(b => `
-        <div style="margin-top:8px;font-size:12.5px;color:#e2e8f0"><b style="color:#6ee7b7">${b.level}:</b> ${b.books}</div>
+        <div style="margin-top:8px;font-size:12.5px;"><b style="color:var(--green);">${b.level}:</b> ${b.books}</div>
       `).join('');
       document.getElementById('ex-telegram').innerHTML = (ex.telegram || []).map(t => `
-        <div style="margin-top:8px;font-size:12.5px;color:#cbd5e1">
-          <a href="https://t.me/${t.handle.replace('@','')}" target="_blank" style="color:#7dd3fc;font-weight:700;text-decoration:none" class="ltr-inline">${t.handle}</a>
+        <div style="margin-top:8px;font-size:12.5px;">
+          <a href="https://t.me/${t.handle.replace('@','')}" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none" class="ltr-inline">${t.handle}</a>
           — ${t.desc}
         </div>
       `).join('');
-      document.getElementById('ex-videos').innerHTML = (ex.osdVideos || []).map((v, i) => `
-        <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
-          <div style="font-weight:800;font-size:13px;color:#fde68a">${v.module}</div>
-          <div class="ltr" style="font-size:12px;color:#7dd3fc;font-weight:600;margin:3px 0 6px 0">${v.title}</div>
-          <div style="font-size:12.5px;color:#e2e8f0;margin-bottom:9px">${v.faExplain}</div>
-          <div id="yt-slot-${i}">
-            <button class="btn-audio-main" onclick="document.getElementById('yt-slot-${i}').innerHTML='<div class=yt-wrap><iframe src=https://www.youtube.com/embed/${v.youtubeId}?playsinline=1 allowfullscreen></iframe></div>'">▶️ پخش ویدیو داخل مینی‌اپ</button>
+      const vids = ex.osdVideos || [];
+      document.getElementById('ex-vid-count').textContent = `${state.watchedVideos.length} / ${vids.length}`;
+      document.getElementById('ex-videos').innerHTML = vids.map((v, i) => {
+        const watched = state.watchedVideos.includes(v.youtubeId);
+        return `
+          <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
+            <div class="row-between">
+              <div style="font-weight:800;font-size:13px;color:var(--gold)">${v.module}</div>
+              <button class="btn-icon ${watched ? 'btn-recall-active' : ''}" onclick="toggleWatched('${v.youtubeId}')">${watched ? '✅ دیده شد' : 'تیک مشاهده'}</button>
+            </div>
+            <div class="ltr" style="font-size:12px;color:var(--accent);font-weight:600;margin:3px 0 6px 0">${v.title}</div>
+            <div style="font-size:12.5px;margin-bottom:9px">${v.faExplain}</div>
+            <div id="yt-slot-${i}">
+              <button class="btn-audio-main" onclick="document.getElementById('yt-slot-${i}').innerHTML='<div class=yt-wrap><iframe src=https://www.youtube.com/embed/${v.youtubeId}?playsinline=1 allowfullscreen></iframe></div>'">▶️ پخش ویدیو داخل مینی‌اپ</button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    function toggleWatched(id) {
+      haptic('light');
+      if (state.watchedVideos.includes(id)) state.watchedVideos = state.watchedVideos.filter(x => x !== id);
+      else state.watchedVideos.push(id);
+      localStorage.setItem('watchedVideos', JSON.stringify(state.watchedVideos));
+      renderExaminer();
+    }
+
+    function togglePomo() {
+      haptic('light');
+      if (state.pomoRunning) {
+        clearInterval(state.pomoTimer);
+        state.pomoRunning = false;
+      } else {
+        state.pomoRunning = true;
+        state.pomoTimer = setInterval(() => {
+          state.pomoSec--;
+          if (state.pomoSec <= 0) {
+            clearInterval(state.pomoTimer);
+            state.pomoRunning = false;
+            state.pomoSec = 45 * 60;
+            const todayKey = new Date().toISOString().slice(0, 10);
+            const mins = Number(localStorage.getItem('studyMins_' + todayKey) || '0') + 45;
+            localStorage.setItem('studyMins_' + todayKey, String(mins));
+            haptic('medium');
+          }
+          const el = document.getElementById('pomo-clock');
+          if (el) {
+            const m = String(Math.floor(state.pomoSec / 60)).padStart(2, '0');
+            const s = String(state.pomoSec % 60).padStart(2, '0');
+            el.textContent = `${m}:${s}`;
+          }
+        }, 1000);
+      }
+      renderRoadmap();
     }
 
     function renderRoadmap() {
-      const grid = document.getElementById('days-grid');
-      grid.innerHTML = '';
-      for (let d = 1; d <= 30; d++) {
-        const cell = document.createElement('div');
-        const isDone = state.doneDays.includes(d);
-        const isOff = d === 14 || d === 28;
-        cell.className = 'day-cell' + (isDone ? ' done' : '') + (isOff ? ' off' : '');
-        cell.textContent = isOff ? `آف ${d}` : `روز ${d}`;
-        cell.onclick = () => {
-          haptic('light');
-          if (isDone) state.doneDays = state.doneDays.filter(x => x !== d);
-          else state.doneDays.push(d);
-          localStorage.setItem('doneDays', JSON.stringify(state.doneDays));
-          renderRoadmap();
-        };
-        grid.appendChild(cell);
+      const daysLeft = Math.max(0, Math.ceil((new Date('2027-09-01') - new Date()) / 86400000));
+      const srsCount = Object.keys(state.srs || {}).length;
+      const guideCount = (state.guideDone || []).length;
+      const lessonCount = Object.keys(state.lessonDone || {}).length;
+
+      document.getElementById('rm-dashboard').innerHTML = `
+        <div class="row-between">
+          <span class="mod-tag" style="margin-bottom:0;">📊 داشبورد زنده مسیر آوسبیلدونگ</span>
+          <span class="badge">${daysLeft} روز تا ۱ سپتامبر ۲۰۲۷</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-val">${srsCount}</div><div class="stat-lbl">کارت مرور شده</div></div>
+          <div class="stat-box"><div class="stat-val">${guideCount} / 8</div><div class="stat-lbl">فصل‌های جزوه</div></div>
+          <div class="stat-box"><div class="stat-val">${lessonCount}</div><div class="stat-lbl">ماژول درس</div></div>
+        </div>
+      `;
+
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const minsToday = Number(localStorage.getItem('studyMins_' + todayKey) || '0');
+      const m = String(Math.floor(state.pomoSec / 60)).padStart(2, '0');
+      const s = String(state.pomoSec % 60).padStart(2, '0');
+      document.getElementById('rm-pomo').innerHTML = `
+        <div class="row-between">
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--teal);">⏱️ تایمر اسپرینت ۴۵ دقیقه‌ای (هدف روزانه: ۱۸۰ دقیقه)</div>
+            <div style="font-size:11.5px;color:var(--text-soft);">امروز: <b>${minsToday} / ۱۸۰</b> دقیقه ثبت‌شده</div>
+          </div>
+          <div id="pomo-clock" class="pomo-time">${m}:${s}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn-icon" onclick="togglePomo()">${state.pomoRunning ? '⏸️ توقف' : '▶️ شروع اسپرینت'}</button>
+          <button class="btn-icon" onclick="clearInterval(state.pomoTimer);state.pomoRunning=false;state.pomoSec=45*60;renderRoadmap()">🔄 ریست</button>
+        </div>
+      `;
+
+      ['a1', 'a2', 'b1'].forEach(p => {
+        document.getElementById('rm-ph-' + p)?.classList.toggle('active', state.rmPhase === p);
+      });
+
+      const body = document.getElementById('rm-phase-body');
+      if (state.rmPhase === 'a1') {
+        body.innerHTML = `
+          <div class="row-between">
+            <strong style="font-size:13.5px;">📅 چک‌لیست ۳۰ روزه A1 (کلیک = تیک)</strong>
+            <span id="done-count" class="badge">${state.doneDays.length} / 30</span>
+          </div>
+          <div class="warn-box">خط‌چین طلایی = روز آف (۱۴ و ۲۸: ۳ ساعت مطالعه صبح + آزمون زمان‌دار)</div>
+          <div id="days-grid" class="days-grid"></div>
+        `;
+        const grid = document.getElementById('days-grid');
+        for (let d = 1; d <= 30; d++) {
+          const cell = document.createElement('div');
+          const isDone = state.doneDays.includes(d);
+          const isOff = d === 14 || d === 28;
+          cell.className = 'day-cell' + (isDone ? ' done' : '') + (isOff ? ' off' : '');
+          cell.textContent = isOff ? `آف ${d}` : `روز ${d}`;
+          cell.onclick = () => {
+            haptic('light');
+            if (isDone) state.doneDays = state.doneDays.filter(x => x !== d);
+            else state.doneDays.push(d);
+            localStorage.setItem('doneDays', JSON.stringify(state.doneDays));
+            renderRoadmap();
+          };
+          grid.appendChild(cell);
+        }
+      } else if (state.rmPhase === 'a2') {
+        body.innerHTML = `
+          <div class="note-box">🎯 <b>اسپرینت A2 (۴ هفته فشرده — ۳ تا ۴ ساعت روزانه):</b><br>
+          • هفته ۱–۲: تسلط فصل ۱ تا ۴ جزوه + روزی ۳۰ لغت A1<br>
+          • هفته ۳–۴: فصل ۵ تا ۷ + جملات پیرو (<span class="ltr-inline">weil, dass, wenn</span>) + گذشته مودال‌ها (<span class="ltr-inline">konnte, musste</span>) + صفت + آزمون A1 بالای ۸۰٪.</div>
+        `;
+      } else {
+        body.innerHTML = `
+          <ul class="timeline-list">
+            <li><b>ماه ۴–۵:</b> اتمام B1 + موج اول اپلای IT-Ausbildung</li>
+            <li><b>ماه ۶:</b> قبولی ÖSD B1 (حداقل ۶۰٪ در هر ۴ مهارت) + مصاحبه آنلاین</li>
+            <li><b>ماه ۷–۸:</b> قرارداد بدون Sperrkonto + § 81a + سفارت تهران</li>
+            <li><b>ماه ۹:</b> دریافت ویزا، اتاق WG و شروع ۱ سپتامبر ۲۰۲۷</li>
+          </ul>
+        `;
       }
-      document.getElementById('done-count').textContent = `${state.doneDays.length} / 30`;
       document.getElementById('streak-badge').textContent = `🔥 ${state.doneDays.length} / ۳۰`;
+    }
+
+    function toggleRefStar(key) {
+      haptic('light');
+      if (state.refStars.includes(key)) state.refStars = state.refStars.filter(x => x !== key);
+      else state.refStars.push(key);
+      localStorage.setItem('refStars', JSON.stringify(state.refStars));
+      renderRefContent();
+    }
+
+    function startRefQuiz() {
+      haptic('medium');
+      const refs = window.APP_DATA.reference || [];
+      const cur = refs.find(r => r.id === state.refId) || refs[0];
+      if (!cur) return;
+      const allRows = cur.blocks.flatMap(b => b.rows);
+      if (allRows.length < 4) return;
+      const shuffled = [...allRows].sort(() => Math.random() - 0.5).slice(0, 5);
+      state.refQuiz = { items: shuffled, idx: 0, score: 0, picked: null };
+      renderRefQuiz();
+    }
+
+    function renderRefQuiz() {
+      const slot = document.getElementById('ref-quiz-slot');
+      const qz = state.refQuiz;
+      if (!qz) { slot.innerHTML = ''; return; }
+      if (qz.idx >= qz.items.length) {
+        slot.innerHTML = `
+          <div class="gold-box" style="margin-bottom:10px;">
+            <b>🏆 پایان تست ۵تایی!</b> امتیاز: ${qz.score} از ${qz.items.length}
+            <button class="btn-icon" style="margin-right:8px;" onclick="state.refQuiz=null; renderRefQuiz()">بستن</button>
+          </div>
+        `;
+        return;
+      }
+      const curItem = qz.items[qz.idx];
+      const refs = window.APP_DATA.reference || [];
+      const cur = refs.find(r => r.id === state.refId) || refs[0];
+      const pool = cur.blocks.flatMap(b => b.rows).filter(r => r[1] !== curItem[1]).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [curItem, ...pool].sort((a, b) => a[1].localeCompare(b[1]));
+      slot.innerHTML = `
+        <div class="card">
+          <div class="row-between">
+            <span class="mod-tag" style="margin-bottom:0;">⚡ تست سریع ${qz.idx + 1} از ${qz.items.length}</span>
+            <button class="btn-icon" onclick="state.refQuiz=null; renderRefQuiz()">✕</button>
+          </div>
+          <div class="ltr" style="font-size:15px;font-weight:800;margin:8px 0;">${curItem[0]}</div>
+          ${opts.map((o, oi) => {
+            const isCorrect = o[1] === curItem[1];
+            let cls = 'quiz-opt';
+            if (qz.picked !== null) {
+              if (isCorrect) cls += ' correct';
+              else if (oi === qz.picked) cls += ' wrong';
+            }
+            return `<button class="${cls}" onclick="pickRefQuiz(${oi}, ${isCorrect})">${o[1]}</button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function pickRefQuiz(oi, isCorrect) {
+      if (!state.refQuiz || state.refQuiz.picked !== null) return;
+      haptic(isCorrect ? 'medium' : 'light');
+      state.refQuiz.picked = oi;
+      if (isCorrect) state.refQuiz.score++;
+      renderRefQuiz();
+      setTimeout(() => {
+        if (!state.refQuiz) return;
+        state.refQuiz.idx++;
+        state.refQuiz.picked = null;
+        renderRefQuiz();
+      }, 900);
     }
 
     function renderRef() {
@@ -1591,28 +2029,68 @@
         const b = document.createElement('button');
         b.className = 'pill' + (r.id === state.refId ? ' active' : '');
         b.textContent = r.label;
-        b.onclick = () => { haptic('light'); state.refId = r.id; renderRef(); };
+        b.onclick = () => { haptic('light'); state.refId = r.id; state.refQuiz = null; renderRef(); };
         pills.appendChild(b);
       });
-      const cur = refs.find(r => r.id === state.refId) || refs[0];
-      if (!cur) return;
-      document.getElementById('ref-content').innerHTML = `
+      const starBtn = document.createElement('button');
+      starBtn.className = 'pill' + (state.refId === 'starred' ? ' active' : '');
+      starBtn.textContent = `⭐ سخت‌ها (${state.refStars.length})`;
+      starBtn.onclick = () => { haptic('light'); state.refId = 'starred'; state.refQuiz = null; renderRef(); };
+      pills.appendChild(starBtn);
+
+      document.getElementById('ref-recall-btn')?.classList.toggle('btn-recall-active', state.refRecall);
+      renderRefQuiz();
+      renderRefContent();
+    }
+
+    function renderRefContent() {
+      const refs = window.APP_DATA.reference || [];
+      const q = (state.refQuery || '').trim().toLowerCase();
+      let blocksToShow = [];
+      let title = '';
+
+      if (state.refId === 'starred') {
+        title = '⭐ موارد نشان‌شده برای مرور شبانه';
+        const allRows = refs.flatMap(r => r.blocks.flatMap(b => b.rows));
+        const starred = allRows.filter(rw => state.refStars.includes(rw[0]));
+        blocksToShow = [{ heading: 'لیست شخصی شما', rows: starred }];
+      } else {
+        const cur = refs.find(r => r.id === state.refId) || refs[0];
+        if (!cur) return;
+        title = cur.title;
+        blocksToShow = cur.blocks;
+      }
+
+      const rc = document.getElementById('ref-content');
+      rc.classList.toggle('recall-on', state.refRecall);
+      rc.innerHTML = `
         <div class="card">
-          <div style="font-weight:800;font-size:15.5px;color:#c7d2fe;margin-bottom:8px">${cur.title}</div>
-          ${cur.blocks.map(bl => `
-            <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
-              <div style="font-weight:800;font-size:13px;color:#6ee7b7;margin-bottom:7px">${bl.heading}</div>
-              ${bl.rows.map(rw => `
-                <div class="ref-item">
-                  <div class="row-between">
-                    <div class="ltr" style="font-size:13.5px;font-weight:700;color:#ffffff;flex:1;min-width:0;word-break:break-word">${rw[0]}</div>
-                    ${window.APP_DATA.audioMap?.[rw[0]] ? `<button class="btn-audio-main" onclick="playText(${JSON.stringify(rw[0]).replace(/"/g, '&quot;')})">🔊</button>` : ''}
-                  </div>
-                  <div style="font-size:12px;color:#cbd5e1;margin-top:4px">${rw[1]}</div>
-                </div>
-              `).join('')}
-            </div>
-          `).join('')}
+          <div style="font-weight:800;font-size:15px;color:var(--accent);margin-bottom:8px">${title}</div>
+          ${blocksToShow.map(bl => {
+            const rows = q ? bl.rows.filter(rw => rw[0].toLowerCase().includes(q) || rw[1].toLowerCase().includes(q)) : bl.rows;
+            if (!rows.length) return '';
+            return `
+              <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
+                <div style="font-weight:800;font-size:13px;color:var(--teal);margin-bottom:7px">${bl.heading}</div>
+                ${rows.map(rw => {
+                  const starred = state.refStars.includes(rw[0]);
+                  const esc = JSON.stringify(rw[0]).replace(/"/g, '&quot;');
+                  return `
+                    <div class="ref-item g-ex" onclick="this.classList.toggle('revealed')">
+                      <div class="row-between">
+                        <div class="ltr" style="font-size:13.5px;font-weight:700;flex:1;min-width:0;word-break:break-word">${rw[0]}</div>
+                        <div style="display:flex;align-items:center;gap:4px;" onclick="event.stopPropagation()">
+                          <button class="star-btn" onclick="toggleRefStar(${esc})">${starred ? '⭐' : '☆'}</button>
+                          ${window.APP_DATA.audioMap?.[rw[0]] ? `<button class="btn-audio-main" onclick="playText(${esc})">🔊</button>` : ''}
+                        </div>
+                      </div>
+                      <div class="g-recall-hide" style="font-size:12px;color:var(--text-soft);margin-top:4px">${rw[1]}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
     }
