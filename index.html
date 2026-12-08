@@ -1151,6 +1151,45 @@
     .stat-lbl { font-size: 10.5px; color: var(--muted); }
     .pomo-box { background: var(--teal-soft); border: 1px solid rgba(31, 94, 91, 0.25); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .pomo-time { font-size: 26px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+    .cockpit-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .cd-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .cd-chip strong { display: block; font-size: 16px; font-weight: 800; color: var(--accent); }
+    .cd-chip span { font-size: 10px; color: var(--muted); line-height: 1.3; display: block; }
+    .cycle-bar { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; margin: 8px 0; }
+    .cycle-dot { height: 22px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer; }
+    .cycle-dot.done { background: var(--teal); color: #FBF8F1; border-color: var(--teal); }
+    .cycle-dot.current { border: 2px solid var(--accent); color: var(--accent); font-weight: 800; }
+    .cycle-dot.off { border-style: dashed; border-color: #B45309; color: #B45309; background: rgba(180, 83, 9, 0.08); }
+    .launch-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .launch-btn { min-height: 48px; width: 100%; border-radius: 14px; border: 1px solid var(--border-strong); padding: 10px 14px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: space-between; text-align: right; transition: transform 0.12s ease; }
+    .launch-btn:active { transform: scale(0.985); }
+    .launch-btn.primary { background: var(--accent); color: #FBF8F1; border-color: var(--accent); }
+    .launch-btn.commute { background: var(--teal-soft); color: var(--teal); border-color: rgba(31, 94, 91, 0.35); }
+    .launch-btn.rescue { background: rgba(180, 83, 9, 0.1); color: #92400E; border-color: rgba(180, 83, 9, 0.35); }
+    .osd-skill-row { margin-top: 10px; }
+    .osd-bar-wrap { position: relative; height: 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: visible; margin-top: 4px; }
+    .osd-bar-fill { height: 100%; border-radius: 999px; background: var(--teal); transition: width 0.3s ease; }
+    .osd-bar-fill.low { background: #B91C1C; }
+    .osd-pass-line { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #B91C1C; z-index: 2; border-radius: 2px; }
+    .acc-item { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin-bottom: 8px; overflow: hidden; }
+    .acc-head { width: 100%; min-height: 46px; padding: 10px 12px; background: var(--surface); border: none; color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; text-align: right; cursor: pointer; gap: 8px; }
+    .acc-body { padding: 10px 12px 12px; border-top: 1px solid var(--border); background: var(--surface-2); font-size: 12.5px; line-height: 1.65; }
+    .chk-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; cursor: pointer; min-height: 36px; }
+    .chk-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; }
+    .chk-critical { color: #991B1B; font-weight: 700; }
+    .zen-overlay { position: fixed; inset: 0; z-index: 9999; background: var(--bg); color: var(--text); display: flex; flex-direction: column; padding: 16px; overflow-y: auto; }
+    .zen-ring { width: 170px; height: 170px; border-radius: 50%; border: 8px solid var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 14px auto; position: relative; background: var(--surface); box-shadow: 0 6px 24px rgba(43, 38, 32, 0.08); }
+    .zen-time { font-size: 36px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .sigh-circle { width: 120px; height: 120px; border-radius: 50%; background: var(--teal-soft); border: 3px solid var(--teal); margin: 16px auto; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--teal); text-align: center; animation: sighBreath 11s infinite ease-in-out; }
+    @keyframes sighBreath {
+      0% { transform: scale(0.85); }
+      36% { transform: scale(1.18); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(0.85); }
+    }
+    .commute-big-btn { min-height: 54px; flex: 1; border-radius: 14px; border: 1px solid var(--border-strong); font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .backup-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .backup-row button { min-height: 44px; flex: 1; }
   </style>
 </head>
 <body>
@@ -1267,19 +1306,16 @@
       </div>
     </section>
 
-    <!-- TAB 5: ROADMAP (LIVE DASHBOARD + POMODORO + 3 PHASES) -->
+    <!-- TAB 5: ROADMAP & ZEN FOCUS ENGINE -->
     <section id="tab-roadmap" class="hidden">
-      <div id="rm-dashboard" class="card"></div>
-      <div id="rm-pomo" class="pomo-box"></div>
-      <div class="card">
-        <div class="mode-bar" style="margin-top:0;">
-          <button id="rm-ph-a1" class="mode-btn active" onclick="state.rmPhase='a1'; renderRoadmap()">فاز ۱: A1 (۳۰ روز)</button>
-          <button id="rm-ph-a2" class="mode-btn" onclick="state.rmPhase='a2'; renderRoadmap()">فاز ۲: A2 فشرده</button>
-          <button id="rm-ph-b1" class="mode-btn" onclick="state.rmPhase='b1'; renderRoadmap()">فاز ۳: ÖSD B1</button>
-        </div>
-        <div id="rm-phase-body"></div>
-      </div>
+      <div id="rm-cockpit" class="card"></div>
+      <div id="rm-osd-readiness" class="card"></div>
+      <div id="rm-master-roadmap" class="card"></div>
+      <div id="rm-backup-card" class="card"></div>
     </section>
+
+    <div id="zen-modal" class="zen-overlay hidden"></div>
+    <div id="commute-modal" class="zen-overlay hidden"></div>
 
     <!-- TAB 6: BOOKLETS / GUIDES (WARM PAPER EYE-COMFORT) -->
     <section id="tab-guide" class="hidden">
@@ -1317,6 +1353,7 @@
 
   <script src="data.js?v=6"></script>
   <script src="guide_data.js?v=2"></script>
+  <script src="roadmap-data.js?v=1"></script>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -1864,89 +1901,448 @@
       renderRoadmap();
     }
 
-    function renderRoadmap() {
-      const daysLeft = Math.max(0, Math.ceil((new Date('2027-09-01') - new Date()) / 86400000));
-      const srsCount = Object.keys(state.srs || {}).length;
-      const guideCount = (state.guideDone || []).length;
-      const lessonCount = Object.keys(state.lessonDone || {}).length;
+    const ROADMAP_KEY = 'osd_roadmap_v1';
+    const defaultRmState = {
+      currentDay: 1,
+      cycleDay: 1,
+      streak: 0,
+      lastStudyDate: '',
+      rescueCount: 0,
+      openMonth: 'm1',
+      monthChecks: {},
+      offLockDate: ''
+    };
+    let rmState = Object.assign({}, defaultRmState, JSON.parse(localStorage.getItem(ROADMAP_KEY) || '{}'));
+    function saveRmState() {
+      localStorage.setItem(ROADMAP_KEY, JSON.stringify(rmState));
+    }
 
-      document.getElementById('rm-dashboard').innerHTML = `
-        <div class="row-between">
-          <span class="mod-tag" style="margin-bottom:0;">📊 داشبورد زنده مسیر آوسبیلدونگ</span>
-          <span class="badge">${daysLeft} روز تا ۱ سپتامبر ۲۰۲۷</span>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-box"><div class="stat-val">${srsCount}</div><div class="stat-lbl">کارت مرور شده</div></div>
-          <div class="stat-box"><div class="stat-val">${guideCount} / 8</div><div class="stat-lbl">فصل‌های جزوه</div></div>
-          <div class="stat-box"><div class="stat-val">${lessonCount}</div><div class="stat-lbl">ماژول درس</div></div>
-        </div>
-      `;
+    let zenSession = { active: false, mode: 'night90', stepIdx: 0, secLeft: 0, running: false, timer: null, steps: [] };
+    let commuteSession = { active: false, dir: 'out', cardIdx: 0, known: 0, loopAudio: false };
 
-      const todayKey = new Date().toISOString().slice(0, 10);
-      const minsToday = Number(localStorage.getItem('studyMins_' + todayKey) || '0');
-      const m = String(Math.floor(state.pomoSec / 60)).padStart(2, '0');
-      const s = String(state.pomoSec % 60).padStart(2, '0');
-      document.getElementById('rm-pomo').innerHTML = `
-        <div class="row-between">
-          <div>
-            <div style="font-size:12.5px;font-weight:800;color:var(--teal);">⏱️ تایمر اسپرینت ۴۵ دقیقه‌ای (هدف روزانه: ۱۸۰ دقیقه)</div>
-            <div style="font-size:11.5px;color:var(--text-soft);">امروز: <b>${minsToday} / ۱۸۰</b> دقیقه ثبت‌شده</div>
-          </div>
-          <div id="pomo-clock" class="pomo-time">${m}:${s}</div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn-icon" onclick="togglePomo()">${state.pomoRunning ? '⏸️ توقف' : '▶️ شروع اسپرینت'}</button>
-          <button class="btn-icon" onclick="clearInterval(state.pomoTimer);state.pomoRunning=false;state.pomoSec=45*60;renderRoadmap()">🔄 ریست</button>
-        </div>
-      `;
+    function getOsdReadiness() {
+      const doneKeys = Object.keys(state.lessonDone || {});
+      const lesenDone = doneKeys.filter(k => k.endsWith('_1')).length;
+      const hoerenDone = doneKeys.filter(k => k.endsWith('_2')).length;
+      const schreibenDone = Math.max(doneKeys.filter(k => k.endsWith('_3')).length, Object.keys(state.schreibenDrafts || {}).length);
+      const sprechenDone = doneKeys.filter(k => k.endsWith('_4')).length;
+      const srsBoost = Math.min(25, Math.round(Object.keys(state.srs || {}).length * 0.5));
+      const guideBoost = Math.min(20, (state.guideDone || []).length * 3);
+      return [
+        { id: 'lesen', label: 'Lesen (خواندن)', pct: Math.min(100, Math.round(lesenDone * 14 + guideBoost + srsBoost * 0.6)) },
+        { id: 'hoeren', label: 'Hören (شنیداری D-A-CH)', pct: Math.min(100, Math.round(hoerenDone * 15 + (state.watchedVideos || []).length * 6 + srsBoost * 0.4)) },
+        { id: 'schreiben', label: 'Schreiben (نوشتاری)', pct: Math.min(100, Math.round(schreibenDone * 16 + guideBoost * 0.8)) },
+        { id: 'sprechen', label: 'Sprechen (گفتاری)', pct: Math.min(100, Math.round(sprechenDone * 16 + (state.doneDays || []).length * 2 + srsBoost * 0.3)) }
+      ];
+    }
 
-      ['a1', 'a2', 'b1'].forEach(p => {
-        document.getElementById('rm-ph-' + p)?.classList.toggle('active', state.rmPhase === p);
-      });
-
-      const body = document.getElementById('rm-phase-body');
-      if (state.rmPhase === 'a1') {
-        body.innerHTML = `
-          <div class="row-between">
-            <strong style="font-size:13.5px;">📅 چک‌لیست ۳۰ روزه A1 (کلیک = تیک)</strong>
-            <span id="done-count" class="badge">${state.doneDays.length} / 30</span>
-          </div>
-          <div class="warn-box">خط‌چین طلایی = روز آف (۱۴ و ۲۸: ۳ ساعت مطالعه صبح + آزمون زمان‌دار)</div>
-          <div id="days-grid" class="days-grid"></div>
-        `;
-        const grid = document.getElementById('days-grid');
-        for (let d = 1; d <= 30; d++) {
-          const cell = document.createElement('div');
-          const isDone = state.doneDays.includes(d);
-          const isOff = d === 14 || d === 28;
-          cell.className = 'day-cell' + (isDone ? ' done' : '') + (isOff ? ' off' : '');
-          cell.textContent = isOff ? `آف ${d}` : `روز ${d}`;
-          cell.onclick = () => {
-            haptic('light');
-            if (isDone) state.doneDays = state.doneDays.filter(x => x !== d);
-            else state.doneDays.push(d);
-            localStorage.setItem('doneDays', JSON.stringify(state.doneDays));
-            renderRoadmap();
-          };
-          grid.appendChild(cell);
-        }
-      } else if (state.rmPhase === 'a2') {
-        body.innerHTML = `
-          <div class="note-box">🎯 <b>اسپرینت A2 (۴ هفته فشرده — ۳ تا ۴ ساعت روزانه):</b><br>
-          • هفته ۱–۲: تسلط فصل ۱ تا ۴ جزوه + روزی ۳۰ لغت A1<br>
-          • هفته ۳–۴: فصل ۵ تا ۷ + جملات پیرو (<span class="ltr-inline">weil, dass, wenn</span>) + گذشته مودال‌ها (<span class="ltr-inline">konnte, musste</span>) + صفت + آزمون A1 بالای ۸۰٪.</div>
-        `;
-      } else {
-        body.innerHTML = `
-          <ul class="timeline-list">
-            <li><b>ماه ۴–۵:</b> اتمام B1 + موج اول اپلای IT-Ausbildung</li>
-            <li><b>ماه ۶:</b> قبولی ÖSD B1 (حداقل ۶۰٪ در هر ۴ مهارت) + مصاحبه آنلاین</li>
-            <li><b>ماه ۷–۸:</b> قرارداد بدون Sperrkonto + § 81a + سفارت تهران</li>
-            <li><b>ماه ۹:</b> دریافت ویزا، اتاق WG و شروع ۱ سپتامبر ۲۰۲۷</li>
-          </ul>
-        `;
+    function markDayCompleted() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!state.doneDays.includes(rmState.currentDay)) {
+        state.doneDays.push(rmState.currentDay);
+        localStorage.setItem('doneDays', JSON.stringify(state.doneDays));
       }
-      document.getElementById('streak-badge').textContent = `🔥 ${state.doneDays.length} / ۳۰`;
+      if (rmState.lastStudyDate !== today) {
+        rmState.streak += 1;
+        rmState.lastStudyDate = today;
+      }
+      rmState.cycleDay = rmState.cycleDay >= 14 ? 1 : rmState.cycleDay + 1;
+      if (rmState.currentDay < 30) rmState.currentDay += 1;
+      saveRmState();
+    }
+
+    function goToRoadmapLesson(dayNum) {
+      const m1 = (window.ROADMAP_DATA?.month1Days || []).find(x => x.day === dayNum);
+      state.day = m1 ? m1.lessonDay : ((dayNum - 1) % 5) + 1;
+      state.lessonStep = 0;
+      rmState.currentDay = dayNum;
+      saveRmState();
+      const lessonBtn = document.querySelectorAll('.nav-item')[0];
+      switchTab('lesson', lessonBtn);
+      renderLesson();
+    }
+
+    function renderRoadmap() {
+      const rd = window.ROADMAP_DATA || { deadlines: [], month1Days: [], months: [] };
+      const today = new Date().toISOString().slice(0, 10);
+      const isOffDay = rmState.cycleDay === 14 || rmState.currentDay === 14 || rmState.currentDay === 28;
+      const isOffLocked = rmState.offLockDate === today;
+
+      const chipsHtml = rd.deadlines.map(d => {
+        const left = Math.max(0, Math.ceil((new Date(d.date) - new Date()) / 86400000));
+        return `<div class="cd-chip"><strong>${left} روز</strong><span>${d.label}<br>(${d.fa})</span></div>`;
+      }).join('');
+
+      let cycleDots = '';
+      for (let c = 1; c <= 14; c++) {
+        const cls = 'cycle-dot' + (c === 14 ? ' off' : '') + (c < rmState.cycleDay ? ' done' : '') + (c === rmState.cycleDay ? ' current' : '');
+        cycleDots += `<div class="${cls}" title="روز ${c} چرخه">${c === 14 ? '🔋' : c}</div>`;
+      }
+
+      const curDayInfo = rd.month1Days.find(x => x.day === rmState.currentDay) || { day: rmState.currentDay, title: `روز ${rmState.currentDay}` };
+
+      document.getElementById('rm-cockpit').innerHTML = `
+        <div class="row-between">
+          <span class="mod-tag" style="margin-bottom:0;">🧠 داشبورد شروع بدون تصمیم</span>
+          <span class="badge">🔥 زنجیره: ${rmState.streak} روز</span>
+        </div>
+        <div class="cockpit-chips">${chipsHtml}</div>
+        <div class="row-between" style="font-size:11.5px;color:var(--text-soft);margin-top:4px;">
+          <span>چرخه ۱۴ روزه (۱۳ کار + ۱ آف طلایی): <b>روز ${rmState.cycleDay} از ۱۴</b></span>
+          <span>درس جاری: <b>روز ${rmState.currentDay}</b></span>
+        </div>
+        <div class="cycle-bar">${cycleDots}</div>
+        <div class="note-box" style="margin-top:8px;font-size:12px;">
+          📌 <b>ماموریت امشب (روز ${curDayInfo.day}):</b> ${curDayInfo.title}
+        </div>
+        ${isOffLocked ? `
+          <div class="warn-box" style="margin-top:8px;font-weight:800;">
+            🔒 قفل بازیابی مغز فعال شد — ۳ ساعت روز آف کامل شده، ادامه مطالعه امروز ممنوع است.
+          </div>
+        ` : ''}
+        <div class="launch-grid">
+          ${isOffDay ? `
+            <button class="launch-btn primary" onclick="openZenFocus('off180')">
+              <span>🔋 شروع ۳ ساعت طلایی روز آف (صبحگاهی)</span><span>۱۸۰ دقیقه ◀</span>
+            </button>
+          ` : `
+            <button class="launch-btn primary" onclick="openZenFocus('night90')">
+              <span>🌙 شروع جلسه ۹۰ دقیقه امشب (Zen Focus)</span><span>۲۵-۲۵-۲۰ ◀</span>
+            </button>
+          `}
+          <button class="launch-btn commute" onclick="openCommuteMode()">
+            <span>🚌 حالت مسیر (Commute Mode — رفت/برگشت)</span><span>۳۰ + ۳۰ د ◀</span>
+          </button>
+          <button class="launch-btn rescue" onclick="openZenFocus('rescue30')">
+            <span>🛟 امشب خیلی خسته‌ام (حالت نجات ۳۰ دقیقه)</span><span>حفظ زنجیره ◀</span>
+          </button>
+        </div>
+      `;
+
+      const skills = getOsdReadiness();
+      document.getElementById('rm-osd-readiness').innerHTML = `
+        <div class="row-between">
+          <span class="mod-tag" style="margin-bottom:0;">🎯 آمادگی ۴ ماژول ÖSD</span>
+          <span class="badge" style="color:#991B1B;">خط قرمز: ۶۰٪ کف قبولی</span>
+        </div>
+        ${skills.map(sk => `
+          <div class="osd-skill-row">
+            <div class="row-between" style="font-size:12px;">
+              <b>${sk.label}</b>
+              <span style="font-weight:800;color:${sk.pct >= 60 ? 'var(--teal)' : '#B91C1C'};">${sk.pct}٪</span>
+            </div>
+            <div class="osd-bar-wrap">
+              <div class="osd-bar-fill ${sk.pct < 60 ? 'low' : ''}" style="width:${sk.pct}%"></div>
+              <div class="osd-pass-line" title="حداقل نمره قبولی ÖSD: ۶۰٪"></div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+
+      const accHtml = rd.months.map(m => {
+        const isOpen = rmState.openMonth === m.id;
+        const doneCount = m.checklist.filter(c => rmState.monthChecks[c.id]).length;
+        let m1GridHtml = '';
+        if (m.id === 'm1' && isOpen) {
+          m1GridHtml = `
+            <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border-strong);">
+              <div class="row-between" style="margin-bottom:6px;">
+                <strong style="font-size:12.5px;">📅 نمای ۳۰ روزه ماه ۱ (کلیک = رفتن به درس)</strong>
+                <span class="badge">${state.doneDays.length} / ۳۰</span>
+              </div>
+              <div class="days-grid">
+                ${rd.month1Days.map(d => {
+                  const isDone = state.doneDays.includes(d.day);
+                  const icon = d.type === 'off' ? '🔋' : (d.type === 'exam' ? '🏆' : '');
+                  const cls = 'day-cell' + (isDone ? ' done' : '') + (d.type === 'off' ? ' off' : '');
+                  return `<div class="${cls}" onclick="goToRoadmapLesson(${d.day})" title="${d.title}">${icon} ${d.day}</div>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="acc-item">
+            <button class="acc-head" onclick="rmState.openMonth = rmState.openMonth === '${m.id}' ? '' : '${m.id}'; saveRmState(); renderRoadmap();">
+              <span>${m.title} <small style="color:var(--muted);font-weight:500;">(${m.period})</small></span>
+              <span class="badge">${doneCount}/${m.checklist.length} ${isOpen ? '▲' : '▼'}</span>
+            </button>
+            ${isOpen ? `
+              <div class="acc-body">
+                <div><b>🌙 سهم شب:</b> ${m.nightShare}</div>
+                <div style="margin-top:4px;"><b>🔋 روزهای آف:</b> ${m.offDays}</div>
+                <div style="margin-top:8px;">
+                  ${m.checklist.map(c => `
+                    <label class="chk-row ${c.critical ? 'chk-critical' : ''}">
+                      <input type="checkbox" ${rmState.monthChecks[c.id] ? 'checked' : ''} onchange="rmState.monthChecks['${c.id}']=this.checked; saveRmState(); renderRoadmap();">
+                      <span>${c.text}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                ${m1GridHtml}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('rm-master-roadmap').innerHTML = `
+        <div class="row-between" style="margin-bottom:8px;">
+          <span class="mod-tag" style="margin-bottom:0;">🗺️ نقشه راه ۹ ماهه + بافر Späteinstieg</span>
+          <span class="badge">تیک خودکار</span>
+        </div>
+        ${accHtml}
+      `;
+
+      document.getElementById('rm-backup-card').innerHTML = `
+        <div class="row-between">
+          <span class="mod-tag" style="margin-bottom:0;">💾 بکاپ امن پیشرفت (${ROADMAP_KEY})</span>
+          <span class="badge">ضد پاک شدن کش</span>
+        </div>
+        <div class="backup-row">
+          <button class="btn-icon" onclick="exportRoadmapBackup()">📋 کپی بکاپ JSON</button>
+          <button class="btn-icon" onclick="importRoadmapBackup()">📥 بازیابی از JSON</button>
+        </div>
+      `;
+
+      document.getElementById('streak-badge').textContent = `🔥 ${rmState.streak} روز | ${state.doneDays.length}/۳۰`;
+    }
+
+    function exportRoadmapBackup() {
+      const payload = {
+        roadmap: rmState,
+        doneDays: state.doneDays,
+        lessonDone: state.lessonDone,
+        guideDone: state.guideDone,
+        srsProgress: state.srs,
+        schreibenDrafts: state.schreibenDrafts
+      };
+      const json = JSON.stringify(payload);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(json).then(() => alert('✅ بکاپ کامل در کلیپ‌بورد کپی شد!')).catch(() => prompt('کد بکاپ را کپی کنید:', json));
+      } else {
+        prompt('کد بکاپ را کپی کنید:', json);
+      }
+    }
+
+    function importRoadmapBackup() {
+      const raw = prompt('متن JSON بکاپ را اینجا پیست کنید:');
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        if (data.roadmap) { rmState = Object.assign({}, defaultRmState, data.roadmap); saveRmState(); }
+        if (Array.isArray(data.doneDays)) { state.doneDays = data.doneDays; localStorage.setItem('doneDays', JSON.stringify(state.doneDays)); }
+        if (data.lessonDone) { state.lessonDone = data.lessonDone; localStorage.setItem('lessonDone', JSON.stringify(state.lessonDone)); }
+        if (Array.isArray(data.guideDone)) { state.guideDone = data.guideDone; localStorage.setItem('guideDone', JSON.stringify(state.guideDone)); }
+        if (data.srsProgress) { state.srs = data.srsProgress; localStorage.setItem('srsProgress', JSON.stringify(state.srs)); }
+        if (data.schreibenDrafts) { state.schreibenDrafts = data.schreibenDrafts; localStorage.setItem('schreibenDrafts', JSON.stringify(state.schreibenDrafts)); }
+        renderRoadmap();
+        alert('✅ بکاپ با موفقیت بازیابی شد!');
+      } catch (e) {
+        alert('❌ فرمت JSON معتبر نیست.');
+      }
+    }
+
+    function openZenFocus(mode) {
+      haptic('medium');
+      const today = new Date().toISOString().slice(0, 10);
+      if (mode === 'off180' && rmState.offLockDate === today) {
+        alert('🔒 قفل بازیابی مغز برای امروز فعال است. استراحت کن!');
+        return;
+      }
+      const nextDay = Math.min(30, rmState.currentDay + 1);
+      const nextInfo = (window.ROADMAP_DATA?.month1Days || []).find(x => x.day === nextDay) || { title: `درس ${nextDay}` };
+      let steps = [];
+      if (mode === 'night90') {
+        steps = [
+          { type: 'sprint', title: 'اسپرینت ۱: Peak Input (۲۵ دقیقه)', mins: 25, desc: 'تمرکز خالص روی Lesen و Hören درس جاری بدون جابجایی بین تب‌ها.', actionLabel: '📖 باز کردن Lesen / Hören درس', jumpTab: 'lesson', jumpStep: 1 },
+          { type: 'sigh', title: 'میکرو-استراحت ۱: آه فیزیولوژیک (۳ دقیقه)', mins: 3, desc: 'دو دم پشت‌سرهم (۴ث + ۱ث) و یک بازدم طولانی (۶ث) — ۳ دور. یک لیوان آب بخور و به دور نگاه کن.' },
+          { type: 'sprint', title: 'اسپرینت ۲: Active Recall & Output (۲۵ دقیقه)', mins: 25, desc: 'نوشتن در Schreiben + پاسخ در اتاق ممتحن. مراقب جایگاه فعل ۲، حروف بزرگ اسم‌ها و Sie/sie باش!', actionLabel: '✍️ باز کردن Schreiben درس', jumpTab: 'lesson', jumpStep: 3 },
+          { type: 'stretch', title: 'میکرو-استراحت ۲: ریکاوری فیزیکی (۳ دقیقه)', mins: 3, desc: 'از صندلی بلند شو؛ ۳۰ ثانیه کشش گردن و شانه انجام بده تا فشار شیفت ۱۲ ساعته تخلیه شود.' },
+          { type: 'sprint', title: 'اسپرینت ۳: Interleaving & آزمون (۲۰ دقیقه)', mins: 20, desc: 'مرور ۲۰ کارت + مینی‌آزمون ۵ دقیقه‌ای ÖSD و چک کردن تله‌های D-A-CH.', actionLabel: '🗂️ باز کردن فلش‌کارت / ممتحن', jumpTab: 'cards', jumpStep: 0 },
+          { type: 'shutdown', title: 'پایان جلسه: Sleep-Consolidation', mins: 0, desc: `فردا منتظر تست: «${nextInfo.title}» (اثر زایگارنیک). الان بخواب تا مغزت لغات را در خواب تثبیت کند. مطالعه بیشتر = فراموشی بیشتر.` }
+        ];
+      } else if (mode === 'rescue30') {
+        rmState.rescueCount += 1;
+        saveRmState();
+        steps = [
+          { type: 'sprint', title: 'حالت نجات — بخش ۱: مرور سبک (۲۰ دقیقه)', mins: 20, desc: 'فقط مرور فلش‌کارت‌ها و چانک‌های آماده — بدون فشار گرامر سنگین.', actionLabel: '🗂️ شروع مرور کارت‌ها', jumpTab: 'cards', jumpStep: 0 },
+          { type: 'sprint', title: 'حالت نجات — بخش ۲: تست سبک (۱۰ دقیقه)', mins: 10, desc: 'یک تست سریع ۵تایی یا مرور تله‌های D-A-CH برای حفظ زنجیره.', actionLabel: '🎓 باز کردن ممتحن', jumpTab: 'examiner', jumpStep: 0 },
+          { type: 'shutdown', title: 'زنجیره حفظ شد! 🛟', mins: 0, desc: `عالی! حتی در سنگین‌ترین شب زنجیره را نشکستی. فردا: «${nextInfo.title}». الان استراحت کن.` }
+        ];
+      } else {
+        steps = [
+          { type: 'sprint', title: 'روز آف طلایی: ۳ ساعت مطالعه صبحگاهی', mins: 180, desc: 'مرور کامل هفته + حل تمرین Netzwerk neu + ویس ۱.۵ تا ۲ دقیقه‌ای + تست زمان‌دار.', actionLabel: '📚 باز کردن جزوه جامع', jumpTab: 'guide', jumpStep: 0 },
+          { type: 'shutdown', title: 'قفل بازیابی مغز — ادامه مطالعه امروز ممنوع 🔒', mins: 0, desc: '۳ ساعت طلایی روز آف تمام شد. بقیه روز ۱۰۰٪ متعلق به استراحت و ریکاوری است!' }
+        ];
+      }
+      clearInterval(zenSession.timer);
+      zenSession = { active: true, mode, stepIdx: 0, secLeft: steps[0].mins * 60, running: false, timer: null, steps };
+      document.getElementById('zen-modal').classList.remove('hidden');
+      renderZenModal();
+    }
+
+    function toggleZenTimer() {
+      if (zenSession.running) {
+        clearInterval(zenSession.timer);
+        zenSession.running = false;
+      } else {
+        zenSession.running = true;
+        zenSession.timer = setInterval(() => {
+          if (zenSession.secLeft > 0) {
+            zenSession.secLeft -= 1;
+            const el = document.getElementById('zen-clock');
+            if (el) el.textContent = `${String(Math.floor(zenSession.secLeft / 60)).padStart(2, '0')}:${String(zenSession.secLeft % 60).padStart(2, '0')}`;
+          } else {
+            clearInterval(zenSession.timer);
+            zenSession.running = false;
+            nextZenStep();
+          }
+        }, 1000);
+      }
+      renderZenModal();
+    }
+
+    function nextZenStep() {
+      clearInterval(zenSession.timer);
+      zenSession.running = false;
+      if (zenSession.stepIdx < zenSession.steps.length - 1) {
+        zenSession.stepIdx += 1;
+        const cur = zenSession.steps[zenSession.stepIdx];
+        zenSession.secLeft = cur.mins * 60;
+        if (cur.type === 'shutdown') {
+          markDayCompleted();
+          if (zenSession.mode === 'off180') {
+            rmState.offLockDate = new Date().toISOString().slice(0, 10);
+            saveRmState();
+          }
+        }
+        renderZenModal();
+      } else {
+        closeZenModal();
+      }
+    }
+
+    function jumpFromZen(tab, step) {
+      closeZenModal();
+      const idxMap = { lesson: 0, cards: 1, ref: 2, guide: 3, examiner: 4, roadmap: 5 };
+      const btn = document.querySelectorAll('.nav-item')[idxMap[tab] || 0];
+      if (tab === 'lesson') {
+        const m1 = (window.ROADMAP_DATA?.month1Days || []).find(x => x.day === rmState.currentDay);
+        state.day = m1 ? m1.lessonDay : 1;
+        state.lessonStep = step || 0;
+        renderLesson();
+      }
+      switchTab(tab, btn);
+    }
+
+    function closeZenModal() {
+      clearInterval(zenSession.timer);
+      zenSession.active = false;
+      zenSession.running = false;
+      document.getElementById('zen-modal').classList.add('hidden');
+      renderRoadmap();
+    }
+
+    function renderZenModal() {
+      const box = document.getElementById('zen-modal');
+      const cur = zenSession.steps[zenSession.stepIdx];
+      const mm = String(Math.floor(zenSession.secLeft / 60)).padStart(2, '0');
+      const ss = String(zenSession.secLeft % 60).padStart(2, '0');
+      const progressPct = Math.round(((zenSession.stepIdx + 1) / zenSession.steps.length) * 100);
+
+      box.innerHTML = `
+        <div class="row-between">
+          <span class="mod-tag" style="margin-bottom:0;">🧘 حالت تمرکز عمیق (${zenSession.stepIdx + 1}/${zenSession.steps.length})</span>
+          <button class="btn-icon" onclick="closeZenModal()">✕ خروج</button>
+        </div>
+        <div class="g-progress-wrap" style="margin:10px 0;"><div class="g-progress-bar" style="width:${progressPct}%"></div></div>
+        <div class="card" style="margin-top:6px;">
+          <h2 style="font-size:16px;font-weight:800;margin-bottom:8px;">${cur.title}</h2>
+          <p style="font-size:13px;line-height:1.7;color:var(--text-soft);">${cur.desc}</p>
+          ${cur.type === 'sigh' ? `<div class="sigh-circle">دم ۴ث<br>+ دم ۱ث<br>بازدم ۶ث</div>` : ''}
+          ${cur.mins > 0 ? `
+            <div class="zen-ring">
+              <div id="zen-clock" class="zen-time">${mm}:${ss}</div>
+              <span style="font-size:11px;color:var(--muted);">بدون تیک‌تاک عصبی</span>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button class="commute-big-btn" style="background:var(--accent);color:#FBF8F1;" onclick="toggleZenTimer()">${zenSession.running ? '⏸️ مکث' : '▶️ شروع تایمر'}</button>
+              <button class="commute-big-btn" style="background:var(--surface-2);color:var(--text);" onclick="nextZenStep()">⏭️ مرحله بعد</button>
+            </div>
+          ` : `
+            <button class="launch-btn primary" style="margin-top:14px;" onclick="closeZenModal()">
+              <span>✅ ثبت و بستن جلسه امشب</span><span>🌙</span>
+            </button>
+          `}
+          ${cur.actionLabel ? `
+            <button class="launch-btn commute" style="margin-top:10px;" onclick="jumpFromZen('${cur.jumpTab}', ${cur.jumpStep || 0})">
+              <span>${cur.actionLabel}</span><span>◀</span>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openCommuteMode() {
+      haptic('medium');
+      commuteSession = { active: true, dir: 'out', cardIdx: 0, known: 0, loopAudio: false };
+      document.getElementById('commute-modal').classList.remove('hidden');
+      renderCommuteModal();
+    }
+
+    function closeCommuteModal() {
+      hoerenEl.pause();
+      hoerenEl.loop = false;
+      commuteSession.active = false;
+      document.getElementById('commute-modal').classList.add('hidden');
+    }
+
+    function renderCommuteModal() {
+      const box = document.getElementById('commute-modal');
+      const cards = window.APP_DATA?.cards || [];
+      const curCard = cards[commuteSession.cardIdx % Math.max(1, cards.length)] || { de: 'Guten Morgen', fa: 'صبح بخیر' };
+      const m1 = (window.ROADMAP_DATA?.month1Days || []).find(x => x.day === rmState.currentDay);
+      const lessonDay = m1 ? m1.lessonDay : 1;
+      const lesson = (window.APP_DATA?.lessons || []).find(l => l.day === lessonDay) || (window.APP_DATA?.lessons || [])[0];
+      const audioSrc = lesson?.hoeren?.audio || '';
+
+      box.innerHTML = `
+        <div class="row-between">
+          <span class="mod-tag" style="margin-bottom:0;">🚌 حالت مسیر (فونت درشت، ضد خستگی چشم)</span>
+          <button class="btn-icon" onclick="closeCommuteModal()">✕ بستن</button>
+        </div>
+        <div class="mode-bar" style="margin:12px 0;">
+          <button class="mode-btn ${commuteSession.dir === 'out' ? 'active' : ''}" style="min-height:44px;" onclick="commuteSession.dir='out'; renderCommuteModal()">🌅 رفت (۳۰د چانک‌ها)</button>
+          <button class="mode-btn ${commuteSession.dir === 'in' ? 'active' : ''}" style="min-height:44px;" onclick="commuteSession.dir='in'; renderCommuteModal()">🌆 برگشت (۳۰د Shadowing)</button>
+        </div>
+        ${commuteSession.dir === 'out' ? `
+          <div class="card" style="text-align:center;padding:22px 14px;">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">کارت ${commuteSession.cardIdx + 1} | بلدم: ${commuteSession.known}</div>
+            <div class="ltr" style="font-size:24px;font-weight:800;color:var(--accent);margin:12px 0;">${curCard.de}</div>
+            <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:18px;">${curCard.fa}</div>
+            <button class="btn-icon" style="min-height:44px;width:100%;margin-bottom:12px;" onclick="playText('${String(curCard.de).replace(/'/g, "\\'")}')">🔊 پخش تلفظ</button>
+            <div style="display:flex;gap:10px;">
+              <button class="commute-big-btn" style="background:var(--teal);color:#FBF8F1;" onclick="commuteSession.known++; commuteSession.cardIdx++; renderCommuteModal()">✅ بلدم</button>
+              <button class="commute-big-btn" style="background:rgba(180,83,9,0.14);color:#92400E;" onclick="commuteSession.cardIdx++; renderCommuteModal()">🔁 دوباره</button>
+            </div>
+          </div>
+        ` : `
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">🎧 لوپ صوتی D-A-CH درس ${lessonDay}</h3>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <button class="commute-big-btn" style="background:var(--accent);color:#FBF8F1;" onclick="if('${audioSrc}'){ hoerenEl.src='${audioSrc}'; hoerenEl.loop=commuteSession.loopAudio; hoerenEl.play().catch(()=>{}); }">▶️ پخش Hören</button>
+              <button class="commute-big-btn" style="background:${commuteSession.loopAudio ? 'var(--teal)' : 'var(--surface-2)'};color:${commuteSession.loopAudio ? '#FBF8F1' : 'var(--text)'};" onclick="commuteSession.loopAudio=!commuteSession.loopAudio; hoerenEl.loop=commuteSession.loopAudio; renderCommuteModal()">🔁 Loop: ${commuteSession.loopAudio ? 'روشن' : 'خاموش'}</button>
+            </div>
+            <div class="note-box" style="font-size:13px;line-height:1.8;">
+              <b>دستورالعمل ۳ مرحله‌ای Shadowing در مسیر:</b><br>
+              ۱. فقط گوش بده و ریتم جملات D-A-CH را بگیر.<br>
+              ۲. زیر لب همزمان با گوینده تکرار کن (بدون نگاه به متن).<br>
+              ۳. استرس کلمات و مکث‌های ویرگول را عیناً تقلید کن.
+            </div>
+          </div>
+        `}
+      `;
     }
 
     function toggleRefStar(key) {
