@@ -111,13 +111,13 @@ window.GUIDE_DATA = {
         },
         {
           "de": "Ich mache eine Ausbildung als Programmierer.",
-          "literal": "من انجام می‌دهم یک دوره کارآموزی به عنوان برنامه‌نویس.",
+          "literal": "من انجام می‌دهم یک دوره کارآموزی به‌عنوان برنامه‌نویس.",
           "fa": "من دارم دوره کارآموزی برنامه‌نویسی می‌گذرانم.",
           "tag": "شغل و تحصیل"
         },
         {
           "de": "Sehr geehrte Damen und Herren, ich bewerbe mich um die Stelle als Ingenieur.",
-          "literal": "بسیار گرامی خانم‌ها و آقایان، من درخواست می‌دهم خودم را برای آن موقعیت به عنوان مهندس.",
+          "literal": "بسیار گرامی خانم‌ها و آقایان، من درخواست می‌دهم خودم را برای آن موقعیت به‌عنوان مهندس.",
           "fa": "خانم‌ها و آقایان گرامی، من برای موقعیت شغلی مهندس درخواست می‌دهم.",
           "tag": "Bewerbung"
         },
@@ -245,8 +245,8 @@ window.GUIDE_DATA = {
       "items": [
         {
           "de": "Ich kaufe eine Fahrkarte für den Bus, aber ich fahre mit dem Zug.",
-          "literal": "من می‌خرم یک بلیط برایِ آن اتوبوس، اما من می‌روم با آن قطار.",
-          "fa": "یک بلیط برای اتوبوس می‌خرم (für+Akk)، اما با قطار می‌روم (mit+Dat).",
+          "literal": "من می‌خرم یک بلیت برایِ آن اتوبوس، اما من می‌روم با آن قطار.",
+          "fa": "یک بلیت برای اتوبوس می‌خرم (für+Akk)، اما با قطار می‌روم (mit+Dat).",
           "tag": "Akk vs Dat"
         },
         {
@@ -270,7 +270,7 @@ window.GUIDE_DATA = {
         {
           "de": "Ich möchte im Sommer nach Spanien reisen.",
           "literal": "من مایلم در تابستان به اسپانیا سفر کردن.",
-          "fa": "مایلم تابستان به اسپانیا سفر کنم (möchten مودبانه‌تر از wollen).",
+          "fa": "مایلم تابستان به اسپانیا سفر کنم (möchten مؤدبانه‌تر از wollen).",
           "tag": "Urlaub"
         }
       ]
@@ -359,7 +359,7 @@ window.GUIDE_DATA = {
       "title": "فصل ۷: جشن‌ها، دعوت‌نامه، حرف ربط denn و زمان آینده (Futur I)",
       "tips": [
         "حرف ربط denn (زیرا): جایگاه صفر دارد؛ یعنی ترتیب جمله بعدی عوض نمی‌شود (فاعل + فعل در جایگاه ۲) و همیشه قبل از آن ویرگول می‌گذاریم.",
-        "زمان آینده (Futur I): فعل کمکی werden در جایگاه ۲ صرف می‌شود و فعل اصلی به صورت مصدر در آخر جمله می‌رود (ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden)."
+        "زمان آینده (Futur I): فعل کمکی werden در جایگاه ۲ صرف می‌شود و فعل اصلی به‌صورت مصدر در آخر جمله می‌رود (ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden)."
       ],
       "checkpoint": "یک دعوت کوتاه بنویس، با denn دلیل نیامدنت را توضیح بده، و یک هدف ماه آینده را با werden بگو.",
       "items": [
@@ -406,7 +406,7 @@ window.GUIDE_DATA = {
         {
           "title": "۲. گذشته افعال مُدال (Präteritum der Modalverben)",
           "formula": "ich/er/sie/es: konnte, musste, wollte, durfte, sollte | du: -test | wir/sie: -ten",
-          "note": "در گفتار و نوشتار A2 به جای Perfekt افعال مودال، از Präteritum استفاده می‌شود (مثلاً: Ich konnte gestern nicht kommen = دیروز نتوانستم بیایم). بدون اوملات!"
+          "note": "در گفتار و نوشتار A2 به جای Perfekt افعال مودال، از Präteritum استفاده می‌شود (مثلاً: Ich konnte gestern nicht kommen = دیروز نتوانستم بیایم). بدون اوملائوت!"
         },
         {
           "title": "۳. صرف صفت قبل از اسم (Adjektivdeklination پایه)",
@@ -415,8 +415,8 @@ window.GUIDE_DATA = {
         },
         {
           "title": "۴. قالب ۳ جمله‌ای ایمیل ÖSD A2 (دعوت، عذرخواهی، درخواست)",
-          "formula": "خطاب (Liebe/Sehr geehrte...) + دلیل ایمیل + ۳ نکته سوالی/پاسخ + خداحافظی (Viele Grüße / Mit freundlichen Grüßen)",
-          "note": "در آزمون A2 هر ۳ نکته سوال را باید در ۳ جمله واضح جواب بدهی (حدود ۳۰ تا ۴۰ کلمه) و حداقل یک جمله با weil یا wenn بنویسی تا نمره کامل بگیری."
+          "formula": "خطاب (Liebe/Sehr geehrte...) + دلیل ایمیل + ۳ نکته سؤالی/پاسخ + خداحافظی (Viele Grüße / Mit freundlichen Grüßen)",
+          "note": "در آزمون A2 هر ۳ نکته سؤال را باید در ۳ جمله واضح جواب بدهی (حدود ۳۰ تا ۴۰ کلمه) و حداقل یک جمله با weil یا wenn بنویسی تا نمره کامل بگیری."
         }
       ],
       "checkpoint": "با صدای بلند بگو: «امروز نمی‌توانم بیایم چون (weil) باید کار کنم» و «دیروز مجبور بودم (musste) به دکتر بروم».",
@@ -460,7 +460,7 @@ window.GUIDE_DATA = {
       ],
       "tips": [
         "در A2 دیگر فقط denn کافی نیست: با weil، dass، wenn و obwohl فعل صرف‌شده به آخر جمله می‌رود.",
-        "برای گذشته افعال مُدال به جای Perfekt از Präteritum استفاده کن: konnte، musste، wollte، durfte، sollte (بدون اوملات!).",
+        "برای گذشته افعال مُدال به جای Perfekt از Präteritum استفاده کن: konnte، musste، wollte، durfte، sollte (بدون اوملائوت!).",
         "در حالت Dativ (چه با dem/der و چه با einem/einer) پسوند صفت قبل از اسم همیشه -en می‌گیرد."
       ]
     }

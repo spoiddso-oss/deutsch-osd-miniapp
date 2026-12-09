@@ -64,7 +64,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Als ich ein Kind war, wollte ich Programmierer werden.',
           literal: 'وقتی من یک کودک بودم، می‌خواستم من برنامه‌نویس شدن.',
           fa: 'وقتی بچه بودم، می‌خواستم برنامه‌نویس شوم (یک دوره تمام‌شده در گذشته ← als).',
-          pron: 'آلس ایش آین کینت وار، وُلته ایش پروگرامیـرر وِردن.',
+          pron: 'آلس ایش آین کینت وار، وُلته ایش پروگرامیرر وِردن.',
           tag: 'یک‌بار گذشته',
           tagType: 'exam'
         },
@@ -72,14 +72,14 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Als ich meinen ersten Job bekommen habe, war ich sehr stolz.',
           literal: 'وقتی من مالِ‌من اولین شغل را گرفته دارم، بودم من خیلی مفتخر.',
           fa: 'وقتی اولین شغلم را گرفتم، خیلی افتخار می‌کردم.',
-          pron: 'آلس ایش ماینن اِرستن جاب بِکُمن هابه، وار ایش زِر اشتُلتس.',
+          pron: 'آلس ایش ماینن اِرستن جاب بِکُمن هابه، وار ایش زِر شتُلتس.',
           tag: 'Perfekt + als',
           tagType: 'ans'
         },
         {
           de: 'Immer wenn ich nach der Arbeit müde war, habe ich trotzdem kurz gelernt.',
           literal: 'همیشه هر وقت من بعدِ آن کار خسته بودم، دارم من بااین‌حال کوتاه خوانده.',
-          fa: 'هر وقت بعد از کار خسته بودم، با این حال کمی درس می‌خواندم (تکرار در گذشته ← immer wenn).',
+          fa: 'هر وقت بعد از کار خسته بودم، بااین‌حال کمی درس می‌خواندم (تکرار در گذشته ← immer wenn).',
           pron: 'ایمر وِن ایش ناخ دِر آربایت موده وار، هابه ایش ترُتسدِم کورتس گِلِرنت.',
           tag: 'تکرار گذشته',
           tagType: 'warn'
@@ -88,7 +88,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Ich war sehr nervös, als das Vorstellungsgespräch begann.',
           literal: 'من بودم خیلی مضطرب، وقتی آن مصاحبه شغلی شروع شد.',
           fa: 'وقتی مصاحبه شغلی شروع شد خیلی استرس داشتم.',
-          pron: 'ایش وار زِر نِروُس، آلس داس فوراشتلونگس‌گِشپرش بِگان.',
+          pron: 'ایش وار زِر نِروُس، آلس داس فورشتِلونگس‌گِشپرِش بِگان.',
           tag: 'مصاحبه IT',
           tagType: 'exam'
         },
@@ -187,7 +187,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Ich muss noch diesen Bericht fertigstellen, bevor das Meeting beginnt.',
           literal: 'من مجبورم هنوز این گزارش را آماده کردن، قبل از اینکه آن جلسه شروع شود.',
           fa: 'باید قبل از شروع جلسه این گزارش را تمام کنم.',
-          pron: 'ایش موس نُخ دیزن بِریشت فِرتیش‌اشتلن، بِفور داس میتینگ بِگینْت.',
+          pron: 'ایش موس نُخ دیزن بِریشت فِرتیش‌شتِلن، بِفور داس میتینگ بِگینْت.',
           tag: 'محیط کار IT',
           tagType: 'ans'
         },
@@ -233,7 +233,7 @@ window.TEMPORAL_INDIRECT_DATA = {
             'Bevor fängt der Kurs an, kaufe ich ein Buch.'
           ],
           correct: 1,
-          explain: 'در جمله پیرو، افعال جداشدنی جدا نمی‌شوند و به صورت یک‌تکه (anfängt) در آخر جمله می‌آیند.'
+          explain: 'در جمله پیرو، افعال جداشدنی جدا نمی‌شوند و به‌صورت یک‌تکه (anfängt) در آخر جمله می‌آیند.'
         },
         {
           q: '۲. برای بیان دو کارِ هم‌زمان («در حین آشپزی موسیقی گوش می‌دهم») کدام حرف ربط درست است؟',
@@ -314,7 +314,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Nachdem ich die Arbeit beendet habe, gehe ich ins Fitnessstudio.',
           literal: 'بعد از اینکه من آن کار را تمام‌کرده دارم، می‌روم من به باشگاه.',
           fa: 'بعد از اینکه کار را تمام کردم، به باشگاه می‌روم (Perfekt → زمان حال).',
-          pron: 'ناخ‌دِم ایش دی آربایت بِ‌اِندِت هابه، گِئه ایش اینس فیتنِس‌اشتودیو.',
+          pron: 'ناخ‌دِم ایش دی آربایت بِ‌اِندِت هابه، گِئه ایش اینس فیتنِس‌شتودیو.',
           tag: 'Perfekt → حال',
           tagType: 'ans'
         },
@@ -328,8 +328,8 @@ window.TEMPORAL_INDIRECT_DATA = {
         },
         {
           de: 'Nachdem ich mein Studium abgeschlossen hatte, habe ich als Entwickler gearbeitet.',
-          literal: 'بعد از اینکه من مالِ‌من تحصیل را تمام‌کرده داشتم، دارم من به عنوان توسعه‌دهنده کارکرده.',
-          fa: 'بعد از اینکه تحصیلم را تمام کردم، به عنوان برنامه‌نویس کار کردم (Plusquamperfekt → Perfekt).',
+          literal: 'بعد از اینکه من مالِ‌من تحصیل را تمام‌کرده داشتم، دارم من به‌عنوان توسعه‌دهنده کارکرده.',
+          fa: 'بعد از اینکه تحصیلم را تمام کردم، به‌عنوان برنامه‌نویس کار کردم (Plusquamperfekt → Perfekt).',
           pron: 'ناخ‌دِم ایش ماین اشتودیوم آپ‌گِشلُسن هاته، هابه ایش آلس اِنت‌ویکلر گِ‌آربایتت.',
           tag: 'تقدم زمانی B1',
           tagType: 'exam'
@@ -346,7 +346,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Seitdem ich täglich neunzig Minuten lerne, verstehe ich viel mehr.',
           literal: 'از وقتی که من روزانه نود دقیقه می‌خوانم، می‌فهمم من خیلی بیشتر.',
           fa: 'از وقتی روزی ۹۰ دقیقه می‌خوانم، خیلی بیشتر متوجه می‌شوم.',
-          pron: 'زایت‌دِم ایش تِگلیش نوین‌تسیش مینوتن لِرنه، فِراشتِئه ایش فیل مِر.',
+          pron: 'زایت‌دِم ایش تِگلیش نوین‌تسیش مینوتن لِرنه، فِرشتِئه ایش فیل مِر.',
           tag: 'seitdem',
           tagType: 'exam'
         }
@@ -396,7 +396,7 @@ window.TEMPORAL_INDIRECT_DATA = {
         {
           caption: 'تبدیل سؤال مستقیم بله/خیر به سؤال غیرمستقیم با ob',
           slots: [
-            { pos: 'شروع مودبانه / خبری', val: 'Können Sie mir sagen,' },
+            { pos: 'شروع مؤدبانه / خبری', val: 'Können Sie mir sagen,' },
             { pos: 'حرف ربط (آیا)', val: 'ob', cls: 'conj-slot' },
             { pos: 'فاعل + بقیه', val: 'der Zug heute pünktlich' },
             { pos: 'فعل در انتها', val: 'ankommt?', cls: 'end-slot' }
@@ -441,7 +441,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Ich möchte gerne wissen, ob es im nächsten Monat einen B1-Kurs gibt.',
           literal: 'من مایلم با میل دانستن، آیا آن در ماه آینده یک کلاس B1 وجود دارد.',
           fa: 'مایلم بدانم آیا ماه آینده کلاس B1 برگزار می‌شود (انتها نقطه دارد!).',
-          pron: 'ایش مُشته گِرنه ویسن، اُپ اِس ایم نِشستن مونات آینن بِ‌آینس‌کورس گیپت.',
+          pron: 'ایش مُشته گِرنه ویسن، اُپ اِس ایم نِکستن مونات آینن بِ‌آینس‌کورس گیپت.',
           tag: 'آزمون Schreiben',
           tagType: 'exam'
         },
@@ -519,7 +519,7 @@ window.TEMPORAL_INDIRECT_DATA = {
         {
           caption: 'تبدیل W-Frage مستقیم به غیرمستقیم (بدون ob!)',
           slots: [
-            { pos: 'شروع مودبانه', val: 'Könnten Sie mir schreiben,' },
+            { pos: 'شروع مؤدبانه', val: 'Könnten Sie mir schreiben,' },
             { pos: 'کلمه پرسشی (جای ربط)', val: 'wie viel / wann', cls: 'conj-slot' },
             { pos: 'فاعل + بقیه', val: 'der Deutschkurs' },
             { pos: 'فعل در انتها', val: 'kostet / beginnt?', cls: 'end-slot' }
@@ -549,7 +549,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Könnten Sie mir bitte schreiben, wann der nächste Kurs anfängt und wie viel er kostet?',
           literal: 'آیا می‌توانستید شما به من لطفاً نوشتن، کِی آن کلاس بعدی شروع می‌شود و چقدر او هزینه دارد؟',
           fa: 'ممکن است لطفاً برایم بنویسید کلاس بعدی کِی شروع می‌شود و هزینه‌اش چقدر است؟',
-          pron: 'کُنتن زی میر بیته شرایبن، وان دِر نِشسته کورس آن‌فِنگت اوند وی فیل اِر کُستت؟',
+          pron: 'کُنتن زی میر بیته شرایبن، وان دِر نِکسته کورس آن‌فِنگت اونت وی فیل اِر کُستت؟',
           tag: 'ایمیل آزمون ÖSD',
           tagType: 'exam'
         },
@@ -573,7 +573,7 @@ window.TEMPORAL_INDIRECT_DATA = {
           de: 'Entschuldigen Sie, wissen Sie vielleicht, wo sich die nächste U-Bahn-Station befindet?',
           literal: 'ببخشید شما، می‌دانید شما شاید، کجا خودش را آن نزدیک‌ترین ایستگاه مترو قرار دارد؟',
           fa: 'ببخشید، شاید بدانید نزدیک‌ترین ایستگاه مترو کجا قرار دارد؟',
-          pron: 'اِنتشولدیگن زی، ویسن زی فیلایشت، وو زیش دی نِشسته اوبان‌اشتاتسیون بِفیندت؟',
+          pron: 'اِنتشولدیگن زی، ویسن زی فیلایشت، وو زیش دی نِکسته اوبان‌شتاتسیون بِفیندت؟',
           tag: 'رسمی (Sie)',
           tagType: 'sie'
         },
